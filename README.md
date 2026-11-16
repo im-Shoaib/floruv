@@ -1,0 +1,33 @@
+# Floruv — agency website
+
+Static, SEO-optimized website for **Floruv** — web design, local SEO and website care plans for small businesses in the US & UK.
+
+## Repo structure
+| Path | What it is |
+|---|---|
+| `docs/` | The built website. GitHub Pages serves this folder. **Don't edit by hand** — it is regenerated. |
+| `src/assets/` | CSS, font, logo, favicons and share image. |
+| `build.py` | Site generator: all page content, SEO titles/descriptions, schema, sitemap. |
+| `SEO-KEYWORDS.md` | Keyword map and next SEO steps. |
+
+## Edit and rebuild
+1. Change text, prices or settings in `build.py` (prices and domain are in `CONFIG` at the top).
+2. Run `python3 build.py` (Python 3, no extra packages needed).
+3. Commit and push — `docs/` updates the live site.
+
+Optional: `python3 build.py --preview` builds `preview/` with `index.html` links so you can open pages straight from your computer.
+
+## GitHub Pages
+Settings → Pages → Source: **Deploy from a branch** → Branch: `main`, folder: **`/docs`** → Save.
+
+Custom domain (once bought): Settings → Pages → Custom domain → `floruv.com`, add GitHub's A records and a `www` CNAME at your domain provider, then turn on **Enforce HTTPS**.
+The site is built for the domain in `CONFIG["site_url"]` (currently `https://floruv.com`); pages also work on a sub-path, but the 404 page and SEO canonical links are only correct on the real domain.
+
+## Before launch
+- **Prices:** `CONFIG["prices"]` holds starting prices (starter 499, growth 999, care 79/mo, local SEO 249/mo) — set your own and rebuild.
+- **Forms (FormSubmit):** the first submission sends an activation email to `floruvdigital@gmail.com`. Confirm it once — send a test form yourself first.
+- **Social profiles:** add LinkedIn / Facebook URLs to `CONFIG["same_as"]`.
+
+## After launch
+- Add the site to Google Search Console and submit `/sitemap.xml`.
+- Create a Google Business Profile (service-area business).
