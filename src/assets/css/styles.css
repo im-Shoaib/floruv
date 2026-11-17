@@ -270,3 +270,29 @@ a.chip:hover{border-color:var(--violet);color:var(--violet-700)}
 .steps li.metal h3{color:#fff}
 .card-link svg{width:18px;height:18px;flex:0 0 auto}
 .cta-band .ring{right:-90px;top:-170px;bottom:auto;width:280px;height:280px;border-width:44px}
+
+/* ---- v2: centered FAQ + more readable cards and icons ---- */
+.faq{margin-left:auto;margin-right:auto}
+.section-head.center{flex-direction:column;align-items:center;text-align:center;margin-left:auto;margin-right:auto}
+.section-head.center h2{max-width:780px}
+.section-head.center p{max-width:620px}
+
+.card h3{font-size:23px;line-height:1.2;margin-bottom:.6rem}
+.card p{color:#3F3F46;font-size:16.5px;line-height:1.65;font-weight:500}
+.card.metal p,.steps li.metal p{color:#E4E4E7}
+.card.violet p{color:#FFFFFF}
+.card-link{font-size:16px}
+
+/* icons: solid, high-contrast tiles */
+.icon-tile{width:60px;height:60px;border-radius:18px;background:var(--violet);margin-bottom:1.5rem;box-shadow:0 10px 24px -12px rgba(115,34,252,.8)}
+.icon-tile svg{width:28px;height:28px;stroke:#FFFFFF;stroke-width:2.2}
+.card.metal .icon-tile{background:#FFFFFF;box-shadow:none}
+.card.metal .icon-tile svg{stroke:var(--violet)}
+.card.violet .icon-tile{background:#FFFFFF;box-shadow:none}
+.card.violet .icon-tile svg{stroke:var(--violet)}
+
+/* checklist + process readability */
+.checklist li{font-size:16.5px}
+.checklist li span{color:#3F3F46;font-weight:500}
+.steps p{color:#3F3F46;font-weight:500}
+.fix p{color:#3F3F46;font-weight:500}

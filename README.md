@@ -7,7 +7,8 @@ Static, SEO-optimized website for **Floruv** — web design, local SEO and websi
 |---|---|
 | `docs/` | The built website. GitHub Pages serves this folder. **Don't edit by hand** — it is regenerated. |
 | `src/assets/` | CSS, font, logo, favicons and share image. |
-| `build.py` | Site generator: all page content, SEO titles/descriptions, schema, sitemap. |
+| `build.py` | Site generator: page content, SEO titles/descriptions, schema, sitemap. |
+| `industries.py` | Content for the 12 industry pages — add a new entry to create a new industry page. |
 | `SEO-KEYWORDS.md` | Keyword map and next SEO steps. |
 
 ## Edit and rebuild

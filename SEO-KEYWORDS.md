@@ -13,9 +13,17 @@ treat them as direction, not exact numbers. Check again in Google Search Console
 | `/services/website-redesign/` | website redesign services | website redesign, redesign small business website | "website redesign" ~5.4k/mo, low difficulty (~19) — best early opportunity |
 | `/services/local-seo/` | local SEO services for small business | Google Business Profile optimization, local SEO agency | high buyer intent |
 | `/services/website-maintenance/` | website maintenance services | website care plans, website maintenance cost, WordPress maintenance | "website maintenance cost" ~1.1k/mo |
-| `/industries/contractor-website-design/` | contractor website design | roofing website design, plumber website design, HVAC website design | big, high-value niche |
+| `/industries/contractor-website-design/` | contractor website design | remodeler website design, electrician website design, general contractor website | |
+| `/industries/roofing-website-design/` | roofing website design | roofing company website, roofer website design | high-value jobs |
+| `/industries/plumber-hvac-website-design/` | plumber website design | HVAC website design, plumbing company website | emergency-call niche |
+| `/industries/cleaning-company-website-design/` | cleaning company website design | cleaning business website, maid service website | recurring-revenue niche |
+| `/industries/landscaping-website-design/` | landscaping website design | lawn care website design, landscaper website | |
+| `/industries/auto-repair-website-design/` | auto repair website design | mechanic website design, auto shop website | |
 | `/industries/dental-website-design/` | dental website design | dentist web design, dental practice website | high-value niche |
+| `/industries/medical-clinic-website-design/` | medical clinic website design | chiropractor website design, physical therapy website | |
+| `/industries/salon-spa-website-design/` | salon website design | barbershop website design, spa website design | |
 | `/industries/restaurant-website-design/` | restaurant website design | restaurant website with online ordering, café website design | |
+| `/industries/real-estate-website-design/` | real estate website design | realtor website design, real estate agent website | |
 | `/industries/law-firm-website-design/` | law firm website design | attorney website design, small law firm website | competitive, high value |
 | `/pricing/` | small business website cost | how much does a website cost for a small business, website pricing | answers price questions directly |
 | `/free-website-audit/` | free website audit | free website review, website audit for small business | lead magnet |

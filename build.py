@@ -5,6 +5,7 @@ Edit CONFIG below (domain, email, prices), then run:  python3 build.py
 Output: docs/ (the live site, clean URLs). Add --preview to also build preview/ (index.html links, for opening files locally).
 """
 import json, os, shutil, sys
+from industries import INDUSTRY_DATA
 
 # ---------------------------------------------------------------- CONFIG
 CONFIG = {
@@ -47,6 +48,14 @@ ICONS = {
     "layers": '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
     "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    "roof": '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    "wrench": '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+    "sparkle": '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    "leaf": '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>',
+    "car": '<path d="M4 16v-4l2-5h12l2 5v4z"/><path d="M6 16v2M18 16v2M4 12h16"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/>',
+    "pulse": '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+    "scissors": '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+    "key": '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/>',
 }
 
 def icon(name, cls=""):
@@ -64,12 +73,7 @@ SERVICES = [
     ("services/website-maintenance/", "Website Care Plans", "shield",
      "Hosting, updates, backups, security and small edits — handled every month for one flat fee."),
 ]
-INDUSTRIES = [
-    ("industries/contractor-website-design/", "Contractors & Home Services", "hammer"),
-    ("industries/dental-website-design/", "Dentists", "tooth"),
-    ("industries/restaurant-website-design/", "Restaurants & Cafés", "utensils"),
-    ("industries/law-firm-website-design/", "Law Firms", "scale"),
-]
+INDUSTRIES = [("industries/" + d["slug"] + "/", d["label"], d["icon"]) for d in INDUSTRY_DATA]
 NAV = [("services/", "Services"), ("industries/", "Industries"), ("work/", "Work"), ("pricing/", "Pricing"), ("about/", "About"), ("contact/", "Contact")]
 
 # ---------------------------------------------------------------- HELPERS
@@ -249,7 +253,7 @@ def header(ctx):
 
 def footer(ctx):
     svc = "".join(f'<li><a href="{ctx.u(p)}">{n}</a></li>' for p, n, _, _ in SERVICES)
-    ind = "".join(f'<li><a href="{ctx.u(p)}">{n}</a></li>' for p, n, _ in INDUSTRIES)
+    ind = "".join(f'<li><a href="{ctx.u(p)}">{n}</a></li>' for p, n, _ in INDUSTRIES[:6]) + f'<li><a href="{ctx.u("industries/")}">All industries →</a></li>'
     return f'''</main>
 <footer class="site-footer"><div class="container"><div class="footer-box metal">
 <div class="footer-grid">
@@ -293,8 +297,10 @@ def form_html(ctx, kind):
 <label>Email address<input type="email" name="email" autocomplete="email" required></label></div>
 <div class="row"><label>Website URL{"" if url_req else " (if you have one)"}<input type="url" name="website" placeholder="https://yourbusiness.com" inputmode="url"{url_req}></label>
 <label>Type of business<select name="business_type">
-<option value="">Select one</option><option>Contractor / home services</option><option>Dentist / clinic</option>
-<option>Restaurant / café</option><option>Law firm</option><option>Salon / spa</option><option>Other</option></select></label></div>
+<option value="">Select one</option><option>Contractor / remodeler</option><option>Roofing</option><option>Plumbing / HVAC</option>
+<option>Cleaning services</option><option>Landscaping / lawn care</option><option>Auto repair</option><option>Dentist</option>
+<option>Clinic / chiropractor</option><option>Salon / barber / spa</option><option>Restaurant / café</option>
+<option>Real estate</option><option>Law firm</option><option>Other</option></select></label></div>
 <label>{msg_label}<textarea name="message"{msg_req}></textarea></label>
 <button class="btn btn-primary" type="submit">{btn} {icon('arrow')}</button>
 <p class="form-note">We reply by email, usually within one business day. No spam, ever.</p>
@@ -332,7 +338,7 @@ def home(ctx):
 <div class="hero-copy">
 <p class="eyebrow"><span class="dot"></span>Web design studio for local businesses · US &amp; UK</p>
 <h1>Small business web design that wins you <span class="hl">more customers.</span></h1>
-<p class="lead">Floruv builds fast, mobile-first websites for contractors, dentists, restaurants and service businesses — then helps you get found on Google and keeps everything running.</p>
+<p class="lead">Floruv builds fast, mobile-first websites for contractors, roofers, dentists, salons, restaurants and other local businesses — then helps you get found on Google and keeps everything running.</p>
 <div class="btn-row"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free website audit {icon('arrow')}</a>
 <a class="btn btn-ghost" href="{ctx.u('work/')}">See our work</a></div>
 <ul class="trust"><li>{icon('check')}Fixed-price packages</li><li>{icon('check')}You own your website</li><li>{icon('check')}4.5+ years building custom websites</li></ul>
@@ -386,9 +392,9 @@ def home(ctx):
 </div></section>
 
 <section class="section section-soft"><div class="container">
-<div class="section-head"><h2>Frequently asked questions</h2><p>Quick answers about cost, timelines and how we work. Still curious? <a href="{ctx.u('contact/')}">Send us a message.</a></p></div>
+<div class="section-head center"><h2>Frequently asked questions</h2><p>Quick answers about cost, timelines and how we work. Still curious? <a href="{ctx.u('contact/')}">Send us a message.</a></p></div>
 {faq_html(HOME_FAQ)}
-<div style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:.6rem">{svc_links}</div>
+<div style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center">{svc_links}</div>
 </div></section>
 {cta_band(ctx)}
 '''
@@ -465,7 +471,7 @@ def service_page(ctx, path, name, eyebrow, h1, lead, intro_html, included, who, 
 <section class="section"><div class="container"><div class="section-head"><h2>Who it’s for</h2></div>
 <div class="grid g-3">{"".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in who)}</div>
 {related(ctx, related_links)}</div></section>
-<section class="section section-soft"><div class="container"><div class="section-head"><h2>{name}: frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
+<section class="section section-soft"><div class="container"><div class="section-head center"><h2>{name}: frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
 {cta_band(ctx)}'''
     svc = {"@type": "Service", "name": name, "serviceType": service_type, "provider": {"@id": CONFIG["site_url"] + "/#organization"},
            "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "United Kingdom"}],
@@ -618,134 +624,54 @@ def svc_care(ctx):
         [("services/custom-website-design/", "Custom Website Design"), ("services/website-redesign/", "Website Redesign"), ("services/local-seo/", "Local SEO"), ("pricing/", "Pricing")],
         "Website maintenance")
 
-# ---------- INDUSTRIES HUB
-@page("industries/", "Website Design by Industry | Floruv",
-      "Websites built for the way local businesses win customers: contractors and home services, dentists, restaurants and law firms. See what each website needs.", priority="0.8")
+# ---------- INDUSTRIES (content lives in industries.py)
+def fill(ctx, text):
+    rep = {"{STARTER}": P("starter"), "{GROWTH}": P("growth"),
+           "{LOCAL_SEO}": ctx.u("services/local-seo/"), "{REDESIGN}": ctx.u("services/website-redesign/"),
+           "{CUSTOM}": ctx.u("services/custom-website-design/"), "{CARE}": ctx.u("services/website-maintenance/"),
+           "{WORK}": ctx.u("work/"), "{AUDIT}": ctx.u("free-website-audit/")}
+    for k, v in rep.items():
+        text = text.replace(k, v)
+    for d in INDUSTRY_DATA:
+        text = text.replace("{IND:" + d["slug"] + "}", ctx.u("industries/" + d["slug"] + "/"))
+    return text
+
+@page("industries/", "Website Design for Local Businesses by Industry | Floruv",
+      "Websites built for how local businesses win customers: contractors, roofers, plumbers, cleaners, dentists, clinics, salons, restaurants, realtors and law firms.", priority="0.8")
 def industries_hub(ctx):
     hero, bc = page_hero(ctx, [("industries/", "Industries")], "Industries",
-        "Website design for local service businesses",
+        "Website design for local businesses in every industry",
         "Every industry wins customers differently. We build websites around the searches, questions and decisions that matter in yours.")
-    cards = "".join(f'''<article class="card service-card"><div><span class="icon-tile">{icon(ic)}</span><h3><a href="{ctx.u(p)}" style="color:inherit;text-decoration:none">{n}</a></h3>
-<p>{d}</p></div><a class="card-link" href="{ctx.u(p)}" aria-label="Website design for {n}">Learn more {icon('arrow')}</a></article>'''
-        for (p, n, ic), d in zip(INDUSTRIES, [
-            "Websites for roofers, plumbers, HVAC, electricians and remodelers that generate quote requests.",
-            "Patient-friendly dental websites with online booking and treatment pages that rank locally.",
-            "Restaurant websites with menus, online ordering links and reservations that work on phones.",
-            "Professional law firm websites that build trust and turn visitors into consultations."]))
-    body = hero + f'<section class="section" style="padding-top:1rem"><div class="container"><div class="grid g-4">{cards}</div></div></section>' + cta_band(ctx)
+    cards = "".join(f'''<article class="card service-card"><div><span class="icon-tile">{icon(d["icon"])}</span><h3><a href="{ctx.u("industries/" + d["slug"] + "/")}" style="color:inherit;text-decoration:none">{d["label"]}</a></h3>
+<p>{d["card"]}</p></div><a class="card-link" href="{ctx.u("industries/" + d["slug"] + "/")}" aria-label="Website design for {d["label"]}">Learn more {icon('arrow')}</a></article>'''
+        for d in INDUSTRY_DATA)
+    body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container"><div class="grid g-4">{cards}</div>
+<p class="form-note" style="margin-top:2rem;text-align:center">Don’t see your industry? We build websites for most local service businesses — <a href="{ctx.u('contact/')}">tell us about yours</a>.</p></div></section>''' + cta_band(ctx)
     return body, [bc]
 
-def industry_page(ctx, path, name, h1, lead, intro_html, features, faqs):
-    hero, bc = page_hero(ctx, [("industries/", "Industries"), (path, name)], "Industry websites", h1, lead)
+def industry_page(ctx, d):
+    path = "industries/" + d["slug"] + "/"
+    faqs = [(q, fill(ctx, a)) for q, a in d["faqs"]]
+    hero, bc = page_hero(ctx, [("industries/", "Industries"), (path, d["label"])], "Industry websites", d["h1"], d["lead"])
+    others = [x for x in INDUSTRY_DATA if x["slug"] != d["slug"]][:6]
     body = hero + f'''
-<section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">{intro_html}</div>
+<section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">{fill(ctx, d["intro"])}</div>
 <aside class="side"><div class="card metal"><span class="icon-tile">{icon('chart')}</span><h3>Free website audit</h3>
 <p>See how your current site compares to the top competitors in your area — free, with clear next steps.</p>
 <p style="margin-top:1.25rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free audit</a></p></div></aside></div></section>
-<section class="section section-soft"><div class="container"><div class="section-head"><h2>What your website needs</h2><p>The features that turn local searches into real customers in your industry.</p></div>{checklist(features)}</div></section>
-<section class="section"><div class="container"><div class="section-head"><h2>Services for {name.lower()}</h2></div>{service_cards(ctx)}</div></section>
-<section class="section section-soft"><div class="container"><div class="section-head"><h2>Frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
+<section class="section section-soft"><div class="container"><div class="section-head"><h2>What your website needs</h2><p>The features that turn local searches into real customers in your industry.</p></div>{checklist(d["features"])}</div></section>
+<section class="section"><div class="container"><div class="section-head"><h2>Our services for {d["label"].lower()}</h2></div>{service_cards(ctx)}
+{related(ctx, [("industries/" + x["slug"] + "/", x["label"]) for x in others] + [("industries/", "All industries")], "Other industries we build for")}</div></section>
+<section class="section section-soft"><div class="container"><div class="section-head center"><h2>Frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
 {cta_band(ctx)}'''
-    svc = {"@type": "Service", "name": h1, "serviceType": "Web design", "provider": {"@id": CONFIG["site_url"] + "/#organization"},
-           "audience": {"@type": "BusinessAudience", "name": name}, "url": abs_url(path)}
+    svc = {"@type": "Service", "name": d["h1"], "serviceType": "Web design", "provider": {"@id": CONFIG["site_url"] + "/#organization"},
+           "audience": {"@type": "BusinessAudience", "name": d["label"]},
+           "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "United Kingdom"}],
+           "url": abs_url(path)}
     return body, [bc, svc, faq_schema(faqs)]
 
-@page("industries/contractor-website-design/", "Contractor Website Design | Roofing, Plumbing & HVAC | Floruv",
-      "Contractor website design for roofers, plumbers, HVAC, electricians and remodelers. Fast, mobile-first sites built to generate calls and quote requests.", priority="0.8")
-def ind_contractor(ctx):
-    intro = f'''<h2>Websites that book more jobs</h2>
-<p>Homeowners usually search on their phone, compare two or three contractors, and call the one that looks the most trustworthy. A strong <strong>contractor website design</strong> makes that decision easy: a clear phone button, proof of quality work, and service pages for exactly what they need.</p>
-<p>We build websites for roofing companies, plumbers, HVAC technicians, electricians, remodelers, landscapers and other home service businesses — designed to show up in local searches and turn visits into quote requests.</p>
-<h2>Built to rank for “service + city” searches</h2>
-<p>Each core service gets its own page — for example roof repair, roof replacement and gutter installation — plus pages for the towns you serve. Combined with <a href="{ctx.u('services/local-seo/')}">local SEO</a> and a well-managed Google Business Profile, this is how contractors climb the map results.</p>
-<p>Already have a site that isn’t bringing in work? Our <a href="{ctx.u('services/website-redesign/')}">website redesign</a> keeps your rankings while upgrading everything else.</p>'''
-    features = [("Click-to-call everywhere", "A sticky call button on mobile so customers reach you in one tap."),
-                ("Quote request forms", "Short forms that capture job type, location and photos."),
-                ("Service pages", "One page per service to rank for specific searches."),
-                ("Service-area pages", "Pages for the towns and neighbourhoods you cover."),
-                ("Project gallery", "Before-and-after photos that prove the quality of your work."),
-                ("Reviews & credentials", "Google reviews, licences, insurance and warranties up front."),
-                ("Emergency messaging", "Clear 24/7 or same-day service details where relevant."),
-                ("Fast mobile speed", "Pages that load quickly even on weak signal.")]
-    faqs = [("How much does a contractor website cost?", f"Our contractor websites start at ${P('starter')}, with most growing businesses choosing the ${P('growth')} package for extra service and area pages."),
-            ("Can you build websites for roofing companies?", "Yes. We build websites for roofers, plumbers, HVAC, electricians, remodelers, landscapers and other home service businesses."),
-            ("Will my contractor website help me get more leads?", "It’s designed to. Clear calls to action, quote forms, reviews and local SEO structure all work together to turn searches into enquiries."),
-            ("Can I show my past projects?", "Yes. We build an easy-to-update gallery for before-and-after photos and project stories.")]
-    return industry_page(ctx, "industries/contractor-website-design/", "Contractors & Home Services",
-        "Contractor website design", "Websites for roofers, plumbers, HVAC, electricians and remodelers — built to win local searches and bring in quote requests.",
-        intro, features, faqs)
-
-@page("industries/dental-website-design/", "Dental Website Design for Dentists & Practices | Floruv",
-      "Dental website design that helps practices attract new patients: online booking, treatment pages, reviews and local SEO. Fast, modern and mobile-first.", priority="0.8")
-def ind_dental(ctx):
-    intro = f'''<h2>A website that makes patients feel at ease</h2>
-<p>Choosing a dentist is personal. Patients look for a practice that feels welcoming, explains treatments clearly and makes booking simple. Good <strong>dental website design</strong> does all three — and helps you appear when people search for a dentist nearby.</p>
-<p>We design calm, modern websites for general, family and cosmetic dental practices, with clear treatment pages, team introductions and a booking path that works perfectly on a phone.</p>
-<h2>Treatment pages that rank locally</h2>
-<p>We create dedicated pages for your key treatments — such as implants, Invisalign, whitening and emergency dentistry — written for patients and structured for search. Combined with <a href="{ctx.u('services/local-seo/')}">local SEO</a>, this helps your practice show up for the treatments that matter most to your business.</p>'''
-    features = [("Online booking", "Link to your booking system or a simple appointment request form."),
-                ("Treatment pages", "Clear, reassuring pages for each service you offer."),
-                ("Meet the team", "Friendly profiles that build trust before the first visit."),
-                ("New patient info", "Insurance, payment options and what to expect."),
-                ("Reviews", "Patient reviews shown where they help people decide."),
-                ("Emergency contact", "A clear path for urgent dental care."),
-                ("Accessibility", "Readable text, good contrast and keyboard-friendly navigation."),
-                ("Local schema", "Structured data that helps Google show your practice.")]
-    faqs = [("How much does a dental website cost?", f"Dental websites start at ${P('starter')}; most practices choose the ${P('growth')} package for full treatment pages and local SEO setup."),
-            ("Can you add online booking to my dental website?", "Yes. We can link to your existing practice booking software or add an appointment request form."),
-            ("Do you write content for dental treatment pages?", "Yes. We help write clear, patient-friendly treatment content that you review before it goes live."),
-            ("Can you redesign my existing dental website?", "Yes. Our redesign process keeps your search rankings while giving your practice a fresh, modern site.")]
-    return industry_page(ctx, "industries/dental-website-design/", "Dentists",
-        "Dental website design", "Modern, welcoming websites for dental practices — with online booking, treatment pages and local SEO that bring in new patients.",
-        intro, features, faqs)
-
-@page("industries/restaurant-website-design/", "Restaurant Website Design | Menus & Bookings | Floruv",
-      "Restaurant website design with mobile-friendly menus, reservations and online ordering links. Fast, beautiful sites that help diners find and choose you.", priority="0.8")
-def ind_restaurant(ctx):
-    intro = f'''<h2>Make diners hungry before they arrive</h2>
-<p>Most people check a restaurant’s website on their phone minutes before deciding where to eat. They want the menu, opening hours, location and a way to book or order — fast. A great <strong>restaurant website design</strong> puts all of that one tap away.</p>
-<p>We build fast, mobile-friendly restaurant and café websites with easy-to-update menus, reservation and ordering links, and photography that does your food justice.</p>
-<h2>Found on Google and Maps</h2>
-<p>With correct opening hours, menu schema and a well-managed Google Business Profile, your restaurant appears for “near me” searches and on Google Maps. Our <a href="{ctx.u('services/local-seo/')}">local SEO service</a> keeps your listing accurate and your reviews growing.</p>'''
-    features = [("Mobile menu", "A real, searchable menu — not a slow PDF."),
-                ("Reservations", "Connect your booking platform or a simple request form."),
-                ("Online ordering", "Links to your ordering or delivery partners."),
-                ("Hours & location", "Opening hours, map and directions always up to date."),
-                ("Photo gallery", "Fast-loading images of your food and space."),
-                ("Events & offers", "Easy updates for specials, events and seasonal menus."),
-                ("Menu schema", "Structured data that helps search engines read your menu."),
-                ("Care plan edits", "Send us menu or price changes and we’ll update them.")]
-    faqs = [("How much does a restaurant website cost?", f"Restaurant websites start at ${P('starter')}. Sites with multiple menus, locations or event pages usually fit the ${P('growth')} package."),
-            ("Can I update my menu myself?", "Yes. We can set up simple menu editing, or update it for you through a care plan."),
-            ("Can you connect online ordering and reservations?", "Yes. We link to the reservation and ordering platforms you already use."),
-            ("Do you build websites for cafés and bars too?", "Yes — cafés, bakeries, bars, food trucks and other hospitality businesses.")]
-    return industry_page(ctx, "industries/restaurant-website-design/", "Restaurants & Cafés",
-        "Restaurant website design", "Beautiful, fast restaurant websites with mobile menus, reservations and ordering links — built to turn hungry searchers into guests.",
-        intro, features, faqs)
-
-@page("industries/law-firm-website-design/", "Law Firm Website Design for Small Firms | Floruv",
-      "Law firm website design for solo attorneys and small firms: professional, trustworthy sites with practice area pages and local SEO that bring in consultations.", priority="0.8")
-def ind_law(ctx):
-    intro = f'''<h2>Build trust before the first consultation</h2>
-<p>People looking for a lawyer are often stressed and comparing several firms. They decide based on credibility, clarity and how easy it is to get in touch. Professional <strong>law firm website design</strong> answers their questions and makes booking a consultation simple.</p>
-<p>We design clean, authoritative websites for solo attorneys and small firms, with clear practice area pages, attorney profiles and consultation forms that respect your clients’ privacy.</p>
-<h2>Practice area pages that rank</h2>
-<p>Each practice area — such as family law, personal injury or immigration — gets its own page, written in plain language and structured for local search. With <a href="{ctx.u('services/local-seo/')}">local SEO</a>, your firm can appear when people search for help in your city. We’ve also built a full recruiting platform for the legal sector — see <a href="{ctx.u('work/')}">our work</a>.</p>'''
-    features = [("Practice area pages", "Clear explanations of each area you handle."),
-                ("Attorney profiles", "Credentials, experience and a human introduction."),
-                ("Consultation forms", "Simple, secure enquiry forms with clear expectations."),
-                ("Trust signals", "Bar memberships, results disclaimers and reviews."),
-                ("Plain-language FAQs", "Answers to common questions in each practice area."),
-                ("Accessibility", "Readable, keyboard-friendly pages for every visitor."),
-                ("Fast & secure", "HTTPS, quick load times and regular updates."),
-                ("Local SEO", "Optimised for “lawyer + city” searches.")]
-    faqs = [("How much does a law firm website cost?", f"Law firm websites start at ${P('starter')}; most firms choose the ${P('growth')} package for full practice area pages and local SEO setup."),
-            ("Do you build websites for solo attorneys?", "Yes. We work with solo practitioners and small firms in the US and UK."),
-            ("Can you write practice area content?", "We can help draft clear, plain-language content for your review. You approve everything, and legal accuracy stays with your firm."),
-            ("Will my website include a consultation form?", "Yes. Every law firm site includes a consultation request form delivered to your inbox.")]
-    return industry_page(ctx, "industries/law-firm-website-design/", "Law Firms",
-        "Law firm website design", "Professional websites for solo attorneys and small law firms — built to earn trust and turn visitors into consultations.",
-        intro, features, faqs)
+for _d in INDUSTRY_DATA:
+    page("industries/" + _d["slug"] + "/", _d["title"], _d["desc"], priority="0.8")(lambda ctx, _d=_d: industry_page(ctx, _d))
 
 # ---------- WORK
 @page("work/", "Our Work | Websites & Web Platforms | Floruv",
@@ -786,7 +712,7 @@ def pricing(ctx):
 <p>Not sure which package fits? Request a <a href="{ctx.u('free-website-audit/')}">free website audit</a> and we’ll recommend the right option for your goals.</p>
 </div><aside class="side"><div class="card"><h3>Need something custom?</h3><p>Web apps, portals, dashboards and complex platforms are quoted individually.</p>
 <p style="margin-top:1.25rem"><a class="btn btn-dark" href="{ctx.u('contact/')}">Request a quote</a></p></div></aside></div></section>
-<section class="section"><div class="container"><div class="section-head"><h2>Pricing questions</h2></div>{faq_html(PRICING_FAQ)}</div></section>
+<section class="section"><div class="container"><div class="section-head center"><h2>Pricing questions</h2></div>{faq_html(PRICING_FAQ)}</div></section>
 {cta_band(ctx)}'''
     offers = {"@type": "OfferCatalog", "name": "Floruv website packages", "itemListElement": [
         {"@type": "Offer", "name": "Starter website", "price": P("starter"), "priceCurrency": "USD"},
@@ -842,7 +768,7 @@ def audit(ctx):
 </ul></div>
 <div class="form-card metal" style="flex:1 1 440px;min-width:0"><h2 style="font-size:26px;margin-bottom:1.25rem">Request your free audit</h2>{form_html(ctx, 'audit')}</div>
 </div></div></section>
-<section class="section section-soft"><div class="container"><div class="section-head"><h2>Audit questions</h2></div>{faq_html(AUDIT_FAQ)}</div></section>'''
+<section class="section section-soft"><div class="container"><div class="section-head center"><h2>Audit questions</h2></div>{faq_html(AUDIT_FAQ)}</div></section>'''
     return body, [bc, faq_schema(AUDIT_FAQ)]
 
 # ---------- CONTACT
