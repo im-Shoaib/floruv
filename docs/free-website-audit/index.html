@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://floruv.com/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Floruv — websites that win you more customers">
+<meta property="og:image:alt" content="Floruv: websites that win you more customers">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Website Audit for Small Businesses | Floruv">
@@ -51,7 +51,7 @@
 <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><strong>Conversions</strong><br><span style="color:var(--body)">How easy it is for visitors to call, book or ask for a quote.</span></div></li>
 </ul></div>
 <div class="form-card metal" style="flex:1 1 440px;min-width:0"><h2 style="font-size:26px;margin-bottom:1.25rem">Request your free audit</h2><form class="form" action="https://formsubmit.co/floruvdigital@gmail.com" method="POST" data-next="../thank-you/">
-<input type="hidden" name="_subject" value="New free website audit request — Floruv">
+<input type="hidden" name="_subject" value="New free website audit request | Floruv">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="">
 <input type="hidden" name="form_type" value="audit">
@@ -87,10 +87,15 @@
 <div class="footer-bottom"><span>© 2026 Floruv. All rights reserved.</span>
 <span><a href="../privacy-policy/">Privacy policy</a> · <a href="../terms/">Terms</a></span></div>
 </div></div></footer>
+<div class="m-cta" aria-label="Quick actions"><a class="btn btn-dark" href="../contact/">Get a quote</a><a class="btn btn-primary" href="../free-website-audit/">Free audit <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <script>
 (function(){var h=document.querySelector('.site-header'),b=document.querySelector('.menu-btn');
 if(b){b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});}
-var f=function(){h.classList.toggle('scrolled',window.scrollY>8);};window.addEventListener('scroll',f,{passive:true});f();
+var mc=document.querySelector('.m-cta');var f=function(){h.classList.toggle('scrolled',window.scrollY>8);if(mc)mc.classList.toggle('show',window.scrollY>520);};
+document.querySelectorAll('.m-scroll').forEach(function(el){var n=el.children.length;if(n<2)return;var d=document.createElement('div');d.className='m-dots';d.setAttribute('aria-hidden','true');
+for(var i=0;i<n;i++){d.appendChild(document.createElement('span'));}el.parentNode.insertBefore(d,el.nextSibling);
+var u=function(){var w=el.children[0].getBoundingClientRect().width+14;var k=Math.min(n-1,Math.round(el.scrollLeft/w));if(el.scrollLeft+el.clientWidth>=el.scrollWidth-4)k=n-1;
+for(var j=0;j<n;j++)d.children[j].classList.toggle('on',j===k);};el.addEventListener('scroll',u,{passive:true});u();});window.addEventListener('scroll',f,{passive:true});f();
 document.querySelectorAll('form[data-next]').forEach(function(fm){var n=fm.querySelector('input[name="_next"]');if(n){n.value=new URL(fm.getAttribute('data-next'),location.href).href;}});
 try{var est=new URLSearchParams(location.search).get('estimate');if(est){var ei=document.querySelector('input[name="estimate"]');if(ei)ei.value=est;var ta=document.querySelector('textarea[name="message"]');if(ta&&!ta.value)ta.value='My website cost calculator estimate: '+est+'\n\n';}}catch(e){}
 })();

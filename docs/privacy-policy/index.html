@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://floruv.com/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Floruv — websites that win you more customers">
+<meta property="og:image:alt" content="Floruv: websites that win you more customers">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy Policy | Floruv">
@@ -44,7 +44,7 @@
 <section class="section" style="padding-top:0"><div class="container prose">
 <p>This privacy policy explains how Floruv (“we”, “us”) handles personal information when you visit this website or contact us.</p>
 <h2>Information we collect</h2>
-<p>When you submit a form on this website, we collect the details you provide — such as your name, email address, website URL, business type and message. We use this only to reply to your enquiry and to provide the services you request.</p>
+<p>When you submit a form on this website, we collect the details you provide, such as your name, email address, website URL, business type and message. We use this only to reply to your enquiry and to provide the services you request.</p>
 <h2>How forms are processed</h2>
 <p>Our forms are delivered to our inbox by FormSubmit (formsubmit.co), a third-party form service. Your submission passes through their service so it can be emailed to us.</p>
 <h2>Cookies and analytics</h2>
@@ -70,10 +70,15 @@
 <div class="footer-bottom"><span>© 2026 Floruv. All rights reserved.</span>
 <span><a href="../privacy-policy/">Privacy policy</a> · <a href="../terms/">Terms</a></span></div>
 </div></div></footer>
+<div class="m-cta" aria-label="Quick actions"><a class="btn btn-dark" href="../contact/">Get a quote</a><a class="btn btn-primary" href="../free-website-audit/">Free audit <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <script>
 (function(){var h=document.querySelector('.site-header'),b=document.querySelector('.menu-btn');
 if(b){b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});}
-var f=function(){h.classList.toggle('scrolled',window.scrollY>8);};window.addEventListener('scroll',f,{passive:true});f();
+var mc=document.querySelector('.m-cta');var f=function(){h.classList.toggle('scrolled',window.scrollY>8);if(mc)mc.classList.toggle('show',window.scrollY>520);};
+document.querySelectorAll('.m-scroll').forEach(function(el){var n=el.children.length;if(n<2)return;var d=document.createElement('div');d.className='m-dots';d.setAttribute('aria-hidden','true');
+for(var i=0;i<n;i++){d.appendChild(document.createElement('span'));}el.parentNode.insertBefore(d,el.nextSibling);
+var u=function(){var w=el.children[0].getBoundingClientRect().width+14;var k=Math.min(n-1,Math.round(el.scrollLeft/w));if(el.scrollLeft+el.clientWidth>=el.scrollWidth-4)k=n-1;
+for(var j=0;j<n;j++)d.children[j].classList.toggle('on',j===k);};el.addEventListener('scroll',u,{passive:true});u();});window.addEventListener('scroll',f,{passive:true});f();
 document.querySelectorAll('form[data-next]').forEach(function(fm){var n=fm.querySelector('input[name="_next"]');if(n){n.value=new URL(fm.getAttribute('data-next'),location.href).href;}});
 try{var est=new URLSearchParams(location.search).get('estimate');if(est){var ei=document.querySelector('input[name="estimate"]');if(ei)ei.value=est;var ta=document.querySelector('textarea[name="message"]');if(ta&&!ta.value)ta.value='My website cost calculator estimate: '+est+'\n\n';}}catch(e){}
 })();

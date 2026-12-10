@@ -9,6 +9,9 @@ Static, SEO-optimized website for **Floruv** — web design, local SEO and websi
 | `src/assets/` | CSS, font, logo, favicons and share image. |
 | `build.py` | Site generator: page content, SEO titles/descriptions, schema, sitemap. |
 | `industries.py` | Content for the 12 industry pages (`INDUSTRY_DATA`) plus their extra sections — customer questions, pages, searches, mistakes, FAQs (`INDUSTRY_EXTRA`). |
+| `photos.py` | Photo slots: file name, alt text and the prompt for every image. A photo only appears on the site when its file exists. |
+| `tools/prepare_photos.py` | Crops and converts your generated images (from `photos-src/`) into fast `.webp` files. |
+| `IMAGE-PROMPTS.md` | Copy-paste prompts for all site images. |
 | `blog.py` | Guides/articles (`BLOG_POSTS`). Add a dict to publish a new article — it gets its own page, schema, sitemap entry and cards automatically. |
 | `SEO-KEYWORDS.md` | Keyword map and next SEO steps. |
 | `SEO-RESEARCH.md` | Competitor research, strategy and the 15-article content plan. |

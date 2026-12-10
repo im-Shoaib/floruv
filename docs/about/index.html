@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://floruv.com/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Floruv — websites that win you more customers">
+<meta property="og:image:alt" content="Floruv: websites that win you more customers">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About Floruv | Web Design Studio for Local Businesses">
@@ -42,9 +42,9 @@
 <main id="main">
 <section class="page-hero"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">About</li></ol></nav>
 <p class="eyebrow" style="margin-top:1.5rem"><span class="dot"></span>About Floruv</p>
-<h1>Flow + revolution for local businesses</h1><p class="lead">Floruv combines two ideas: flow — websites that feel effortless to use — and revolution — changing how local businesses win customers online.</p></div></section><section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">
+<h1>Flow + revolution for local businesses</h1><p class="lead">Floruv combines two ideas: flow, meaning websites that feel effortless to use, and revolution, meaning a better way for local businesses to win customers online.</p></div></section><section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">
 <h2>Who we are</h2>
-<p>Floruv is a remote-first web design studio founded by <strong>Shoaib Ahmad</strong>, a full-stack web developer with more than four and a half years of experience building custom websites and web platforms for clients around the world — from a legal careers platform in Morocco to a travel agency in Uruguay.</p>
+<p>Floruv is a remote-first web design studio founded by <strong>Shoaib Ahmad</strong>, a full-stack web developer with more than four and a half years of experience building custom websites and web platforms for clients around the world, from a legal careers platform in Morocco to a travel agency in Uruguay.</p>
 <p>Floruv brings together developers, designers and SEO specialists under one roof, so small businesses get the expertise of an agency with the attention of a dedicated partner.</p>
 <h2>What we believe</h2>
 <ul><li><strong>Results over decoration.</strong> A beautiful website that doesn’t bring in customers isn’t doing its job.</li>
@@ -53,10 +53,10 @@
 <li><strong>Honest advice.</strong> If something won’t help your business, we’ll tell you.</li></ul>
 <h2>How we work with clients in the US and UK</h2>
 <p>We work remotely with businesses across time zones. Our core team is based in Pakistan (GMT+5), which means progress is usually ready for review when your working day starts. You get one point of contact, weekly updates by email, and calls whenever you need them.</p>
-</div><aside class="side"><div class="card metal"><span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Work with Floruv</h3><p>Tell us about your business and we’ll suggest the best next step — no pressure.</p>
+</div><aside class="side"><div class="card metal"><span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Work with Floruv</h3><p>Tell us about your business and we’ll suggest the best next step, no pressure.</p>
 <p style="margin-top:1.25rem"><a class="btn btn-primary" href="../contact/">Contact us</a></p></div></aside></div></section>
 <section class="section" aria-label="Get started"><div class="container">
-<div class="cta-band metal"><div><h2>Find out what your website is costing you.</h2><p>Get a free, honest audit of your current website — speed, mobile, Google visibility and conversions — with clear next steps.</p></div>
+<div class="cta-band metal"><div><h2>Find out what your website is costing you.</h2><p>Get a free, honest audit of your current website: speed, mobile, Google visibility and conversions, with clear next steps.</p></div>
 <div class="cta-actions"><a class="btn btn-primary" href="../free-website-audit/">Get my free audit <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <a class="btn btn-light" href="../contact/">Talk to us</a></div><span class="ring" aria-hidden="true"></span></div>
 </div></section></main>
@@ -76,10 +76,15 @@
 <div class="footer-bottom"><span>© 2026 Floruv. All rights reserved.</span>
 <span><a href="../privacy-policy/">Privacy policy</a> · <a href="../terms/">Terms</a></span></div>
 </div></div></footer>
+<div class="m-cta" aria-label="Quick actions"><a class="btn btn-dark" href="../contact/">Get a quote</a><a class="btn btn-primary" href="../free-website-audit/">Free audit <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <script>
 (function(){var h=document.querySelector('.site-header'),b=document.querySelector('.menu-btn');
 if(b){b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});}
-var f=function(){h.classList.toggle('scrolled',window.scrollY>8);};window.addEventListener('scroll',f,{passive:true});f();
+var mc=document.querySelector('.m-cta');var f=function(){h.classList.toggle('scrolled',window.scrollY>8);if(mc)mc.classList.toggle('show',window.scrollY>520);};
+document.querySelectorAll('.m-scroll').forEach(function(el){var n=el.children.length;if(n<2)return;var d=document.createElement('div');d.className='m-dots';d.setAttribute('aria-hidden','true');
+for(var i=0;i<n;i++){d.appendChild(document.createElement('span'));}el.parentNode.insertBefore(d,el.nextSibling);
+var u=function(){var w=el.children[0].getBoundingClientRect().width+14;var k=Math.min(n-1,Math.round(el.scrollLeft/w));if(el.scrollLeft+el.clientWidth>=el.scrollWidth-4)k=n-1;
+for(var j=0;j<n;j++)d.children[j].classList.toggle('on',j===k);};el.addEventListener('scroll',u,{passive:true});u();});window.addEventListener('scroll',f,{passive:true});f();
 document.querySelectorAll('form[data-next]').forEach(function(fm){var n=fm.querySelector('input[name="_next"]');if(n){n.value=new URL(fm.getAttribute('data-next'),location.href).href;}});
 try{var est=new URLSearchParams(location.search).get('estimate');if(est){var ei=document.querySelector('input[name="estimate"]');if(ei)ei.value=est;var ta=document.querySelector('textarea[name="message"]');if(ta&&!ta.value)ta.value='My website cost calculator estimate: '+est+'\n\n';}}catch(e){}
 })();
