@@ -34,7 +34,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" id="top"><div class="container nav">
 <a class="brand" href="/" aria-label="Floruv home"><img src="/assets/img/floruv-logo.png" alt="Floruv" width="600" height="129"></a>
-<nav aria-label="Main"><ul class="nav-links" id="nav-links"><li><a href="/services/">Services</a></li><li><a href="/industries/">Industries</a></li><li><a href="/work/">Work</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li class="mobile-cta"><a class="btn btn-primary" href="/free-website-audit/">Free website audit</a></li></ul></nav>
+<nav aria-label="Main"><ul class="nav-links" id="nav-links"><li><a href="/services/">Services</a></li><li><a href="/industries/">Industries</a></li><li><a href="/work/">Work</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/blog/">Guides</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li class="mobile-cta"><a class="btn btn-primary" href="/free-website-audit/">Free website audit</a></li></ul></nav>
 <div class="nav-cta"><a class="btn btn-dark btn-sm" href="/free-website-audit/">Free website audit</a>
 <button class="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
@@ -54,6 +54,7 @@
 <div class="footer-col"><h2>Industries</h2><ul><li><a href="/industries/contractor-website-design/">Contractors & Remodelers</a></li><li><a href="/industries/roofing-website-design/">Roofing Companies</a></li><li><a href="/industries/plumber-hvac-website-design/">Plumbers & HVAC</a></li><li><a href="/industries/cleaning-company-website-design/">Cleaning Services</a></li><li><a href="/industries/landscaping-website-design/">Landscaping & Lawn Care</a></li><li><a href="/industries/auto-repair-website-design/">Auto Repair Shops</a></li><li><a href="/industries/">All industries →</a></li></ul></div>
 <div class="footer-col"><h2>Company</h2><ul>
 <li><a href="/work/">Our work</a></li><li><a href="/pricing/">Pricing</a></li>
+<li><a href="/website-cost-calculator/">Website cost calculator</a></li><li><a href="/blog/">Guides</a></li>
 <li><a href="/about/">About Floruv</a></li><li><a href="/free-website-audit/">Free website audit</a></li>
 <li><a href="/contact/">Contact</a></li></ul></div>
 </div>
@@ -65,6 +66,7 @@
 if(b){b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});}
 var f=function(){h.classList.toggle('scrolled',window.scrollY>8);};window.addEventListener('scroll',f,{passive:true});f();
 document.querySelectorAll('form[data-next]').forEach(function(fm){var n=fm.querySelector('input[name="_next"]');if(n){n.value=new URL(fm.getAttribute('data-next'),location.href).href;}});
+try{var est=new URLSearchParams(location.search).get('estimate');if(est){var ei=document.querySelector('input[name="estimate"]');if(ei)ei.value=est;var ta=document.querySelector('textarea[name="message"]');if(ta&&!ta.value)ta.value='My website cost calculator estimate: '+est+'\n\n';}}catch(e){}
 })();
 </script>
 </body>

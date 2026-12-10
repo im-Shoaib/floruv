@@ -5,7 +5,8 @@ Edit CONFIG below (domain, email, prices), then run:  python3 build.py
 Output: docs/ (the live site, clean URLs). Add --preview to also build preview/ (index.html links, for opening files locally).
 """
 import json, os, shutil, sys
-from industries import INDUSTRY_DATA
+from industries import INDUSTRY_DATA, INDUSTRY_EXTRA
+from blog import BLOG_POSTS
 
 # ---------------------------------------------------------------- CONFIG
 CONFIG = {
@@ -13,12 +14,22 @@ CONFIG = {
     "name": "Floruv",
     "email": "floruvdigital@gmail.com",
     "founder": "Shoaib Ahmad",
-    "updated": "2026-11-16",
+    "updated": "2026-12-10",
     "prices": {                                  # starting prices shown on the site (USD)
         "starter": "499",
         "growth": "999",
         "care": "79",
         "seo": "249",
+    },
+    "addons": {                                  # add-on prices used on Pricing + the cost calculator (USD)
+        "extra_page": 49,        # each page above 10
+        "copy_page": 35,         # we write the copy, per page
+        "logo": 149,             # simple logo design
+        "booking": 99,           # booking / appointment integration
+        "ordering": 99,          # menu + online ordering links
+        "blog": 149,             # blog setup with 1 starter article
+        "multilingual": 249,     # second language
+        "gbp_setup": 99,         # Google Business Profile setup (included in Growth)
     },
     "same_as": [],                               # add LinkedIn / Facebook URLs when ready
 }
@@ -74,7 +85,7 @@ SERVICES = [
      "Hosting, updates, backups, security and small edits — handled every month for one flat fee."),
 ]
 INDUSTRIES = [("industries/" + d["slug"] + "/", d["label"], d["icon"]) for d in INDUSTRY_DATA]
-NAV = [("services/", "Services"), ("industries/", "Industries"), ("work/", "Work"), ("pricing/", "Pricing"), ("about/", "About"), ("contact/", "Contact")]
+NAV = [("services/", "Services"), ("industries/", "Industries"), ("work/", "Work"), ("pricing/", "Pricing"), ("blog/", "Guides"), ("about/", "About"), ("contact/", "Contact")]
 
 # ---------------------------------------------------------------- HELPERS
 class Ctx:
@@ -264,6 +275,7 @@ def footer(ctx):
 <div class="footer-col"><h2>Industries</h2><ul>{ind}</ul></div>
 <div class="footer-col"><h2>Company</h2><ul>
 <li><a href="{ctx.u('work/')}">Our work</a></li><li><a href="{ctx.u('pricing/')}">Pricing</a></li>
+<li><a href="{ctx.u('website-cost-calculator/')}">Website cost calculator</a></li><li><a href="{ctx.u('blog/')}">Guides</a></li>
 <li><a href="{ctx.u('about/')}">About Floruv</a></li><li><a href="{ctx.u('free-website-audit/')}">Free website audit</a></li>
 <li><a href="{ctx.u('contact/')}">Contact</a></li></ul></div>
 </div>
@@ -275,6 +287,7 @@ def footer(ctx):
 if(b){{b.addEventListener('click',function(){{var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}});}}
 var f=function(){{h.classList.toggle('scrolled',window.scrollY>8);}};window.addEventListener('scroll',f,{{passive:true}});f();
 document.querySelectorAll('form[data-next]').forEach(function(fm){{var n=fm.querySelector('input[name="_next"]');if(n){{n.value=new URL(fm.getAttribute('data-next'),location.href).href;}}}});
+try{{var est=new URLSearchParams(location.search).get('estimate');if(est){{var ei=document.querySelector('input[name="estimate"]');if(ei)ei.value=est;var ta=document.querySelector('textarea[name="message"]');if(ta&&!ta.value)ta.value='My website cost calculator estimate: '+est+'\\n\\n';}}}}catch(e){{}}
 }})();
 </script>
 </body>
@@ -292,6 +305,7 @@ def form_html(ctx, kind):
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="">
 <input type="hidden" name="form_type" value="{kind}">
+<input type="hidden" name="estimate" value="">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="row"><label>Your name<input type="text" name="name" autocomplete="name" required></label>
 <label>Email address<input type="email" name="email" autocomplete="email" required></label></div>
@@ -391,6 +405,13 @@ def home(ctx):
 {pricing_cards(ctx, compact=True)}
 </div></section>
 
+{promises_html(ctx)}
+<section class="section"><div class="container"><div class="calc-teaser metal">
+<div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Free tool</p><h2>What will your website cost?</h2>
+<p>Answer a few quick questions and get an instant price estimate — no email required.</p></div>
+<a class="btn btn-primary" href="{ctx.u('website-cost-calculator/')}">Open the cost calculator {icon('arrow')}</a></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><h2>Guides for local business owners</h2>
+<p>Straight answers to the questions we hear most — written for owners, not marketers.</p></div>{blog_cards(ctx)}</div></section>
 <section class="section section-soft"><div class="container">
 <div class="section-head center"><h2>Frequently asked questions</h2><p>Quick answers about cost, timelines and how we work. Still curious? <a href="{ctx.u('contact/')}">Send us a message.</a></p></div>
 {faq_html(HOME_FAQ)}
@@ -459,6 +480,9 @@ def services_hub(ctx):
 
 # ---------- SERVICE PAGES
 def service_page(ctx, path, name, eyebrow, h1, lead, intro_html, included, who, faqs, price_line, related_links, service_type):
+    ex = SERVICE_EXTRA.get(path, {})
+    faqs = faqs + ex.get("faqs", [])
+    extra_html = ex["html"](ctx) if "html" in ex else ""
     hero, bc = page_hero(ctx, [("services/", "Services"), (path, name)], eyebrow, h1, lead)
     body = hero + f'''
 <section class="section" style="padding-top:1rem"><div class="container two-col">
@@ -470,7 +494,9 @@ def service_page(ctx, path, name, eyebrow, h1, lead, intro_html, included, who, 
 {checklist(included)}</div></section>
 <section class="section"><div class="container"><div class="section-head"><h2>Who it’s for</h2></div>
 <div class="grid g-3">{"".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in who)}</div>
-{related(ctx, related_links)}</div></section>
+{related(ctx, related_links)}
+{guide_links(ctx, ex.get("guides", ["small-business-website-cost", "website-not-getting-leads"]))}</div></section>
+{extra_html}
 <section class="section section-soft"><div class="container"><div class="section-head center"><h2>{name}: frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
 {cta_band(ctx)}'''
     svc = {"@type": "Service", "name": name, "serviceType": service_type, "provider": {"@id": CONFIG["site_url"] + "/#organization"},
@@ -626,7 +652,8 @@ def svc_care(ctx):
 
 # ---------- INDUSTRIES (content lives in industries.py)
 def fill(ctx, text):
-    rep = {"{STARTER}": P("starter"), "{GROWTH}": P("growth"),
+    rep = {"{STARTER}": P("starter"), "{GROWTH}": P("growth"), "{CARE_P}": P("care"), "{SEO_P}": P("seo"),
+           "{CALC}": ctx.u("website-cost-calculator/"), "{PRICING}": ctx.u("pricing/"), "{CONTACT}": ctx.u("contact/"),
            "{LOCAL_SEO}": ctx.u("services/local-seo/"), "{REDESIGN}": ctx.u("services/website-redesign/"),
            "{CUSTOM}": ctx.u("services/custom-website-design/"), "{CARE}": ctx.u("services/website-maintenance/"),
            "{WORK}": ctx.u("work/"), "{AUDIT}": ctx.u("free-website-audit/")}
@@ -634,6 +661,8 @@ def fill(ctx, text):
         text = text.replace(k, v)
     for d in INDUSTRY_DATA:
         text = text.replace("{IND:" + d["slug"] + "}", ctx.u("industries/" + d["slug"] + "/"))
+    for b in BLOG_POSTS:
+        text = text.replace("{POST:" + b["slug"] + "}", ctx.u("blog/" + b["slug"] + "/"))
     return text
 
 @page("industries/", "Website Design for Local Businesses by Industry | Floruv",
@@ -651,18 +680,37 @@ def industries_hub(ctx):
 
 def industry_page(ctx, d):
     path = "industries/" + d["slug"] + "/"
-    faqs = [(q, fill(ctx, a)) for q, a in d["faqs"]]
+    x = INDUSTRY_EXTRA[d["slug"]]
+    faqs = [(q, fill(ctx, a)) for q, a in d["faqs"] + x["faqs"]]
     hero, bc = page_hero(ctx, [("industries/", "Industries"), (path, d["label"])], "Industry websites", d["h1"], d["lead"])
-    others = [x for x in INDUSTRY_DATA if x["slug"] != d["slug"]][:6]
+    others = [o for o in INDUSTRY_DATA if o["slug"] != d["slug"]][:6]
+    short = d["h1"].replace(" website design", "").replace(" design", "")
+    asks = "".join(f'<li><span class="num">{i + 1:02d}</span><p>{a}</p></li>' for i, a in enumerate(x["asks"]))
+    pages_list = "".join(f'<li>{icon("check")}<span>{p}</span></li>' for p in x["pages"])
+    mistakes = "".join(f'<article class="card"><span class="tag">Mistake {i + 1}</span><h3>{t}</h3><p>{why}</p></article>' for i, (t, why) in enumerate(x["mistakes"]))
+    searches = "".join(f'<span class="chip chip-search">{icon("search")}{s}</span>' for s in x["searches"])
     body = hero + f'''
 <section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">{fill(ctx, d["intro"])}</div>
 <aside class="side"><div class="card metal"><span class="icon-tile">{icon('chart')}</span><h3>Free website audit</h3>
 <p>See how your current site compares to the top competitors in your area — free, with clear next steps.</p>
-<p style="margin-top:1.25rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free audit</a></p></div></aside></div></section>
+<p style="margin-top:1.25rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free audit</a></p>
+<p style="margin-top:.75rem"><a href="{ctx.u('website-cost-calculator/')}" style="color:#fff">Or estimate your website cost →</a></p></div></aside></div></section>
+<section class="section section-soft"><div class="container"><div class="section-head"><h2>What customers check before they call</h2>
+<p>Your website should answer these four questions in seconds. We build every page around them.</p></div>
+<ol class="ask-list">{asks}</ol></div></section>
+<section class="section"><div class="container two-col"><div class="main">
+<h2 class="h2">Pages every {short.lower()} website needs</h2>
+<p class="lead" style="margin:.75rem 0 1.5rem">A clear structure helps customers find answers fast — and gives Google one strong page for each search you want to win.</p>
+<ul class="page-list">{pages_list}</ul></div>
+<aside class="side"><div class="card"><h3>What your customers type into Google</h3><p>Real search patterns we structure pages around (we swap in your city):</p>
+<div class="search-chips">{searches}</div></div></aside></div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>What your website needs</h2><p>The features that turn local searches into real customers in your industry.</p></div>{checklist(d["features"])}</div></section>
-<section class="section"><div class="container"><div class="section-head"><h2>Our services for {d["label"].lower()}</h2></div>{service_cards(ctx)}
-{related(ctx, [("industries/" + x["slug"] + "/", x["label"]) for x in others] + [("industries/", "All industries")], "Other industries we build for")}</div></section>
-<section class="section section-soft"><div class="container"><div class="section-head center"><h2>Frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
+<section class="section"><div class="container"><div class="section-head"><h2>Common website mistakes we fix</h2><p>We see these on most {d["label"].lower()} websites we audit — and each one quietly costs enquiries.</p></div>
+<div class="grid g-3">{mistakes}</div></div></section>
+<section class="section section-soft"><div class="container"><div class="section-head"><h2>Our services for {d["label"].lower()}</h2></div>{service_cards(ctx)}
+{related(ctx, [("industries/" + o["slug"] + "/", o["label"]) for o in others] + [("industries/", "All industries")], "Other industries we build for")}
+{guide_links(ctx, ["small-business-website-cost", "website-not-getting-leads", "website-vs-google-business-profile"])}</div></section>
+<section class="section"><div class="container"><div class="section-head center"><h2>{d["h1"]}: frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
 {cta_band(ctx)}'''
     svc = {"@type": "Service", "name": d["h1"], "serviceType": "Web design", "provider": {"@id": CONFIG["site_url"] + "/#organization"},
            "audience": {"@type": "BusinessAudience", "name": d["label"]},
@@ -701,7 +749,11 @@ PRICING_FAQ = [
 def pricing(ctx):
     hero, bc = page_hero(ctx, [("pricing/", "Pricing")], "Pricing", "Simple, fixed website pricing",
         "No hourly billing and no surprise invoices. Choose a starting package, and we’ll confirm a fixed price after a free consultation.", ctas=False)
-    body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{pricing_cards(ctx)}</div></section>
+    body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{pricing_cards(ctx)}
+<p style="margin-top:1.5rem"><a class="btn btn-ghost" href="{ctx.u('website-cost-calculator/')}">Estimate your exact price with the calculator {icon('arrow')}</a></p></div></section>
+{addons_html(ctx)}
+{compare_html(ctx)}
+{promises_html(ctx)}
 <section class="section section-soft"><div class="container two-col"><div class="main prose">
 <h2>What affects the price of a website?</h2>
 <p>Every business is different, so your final fixed quote depends on a few things:</p>
@@ -842,6 +894,276 @@ def notfound(ctx):
 <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="{ctx.u('')}">Back to home</a><a class="btn btn-ghost" href="{ctx.u('services/')}">Our services</a></div>
 </div></section>'''
     return body, []
+
+# ---------------------------------------------------------------- SHARED v3 BLOCKS (research-driven)
+def A(key):
+    return CONFIG["addons"][key]
+
+def promises_html(ctx):
+    items = [("shield", "You own everything", "Your website, domain, content and logins are yours. No hostage clauses."),
+             ("check", "Fixed price, in writing", "A clear scope and one price before any work starts."),
+             ("refresh", "No long-term contracts", "Projects are one-time. Monthly plans cancel anytime."),
+             ("bolt", "30 days of free fixes", "If anything breaks after launch, we fix it — free for 30 days."),
+             ("clock", "Replies within one business day", "One point of contact, weekly updates, no chasing.")]
+    lis = "".join(f'<li><span class="p-icon">{icon(i)}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, t, d in items)
+    return f'''<section class="section" aria-labelledby="promises-h"><div class="container"><div class="section-head"><h2 id="promises-h">Our promises</h2>
+<p>The things owners tell us went wrong with their last web designer — so we put them in writing.</p></div><ul class="promises">{lis}</ul></div></section>'''
+
+def addons_html(ctx):
+    rows = [("Extra page (above 10)", f"${A('extra_page')} / page"), ("We write your copy", f"${A('copy_page')} / page"),
+            ("Simple logo design", f"${A('logo')}"), ("Booking or appointment integration", f"${A('booking')}"),
+            ("Menu + online ordering links", f"${A('ordering')}"), ("Blog setup + first article", f"${A('blog')}"),
+            ("Second language", f"${A('multilingual')}"), ("Google Business Profile setup", f"${A('gbp_setup')} (free with Growth)")]
+    trs = "".join(f"<tr><td>{n}</td><td>{p}</td></tr>" for n, p in rows)
+    return f'''<section class="section section-soft"><div class="container two-col"><div class="main">
+<h2 class="h2">Add-ons, priced up front</h2><p class="lead" style="margin:.75rem 0 1.5rem">Most quotes hide these until the invoice. Here they are.</p>
+<div class="table-wrap"><table class="compare-table"><thead><tr><th scope="col">Add-on</th><th scope="col">Price (USD)</th></tr></thead><tbody>{trs}</tbody></table></div></div>
+<aside class="side"><div class="card"><h3>Not included in any quote</h3><p>Your domain name (about $10–$20 a year) and paid third-party apps you choose, such as a booking system subscription. We’ll tell you about every one before you commit.</p></div></aside></div></section>'''
+
+def compare_html(ctx):
+    return f'''<section class="section"><div class="container"><div class="section-head"><h2>How Floruv compares</h2>
+<p>The four ways small businesses usually get a website — and what each really costs you.</p></div>
+<div class="table-wrap"><table class="compare-table compare-wide">
+<thead><tr><th scope="col"></th><th scope="col">DIY builder</th><th scope="col">Freelancer</th><th scope="col">Large agency</th><th scope="col" class="hl-col">Floruv</th></tr></thead>
+<tbody>
+<tr><th scope="row">Typical cost to build</th><td>Monthly plan + your time</td><td>$500–$5,000+</td><td>$5,000–$15,000+</td><td class="hl-col">From ${P('starter')} fixed</td></tr>
+<tr><th scope="row">Who builds it</th><td>You</td><td>One person</td><td>A team you rarely speak to</td><td class="hl-col">A small team, one contact</td></tr>
+<tr><th scope="row">Typical timeline</th><td>Several weekends</td><td>2–6 weeks</td><td>Often 6–16 weeks</td><td class="hl-col">2–4 weeks</td></tr>
+<tr><th scope="row">Local SEO structure</th><td>Up to you</td><td>Varies</td><td>Usually, at extra cost</td><td class="hl-col">Built in</td></tr>
+<tr><th scope="row">You own the site</th><td>Platform-locked</td><td>Usually</td><td>Sometimes</td><td class="hl-col">Always</td></tr>
+<tr><th scope="row">After launch</th><td>You maintain it</td><td>Depends on availability</td><td>Retainers</td><td class="hl-col">30 days free fixes, optional care plan</td></tr>
+</tbody></table></div>
+<p class="note">Freelancer and agency cost ranges from <a href="https://wpengine.com/blog/how-much-does-a-small-business-website-cost-in-2026/" rel="noopener" target="_blank">WP Engine’s 2026 cost guide</a>. Read our full breakdown: <a href="{ctx.u('blog/small-business-website-cost/')}">How much does a small business website cost?</a></p>
+</div></section>'''
+
+def post_by_slug(slug):
+    return next(b for b in BLOG_POSTS if b["slug"] == slug)
+
+def guide_links(ctx, slugs, title="Helpful guides"):
+    items = "".join(f'<li><a href="{ctx.u("blog/" + s + "/")}">{post_by_slug(s)["title"]}</a></li>' for s in slugs)
+    return f'<div class="guide-links"><h2>{title}</h2><ul>{items}</ul></div>'
+
+def blog_cards(ctx, exclude=None):
+    out = []
+    for b in BLOG_POSTS:
+        if b["slug"] == exclude:
+            continue
+        out.append(f'''<article class="card post-card"><span class="tag">{b["category"]} · {b["read_min"]} min read</span>
+<h3><a href="{ctx.u("blog/" + b["slug"] + "/")}">{b["title"]}</a></h3><p>{b["excerpt"]}</p>
+<a class="card-link" href="{ctx.u("blog/" + b["slug"] + "/")}" aria-label="Read: {b["title"]}">Read the guide {icon('arrow')}</a></article>''')
+    return f'<div class="grid g-3">{"".join(out)}</div>'
+
+# ---------- service page extras
+def _custom_extra(ctx):
+    return f'''<section class="section"><div class="container"><div class="section-head"><h2>Custom website or template?</h2>
+<p>Templates are fine for testing an idea. If your business depends on local leads, here’s why owners switch to custom.</p></div>
+<div class="table-wrap"><table class="compare-table"><thead><tr><th scope="col"></th><th scope="col">Template / builder site</th><th scope="col" class="hl-col">Floruv custom site</th></tr></thead><tbody>
+<tr><th scope="row">Design</th><td>Shared with thousands of sites</td><td class="hl-col">Built around your services and customers</td></tr>
+<tr><th scope="row">Speed on mobile</th><td>Often slowed by heavy builders and apps</td><td class="hl-col">Lightweight, hand-written code</td></tr>
+<tr><th scope="row">Service & area pages</th><td>You plan and write them yourself</td><td class="hl-col">Planned for the searches you want to win</td></tr>
+<tr><th scope="row">Accessibility</th><td>Varies by template</td><td class="hl-col">Readable contrast, labels and keyboard-friendly</td></tr>
+<tr><th scope="row">Ownership</th><td>Tied to the platform</td><td class="hl-col">Yours — move hosting anytime</td></tr>
+</tbody></table></div></div></section>'''
+
+def _redesign_extra(ctx):
+    steps = ["Crawl and record every existing URL, title and ranking page", "Audit speed, mobile usability, SEO and conversions", "Keep the content that ranks; rewrite what doesn’t convert",
+             "Design and build the new site on a private staging link", "Map every old URL to its new home with 301 redirects", "Test forms, tracking, speed and every device before launch",
+             "Launch, resubmit the sitemap and request indexing in Search Console", "Monitor rankings and fix anything that slips for 30 days"]
+    lis = "".join(f'<li><span class="num">{i + 1:02d}</span><p>{s}</p></li>' for i, s in enumerate(steps))
+    return f'''<section class="section"><div class="container"><div class="section-head"><h2>Our SEO-safe redesign checklist</h2>
+<p>The steps that protect the rankings you’ve already earned — skipped by most cheap redesigns.</p></div><ol class="ask-list ask-8">{lis}</ol></div></section>'''
+
+def _seo_extra(ctx):
+    return f'''<section class="section"><div class="container two-col"><div class="main prose">
+<h2>Ready for AI search, too</h2>
+<p>More customers now ask ChatGPT or Google’s AI features to recommend a local business. These tools lean on the same foundations as local SEO: accurate, consistent business details, reviews, and clear pages that plainly explain what you do and where.</p>
+<p>Your own website matters here — in BrightLocal’s study of AI local search results, business websites were 42% of all the citations AI tools used (<a href="https://www.brightlocal.com/research/local-ai-visibility-study/" rel="noopener" target="_blank">BrightLocal</a>). Our local SEO work keeps your details consistent everywhere and structures your service pages so they’re easy for both Google and AI tools to understand.</p>
+<h2>Your first 90 days</h2>
+<ul><li><strong>Month 1:</strong> audit, keyword research, Google Business Profile clean-up, fix technical issues.</li>
+<li><strong>Month 2:</strong> service and area pages, citations, review request system.</li>
+<li><strong>Month 3:</strong> content improvements, rank tracking and your first full report.</li></ul></div>
+<aside class="side"><div class="card"><h3>Read first</h3><p>Not sure whether you need a website, a Google profile or both?</p><p style="margin-top:1rem"><a href="{ctx.u('blog/website-vs-google-business-profile/')}">Website vs Google Business Profile →</a></p></div></aside></div></section>'''
+
+def _care_extra(ctx):
+    return f'''<section class="section"><div class="container"><div class="section-head"><h2>Care plan vs doing it yourself</h2>
+<p>You can maintain a website yourself. Here’s what that actually involves.</p></div>
+<div class="table-wrap"><table class="compare-table"><thead><tr><th scope="col">Task</th><th scope="col">On your own</th><th scope="col" class="hl-col">With a Floruv care plan</th></tr></thead><tbody>
+<tr><th scope="row">Software & security updates</th><td>Check and update regularly, fix anything they break</td><td class="hl-col">Done and tested for you</td></tr>
+<tr><th scope="row">Backups</th><td>Set up, store off-site, test restores</td><td class="hl-col">Daily, off-site, restore on request</td></tr>
+<tr><th scope="row">Downtime</th><td>Find out when a customer tells you</td><td class="hl-col">Monitored — we’re alerted first</td></tr>
+<tr><th scope="row">Small edits</th><td>Learn the editor or pay per change</td><td class="hl-col">Included every month</td></tr>
+<tr><th scope="row">Cost</th><td>Your time + emergency fixes</td><td class="hl-col">From ${P('care')}/month, cancel anytime</td></tr>
+</tbody></table></div></div></section>'''
+
+SERVICE_EXTRA = {
+    "services/custom-website-design/": dict(html=_custom_extra, faqs=[
+        ("What platform do you build on?", "We hand-code lightweight websites, or build on WordPress when you need to edit lots of content yourself. We recommend what fits your business — not what’s easiest for us."),
+        ("Can you build my website if I don’t have a logo?", f"Yes. We can design a simple, professional logo as an add-on (${A('logo')}), or work with the one you have."),
+        ("Is the website accessible?", "We design with readable contrast, proper headings, labelled forms and keyboard-friendly navigation, following WCAG 2.2 guidance.")]),
+    "services/website-redesign/": dict(html=_redesign_extra, faqs=[
+        ("How do I know if I need a redesign or just fixes?", "If the site is reasonably modern and fast, targeted fixes may be enough. If it’s slow, hard to update or more than five or six years old, a redesign is usually more cost-effective. A free audit will tell you."),
+        ("Will my website be offline during the redesign?", "No. We build the new site on a private staging link and switch over in minutes once you approve it."),
+        ("Can you redesign a website someone else built?", "Yes. Most of our redesigns are sites built by someone else, on WordPress, Wix, Squarespace or custom code.")],
+        guides=["website-not-getting-leads", "small-business-website-cost"]),
+    "services/local-seo/": dict(html=_seo_extra, faqs=[
+        ("Does local SEO help with ChatGPT and Google AI results?", "Yes. AI tools rely on the same signals — accurate business details, reviews and clear service pages — so good local SEO improves your chances there too."),
+        ("Do I need a website for local SEO?", "You can rank in Google Maps with a profile alone, but a website with service and area pages lets you compete for far more searches. See our guide: website vs Google Business Profile."),
+        ("What reports will I get?", "A plain-English monthly report: what we did, where you rank for your main keywords, and calls, clicks and direction requests from your Google profile.")],
+        guides=["website-vs-google-business-profile", "website-not-getting-leads"]),
+    "services/website-maintenance/": dict(html=_care_extra, faqs=[
+        ("What happens if my website gets hacked?", "With a care plan, we clean it up and restore a working backup. Regular updates and monitoring make it much less likely in the first place."),
+        ("Do unused edit hours roll over?", "Small edit time is per month and doesn’t roll over, which keeps the plan price low. Bigger changes are quoted separately up front."),
+        ("Can I upgrade or downgrade my plan?", "Yes, anytime. Plans are month to month.")],
+        guides=["small-business-website-cost", "website-not-getting-leads"]),
+}
+
+# ---------- BLOG
+@page("blog/", "Small Business Website & Local SEO Guides | Floruv",
+      "Practical guides for local business owners: website costs, getting more leads, Google Business Profile and local SEO — written in plain English.", priority="0.7")
+def blog_hub(ctx):
+    hero, bc = page_hero(ctx, [("blog/", "Guides")], "Guides",
+        "Guides for small business owners",
+        "Straight answers about websites, local SEO and getting more customers online — written for owners, not marketers.", ctas=False)
+    body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{blog_cards(ctx)}</div></section>{cta_band(ctx)}'''
+    return body, [bc, {"@type": "Blog", "name": "Floruv Guides", "url": abs_url("blog/"), "publisher": {"@id": CONFIG["site_url"] + "/#organization"}}]
+
+def author_box(ctx):
+    return f'''<aside class="author-box" aria-label="About the author"><span class="author-mark">{icon('globe')}</span><div>
+<p class="author-name">Written by {CONFIG['founder']}</p>
+<p>Founder of Floruv and a full-stack web developer with more than four and a half years of experience building custom websites and web platforms for clients around the world.</p>
+<p><a href="{ctx.u('about/')}">About Floruv →</a></p></div></aside>'''
+
+def blog_post(ctx, b):
+    path = "blog/" + b["slug"] + "/"
+    bc_html, bc = breadcrumbs(ctx, [("blog/", "Guides"), (path, b["title"])])
+    faqs = [(q, fill(ctx, a)) for q, a in b["faqs"]]
+    toc = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in b["toc"])
+    sources = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in b["sources"])
+    rel_names = {"pricing/": "Pricing", "website-cost-calculator/": "Website cost calculator", "services/custom-website-design/": "Custom website design",
+                 "services/local-seo/": "Local SEO", "free-website-audit/": "Free website audit", "services/website-redesign/": "Website redesign"}
+    rel = related(ctx, [(p, rel_names[p]) for p in b["related"]], "Related")
+    date_h = "10 December 2026" if b["date"] == "2026-12-10" else b["date"]
+    body = f'''<article class="post"><header class="page-hero post-hero"><div class="container">{bc_html}
+<p class="eyebrow" style="margin-top:1.5rem"><span class="dot"></span>{b["category"]}</p>
+<h1>{b["title"]}</h1><p class="lead">{b["desc"]}</p>
+<p class="post-meta">By <a href="{ctx.u('about/')}">{CONFIG['founder']}</a> · Updated <time datetime="{b["date"]}">{date_h}</time> · {b["read_min"]} min read</p></div></header>
+<div class="container two-col post-layout"><div class="main prose">{fill(ctx, b["body"])}
+<h2 id="faq">Frequently asked questions</h2><div class="faq faq-left">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faqs)}</div>
+<h2 id="sources">Sources</h2><ol class="sources">{sources}</ol>
+{author_box(ctx)}{rel}</div>
+<aside class="side"><nav class="card toc" aria-label="On this page"><h2>On this page</h2><ol>{toc}<li><a href="#faq">FAQs</a></li></ol></nav>
+<div class="card metal" style="margin-top:1rem"><h3>Free website audit</h3><p>Get a prioritised fix list for your own website.</p>
+<p style="margin-top:1rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free audit</a></p></div></aside></div></article>
+<section class="section section-soft"><div class="container"><div class="section-head"><h2>More guides</h2></div>{blog_cards(ctx, exclude=b["slug"])}</div></section>
+{cta_band(ctx)}'''
+    posting = {"@type": "BlogPosting", "headline": b["title"], "description": b["desc"], "datePublished": b["date"], "dateModified": b["date"],
+               "author": {"@type": "Person", "name": CONFIG["founder"], "url": abs_url("about/")},
+               "publisher": {"@id": CONFIG["site_url"] + "/#organization"}, "mainEntityOfPage": abs_url(path),
+               "image": abs_url("assets/img/og-image.jpg"), "articleSection": b["category"], "inLanguage": "en"}
+    return body, [bc, posting, faq_schema(faqs)]
+
+for _b in BLOG_POSTS:
+    page("blog/" + _b["slug"] + "/", _b["seo_title"], _b["desc"], priority="0.7")(lambda ctx, _b=_b: blog_post(ctx, _b))
+
+# ---------- WEBSITE COST CALCULATOR
+CALC_FAQ = [
+    ("How accurate is this website cost estimate?", "It uses our real package and add-on prices, so it’s a close guide. Your final fixed price is confirmed in writing after a short free consultation."),
+    ("Why does the number of pages matter so much?", "Each page needs planning, writing, design and SEO work. More focused service and area pages also mean more searches you can rank for."),
+    ("Is the estimate in US dollars?", "Yes. We work with clients in the US, UK and worldwide and invoice in USD; we’re happy to quote in GBP on request."),
+    ("Do I have to give my email to see the price?", "No. The estimate appears instantly. Send it to us only if you want an exact fixed quote."),
+]
+
+CALC_JS = r"""
+(function(){
+  var C = __CFG__;
+  var f = document.getElementById('calc'); if(!f) return;
+  var out = {price: document.getElementById('c-price'), range: document.getElementById('c-range'), monthly: document.getElementById('c-monthly'),
+             pkg: document.getElementById('c-pkg'), list: document.getElementById('c-list'), pages: document.getElementById('c-pages-v'), cta: document.getElementById('c-cta')};
+  function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function calc(){
+    var pages = parseInt(f.pages.value, 10); out.pages.textContent = pages;
+    var lines = [], base, pkg;
+    if(pages <= 5){ base = C.starter; pkg = 'Starter website'; }
+    else if(pages <= 10){ base = C.growth; pkg = 'Growth website'; }
+    else { base = C.growth + (pages - 10) * C.extra_page; pkg = 'Growth website + ' + (pages - 10) + ' extra pages'; }
+    lines.push([pkg + ' (' + pages + ' pages)', base]);
+    var total = base;
+    function add(on, label, amt){ if(on){ lines.push([label, amt]); total += amt; } }
+    add(f.copy.checked, 'We write your copy (' + pages + ' pages)', C.copy_page * pages);
+    add(f.logo.checked, 'Simple logo design', C.logo);
+    add(f.booking.checked, 'Booking / appointments', C.booking);
+    add(f.ordering.checked, 'Menu + online ordering links', C.ordering);
+    add(f.blog.checked, 'Blog setup + first article', C.blog);
+    add(f.multi.checked, 'Second language', C.multilingual);
+    if(f.gbp.checked){ if(pages > 5){ lines.push(['Google Business Profile setup', 0]); } else { add(true, 'Google Business Profile setup', C.gbp_setup); } }
+    var monthly = 0, mlines = [];
+    if(f.care.checked){ monthly += C.care; mlines.push('Care plan ' + money(C.care) + '/mo'); }
+    if(f.seo.checked){ monthly += C.seo; mlines.push('Local SEO ' + money(C.seo) + '/mo'); }
+    var high = Math.ceil(total * 1.15 / 10) * 10;
+    out.price.textContent = money(total);
+    out.range.textContent = 'Typical fixed quote: ' + money(total) + ' – ' + money(high) + ' one-time';
+    out.monthly.textContent = monthly ? ('Plus ' + money(monthly) + '/month (' + mlines.join(' + ') + ')') : 'No monthly plan selected';
+    out.pkg.textContent = pkg;
+    out.list.innerHTML = '';
+    lines.forEach(function(l){ var li = document.createElement('li'); var a = document.createElement('span'); a.textContent = l[0];
+      var b = document.createElement('span'); b.textContent = l[1] ? money(l[1]) : 'Included'; li.appendChild(a); li.appendChild(b); out.list.appendChild(li); });
+    var summary = pkg + ', ' + pages + ' pages, est. ' + money(total) + (monthly ? (' + ' + money(monthly) + '/mo') : '');
+    out.cta.href = out.cta.getAttribute('data-base') + '?estimate=' + encodeURIComponent(summary);
+  }
+  f.addEventListener('input', calc); f.addEventListener('change', calc); calc();
+})();
+"""
+
+@page("website-cost-calculator/", "Website Cost Calculator for Small Businesses | Floruv",
+      "Free website cost calculator: estimate what your small business website will cost in seconds — pages, features, copywriting and monthly plans. No email needed.", priority="0.9")
+def calculator(ctx):
+    hero, bc = page_hero(ctx, [("website-cost-calculator/", "Website Cost Calculator")], "Free tool",
+        "Website cost calculator",
+        "Get an instant estimate for your small business website — based on our real, published prices. No email required.", ctas=False)
+    cfg = {"starter": int(P("starter")), "growth": int(P("growth")), "care": int(P("care")), "seo": int(P("seo")), **CONFIG["addons"]}
+    js = CALC_JS.replace("__CFG__", json.dumps(cfg))
+    def chk(name, label, hint, checked=False):
+        return f'<label class="c-opt"><input type="checkbox" name="{name}"{" checked" if checked else ""}><span><strong>{label}</strong><small>{hint}</small></span></label>'
+    contact_base = ctx.u("contact/")
+    body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container"><div class="calc-wrap">
+<form id="calc" class="calc-form card" onsubmit="return false" aria-label="Website cost calculator">
+<fieldset><legend>1. How many pages do you need?</legend>
+<label class="c-range"><span>Pages: <strong id="c-pages-v">6</strong></span><input type="range" name="pages" min="1" max="30" value="6" aria-describedby="pages-hint"></label>
+<p id="pages-hint" class="form-note">Typical local business: home, 3–6 service pages, about, reviews, contact. Add one page per extra service or town.</p></fieldset>
+<fieldset><legend>2. Content &amp; branding</legend>
+{chk("copy", "Write the website copy for me", f"${A('copy_page')} per page — clear, search-friendly text")}
+{chk("logo", "I need a logo", f"Simple professional logo — ${A('logo')}")}</fieldset>
+<fieldset><legend>3. Features</legend>
+{chk("booking", "Online booking or appointments", f"Connect your booking tool — ${A('booking')}")}
+{chk("ordering", "Menu & online ordering links", f"For restaurants and cafés — ${A('ordering')}")}
+{chk("blog", "Blog setup", f"With your first article — ${A('blog')}")}
+{chk("multi", "Second language", f"Full site in two languages — ${A('multilingual')}")}
+{chk("gbp", "Google Business Profile setup", f"Free with 6+ pages, otherwise ${A('gbp_setup')}", True)}</fieldset>
+<fieldset><legend>4. After launch (monthly, optional)</legend>
+{chk("care", "Website care plan", f"Hosting, updates, backups, edits — ${P('care')}/month", True)}
+{chk("seo", "Local SEO", f"Rank higher in Google Maps — ${P('seo')}/month")}</fieldset>
+</form>
+<aside class="calc-result metal" aria-live="polite"><p class="c-label">Your estimate</p><p class="c-price" id="c-price">$0</p>
+<p class="c-range-text" id="c-range"></p><p class="c-monthly" id="c-monthly"></p>
+<p class="c-label" style="margin-top:1.25rem">Recommended: <span id="c-pkg"></span></p><ul class="c-list" id="c-list"></ul>
+<a class="btn btn-primary" id="c-cta" data-base="{contact_base}" href="{contact_base}">Get my exact fixed quote {icon('arrow')}</a>
+<p class="c-small">Estimates use our published prices in USD. Your fixed price is confirmed in writing before work starts.</p></aside>
+</div></div></section>
+<section class="section section-soft"><div class="container two-col"><div class="main prose">
+<h2>How we estimate website costs</h2>
+<p>Most of the price of a small business website comes from three things: <strong>how many pages</strong> you need, <strong>who writes the content</strong>, and <strong>which features</strong> you add. This calculator uses the same package and add-on prices we publish on our <a href="{ctx.u('pricing/')}">pricing page</a>, so the number you see is close to the quote you’ll get.</p>
+<h3>Pages</h3><p>Up to 5 pages fits our Starter package; 6–10 pages fits Growth, which also includes Google Business Profile setup and local SEO structure. Beyond 10, each extra page is ${A('extra_page')}.</p>
+<h3>Content</h3><p>If you supply your own text and photos, there’s no extra charge. If you’d like us to write clear, search-friendly copy, it’s ${A('copy_page')} per page.</p>
+<h3>Monthly costs</h3><p>Optional. A care plan keeps your site fast and secure; local SEO helps you climb the map results. Both are month to month.</p>
+<p>Comparing quotes from other designers? Read <a href="{ctx.u('blog/small-business-website-cost/')}">how much a small business website really costs</a>.</p></div>
+<aside class="side"><div class="card"><h3>Prefer to talk it through?</h3><p>Tell us about your business and we’ll recommend the right setup — no pressure.</p><p style="margin-top:1rem"><a class="btn btn-dark" href="{ctx.u('contact/')}">Contact us</a></p></div></aside></div></section>
+<section class="section"><div class="container"><div class="section-head center"><h2>Calculator questions</h2></div>{faq_html(CALC_FAQ)}</div></section>
+{cta_band(ctx)}
+<script>{js}</script>'''
+    app = {"@type": "WebApplication", "name": "Floruv Website Cost Calculator", "url": abs_url("website-cost-calculator/"), "applicationCategory": "BusinessApplication",
+           "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@id": CONFIG["site_url"] + "/#organization"}}
+    return body, [bc, app, faq_schema(CALC_FAQ)]
+
 
 # ---------------------------------------------------------------- BUILD
 def build(out_dir, preview):

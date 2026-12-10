@@ -1,4 +1,4 @@
-# Floruv — keyword map (Nov 2026)
+# Floruv — keyword map (updated Dec 2026)
 
 Target market: small / local businesses in the US & UK. Strategy: one page = one main keyword,
 long-tail "service + niche" terms first (easier to rank, buyer intent), broad terms later.
@@ -26,6 +26,10 @@ treat them as direction, not exact numbers. Check again in Google Search Console
 | `/industries/real-estate-website-design/` | real estate website design | realtor website design, real estate agent website | |
 | `/industries/law-firm-website-design/` | law firm website design | attorney website design, small law firm website | competitive, high value |
 | `/pricing/` | small business website cost | how much does a website cost for a small business, website pricing | answers price questions directly |
+| `/website-cost-calculator/` | website cost calculator | website cost estimator, how much will my website cost, small business website price calculator | free tool — competitors hide prices |
+| `/blog/small-business-website-cost/` | how much does a small business website cost | website cost 2026, web design cost for small business, freelancer vs agency cost | links to pricing + calculator |
+| `/blog/website-vs-google-business-profile/` | do I need a website if I have a google business profile | google business profile vs website | links to local SEO |
+| `/blog/website-not-getting-leads/` | website not getting leads | why is my website not getting calls, website not converting | links to redesign + audit |
 | `/free-website-audit/` | free website audit | free website review, website audit for small business | lead magnet |
 
 Avoid for now (too competitive for a new domain): "web design company" (~22k/mo, high difficulty),
@@ -34,7 +38,6 @@ Avoid for now (too competitive for a new domain): "web design company" (~22k/mo,
 ## Next SEO steps after launch
 1. Add the site to Google Search Console and submit `sitemap.xml`.
 2. Create a Google Business Profile for Floruv (service-area business, no address shown).
-3. Write 2 blog posts a month answering buyer questions (e.g. "How much does a contractor website cost in 2026?",
-   "Website redesign checklist for small businesses"), each linking to its service page.
+3. Write 2 guides a month from the 15-article plan in `SEO-RESEARCH.md`, each linking to its service page.
 4. Add real client reviews and project screenshots as they come in.
 5. Get listed on Clutch, DesignRush, GoodFirms and LinkedIn company page (backlinks + trust).

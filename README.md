@@ -8,8 +8,10 @@ Static, SEO-optimized website for **Floruv** — web design, local SEO and websi
 | `docs/` | The built website. GitHub Pages serves this folder. **Don't edit by hand** — it is regenerated. |
 | `src/assets/` | CSS, font, logo, favicons and share image. |
 | `build.py` | Site generator: page content, SEO titles/descriptions, schema, sitemap. |
-| `industries.py` | Content for the 12 industry pages — add a new entry to create a new industry page. |
+| `industries.py` | Content for the 12 industry pages (`INDUSTRY_DATA`) plus their extra sections — customer questions, pages, searches, mistakes, FAQs (`INDUSTRY_EXTRA`). |
+| `blog.py` | Guides/articles (`BLOG_POSTS`). Add a dict to publish a new article — it gets its own page, schema, sitemap entry and cards automatically. |
 | `SEO-KEYWORDS.md` | Keyword map and next SEO steps. |
+| `SEO-RESEARCH.md` | Competitor research, strategy and the 15-article content plan. |
 
 ## Edit and rebuild
 1. Change text, prices or settings in `build.py` (prices and domain are in `CONFIG` at the top).
@@ -25,7 +27,8 @@ Custom domain (once bought): Settings → Pages → Custom domain → `floruv.co
 The site is built for the domain in `CONFIG["site_url"]` (currently `https://floruv.com`); pages also work on a sub-path, but the 404 page and SEO canonical links are only correct on the real domain.
 
 ## Before launch
-- **Prices:** `CONFIG["prices"]` holds starting prices (starter 499, growth 999, care 79/mo, local SEO 249/mo) — set your own and rebuild.
+- **Prices:** `CONFIG["prices"]` holds starting prices (starter 499, growth 999, care 79/mo, local SEO 249/mo) and `CONFIG["addons"]` the add-on prices. The pricing page, comparison table and cost calculator all read from these — set your own and rebuild.
+- **Promises:** check you're happy with the promises in `promises_html()` (30 days of free fixes, reply within one business day).
 - **Forms (FormSubmit):** the first submission sends an activation email to `floruvdigital@gmail.com`. Confirm it once — send a test form yourself first.
 - **Social profiles:** add LinkedIn / Facebook URLs to `CONFIG["same_as"]`.
 

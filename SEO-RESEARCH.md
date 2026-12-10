@@ -1,0 +1,109 @@
+# Floruv — SEO & competitor research (December 2026)
+
+Goal: find out who ranks for the searches Floruv wants (US/UK local-business website buyers), what their pages do,
+where they are weak, and turn that into site changes + a content plan.
+
+Audience kept in mind throughout: **owners of small local service businesses** (trades, clinics, salons, restaurants,
+realtors, small law firms) — busy, not technical, price-sensitive, burned before by slow or vanished web designers.
+They search in plain words: *"how much does a website cost"*, *"roofing website design"*, *"why is my website not getting calls"*.
+
+---
+
+## 1. Who ranks (23 sites/pages reviewed)
+
+Two kinds of competitors show up for our keywords:
+
+**A. Agencies selling to local / home-service businesses** (compete for "roofing website design", "contractor web design" etc.)
+
+| # | Site | What they do well | Gap we can use |
+|---|---|---|---|
+| 1 | WebFX | Huge content hub: "examples" lists (23 roofing site examples), cost guides with ranges, free calculators | Enterprise feel; quotes hidden behind forms |
+| 2 | Blue Corona | Home-services only, case-study numbers, "75% judge credibility by design" stat | No visible prices; WordPress templates for smaller budgets |
+| 3 | Hook Agency | Strong roofing niche, long "red flags" / examples posts (22-min reads), location-page advice | Aimed at larger roofers; no small-budget offer |
+| 4 | Thrive Agency | Case-study % lifts on niche pages | Generic copy reused across niches |
+| 5 | Straight North | Clean niche landing page | Thin: mostly "why you need a website" copy |
+| 6 | Huemor | Honest FAQ ("agencies are all over the map on price") | Premium price point |
+| 7 | FreshySites | Clear WordPress process, FAQ on mobile | Generic across industries |
+| 8 | Seattle Web Design | "Lead generation not a brochure" positioning | Local-city brand, not national |
+| 9 | RYNO Strategic Solutions | "1,000+ contractors", fully managed sites, 3-step process | Contracts/managed lock-in |
+| 10 | NEWMEDIA | Geo-specific service pages explained as a feature | Long, sales-heavy pages |
+| 11 | 1Digital Agency | Contractor page with clear CTA | Pushes own CMS (platform lock-in) |
+| 12 | PaperStreet | Three flat-fee packages for home services | Prices still not on the page |
+| 13 | iMarket Solutions | Home-service specialist | Thin page, no FAQs |
+| 14 | Blue Collar Websites (Thumbtack) | "Trades priced out of web design" — affordable positioning | Tiny brand, no content |
+| 15 | Fiverr/Dribbble sellers | Cheap, fast | No trust, no ownership clarity |
+
+**B. Content sites that own the research-stage searches** ("small business website cost", "DIY vs hire")
+
+| # | Site | What ranks | Gap we can use |
+|---|---|---|---|
+| 16 | WP Engine | 2026 cost guide: freelancers $500–$5,000+, agencies $5,000–$15,000+ | Written to sell hosting, not services |
+| 17 | Hostinger | Cost guide updated Oct 2026; hosting $3–15/mo | Pushes its own builder |
+| 18 | WebsiteSetup | Developer rates $50–95/hr, 40–80 hours | No local-business angle |
+| 19 | Elementor | "$10,000–$35,000" — scares small owners | Unrealistic for local businesses |
+| 20 | WebFX cost page | "$1,000–$48,000" range + methodology | Range too wide to be useful |
+| 21 | Clutch | DIY vs agency data: 54% hire, 46% DIY | Directory, not a provider |
+| 22 | Jobber / Housecall Pro | Trade-specific website guides & examples | Software vendors, don't build sites |
+| 23 | WPZOOM / dev.to posts (SleekSky, formgrid) | "Trades spend $1,500–$5,000" style answers | Thin authority |
+
+## 2. What the winners have in common
+1. **Long, specific pages** (roughly 1,500–3,000 words) for both service and guide pages.
+2. **Many FAQs** (8–13) answering price, timeline, ownership and "will it rank".
+3. **Numbers**: price ranges, timelines, case-study percentages, cited statistics.
+4. **Industry-specific detail** — pages for each trade, with "examples" and "must-have" lists.
+5. **Comparison tables** (DIY vs freelancer vs agency).
+6. **Free tools** (WebFX "instant quote" and marketing calculators) to capture early-stage buyers.
+
+## 3. Where they are weak (our angle)
+- **Prices hidden** behind "get a quote" — owners hate this. → Floruv shows prices, add-ons and a working calculator.
+- **Platform lock-in / contracts** → Floruv "You own everything", "No long-term contracts" promises.
+- **Same copy pasted across industries** → each Floruv industry page now has its own customer questions, page list, real search terms, common mistakes and 7–9 FAQs.
+- **Stats without sources** → Floruv guides cite every number with a link.
+- **Nobody explains AI search for small businesses** in plain English → a section on the Local SEO page + a planned guide.
+
+## 4. Market facts used on the site (with sources)
+- Freelancers $500–$5,000+, agencies $5,000–$15,000+ — WP Engine, updated Nov 2026.
+- 54% of small businesses hire a pro, 46% build it themselves — Clutch.
+- Business websites are a major source for AI local recommendations — BrightLocal (ChatGPT: 58% of sources were business websites; Local AI Visibility Study 2026).
+- AI is now a top source of local business recommendations — BrightLocal Local Consumer Review Survey 2026.
+- 5,006 federal ADA lawsuits in H1 2026, up 9% — Seyfarth Shaw via Stacker/Clym; food service was over a third of website suits in 2025 — Clym.
+
+## 5. What was implemented (Dec 2026)
+| Change | Why |
+|---|---|
+| **Website cost calculator** `/website-cost-calculator/` (works instantly, no email, sends estimate to the contact form) | Competitors hide prices; calculator captures "website cost" searchers and gives a lead with context |
+| **Guides section** `/blog/` + 3 long articles with TOC, sources, author box, FAQ and `BlogPosting` schema | Wins research-stage searches and feeds internal links to money pages |
+| **Industry pages expanded** (12): customer questions, pages needed, real searches, mistakes, extra FAQs | Beat thin, copy-pasted niche pages |
+| **Service pages expanded**: custom vs template table, SEO-safe redesign checklist, AI-search section + 90-day plan, care plan vs DIY table, +3 FAQs each | Depth + objection handling |
+| **Pricing page**: add-ons with prices, DIY/freelancer/agency/Floruv comparison table, promises | Transparency is the main differentiator |
+| **Promises strip** on home + pricing | Trust signals owners care about |
+| Navigation "Guides", footer links, internal links from every service/industry page to guides | Crawl depth + topical authority |
+
+## 6. Article plan — 15 ideas (3 already published)
+
+| # | Title (working) | Main keyword | Intent | Links to |
+|---|---|---|---|---|
+| 1 | ✅ How Much Does a Small Business Website Cost in 2026? | small business website cost | research → buy | Pricing, calculator |
+| 2 | ✅ Website vs Google Business Profile: Do You Need Both? | do I need a website if I have a google business profile | research | Local SEO |
+| 3 | ✅ Why Your Small Business Website Isn't Getting Leads (12 Fixes) | website not getting leads | problem-aware | Redesign, audit |
+| 4 | Wix vs Hiring a Web Designer: Which Is Cheaper Over 3 Years? | wix vs web designer | comparison | Custom design, calculator |
+| 5 | 15 Questions to Ask Before Hiring a Web Designer | questions to ask a web designer | ready to buy | Pricing, promises |
+| 6 | Roofing Website Checklist: 14 Things That Win Inspections | roofing website checklist | niche | Roofing page |
+| 7 | Plumbing & HVAC Websites: Must-Haves for Emergency Calls | plumber website must haves | niche | Plumber/HVAC page |
+| 8 | How to Get More Google Reviews (Without Breaking the Rules) | how to get more google reviews | local SEO | Local SEO |
+| 9 | How to Show Up in ChatGPT & Google AI Results as a Local Business | AI search local business | trend | Local SEO |
+| 10 | ADA Website Compliance for Small Businesses (2026 Guide) | ada website compliance small business | risk | Redesign, care |
+| 11 | Website Redesign Checklist: How Not to Lose Your Google Rankings | website redesign checklist | ready to buy | Redesign |
+| 12 | Website Maintenance: What It Includes and What It Should Cost | website maintenance cost | research | Care plans |
+| 13 | Dental Website Must-Haves for New-Patient Bookings | dental website design tips | niche | Dental page |
+| 14 | Restaurant Website Checklist: Menu, Ordering & Reservations | restaurant website checklist | niche | Restaurant page |
+| 15 | Service Area Pages: How to Rank in Every Town You Serve | service area pages | local SEO | Local SEO, contractor |
+
+Publishing rhythm suggestion: 2 guides a month, alternating "money" topics (4, 5, 11, 12) with niche topics (6, 7, 13, 14).
+Each guide: 1,500–2,500 words, one comparison table, cited numbers, 5–8 FAQs, links to one service page + one industry page + the calculator.
+
+## 7. Off-site next steps
+1. Google Search Console + sitemap; Bing Webmaster Tools.
+2. Floruv Google Business Profile (service-area business).
+3. Profiles on Clutch, DesignRush, GoodFirms, LinkedIn — these directories rank and AI tools cite them.
+4. Ask every client for a review and a case study (before/after, calls/leads numbers).
