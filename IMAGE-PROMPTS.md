@@ -114,23 +114,13 @@ An attorney in a suit jacket listening to a client across a wooden desk in a sma
 
 ### 14. `custom-website-design.png`
 
-Used on: industry pages. Alt text: Web designer sketching website layouts next to a large monitor.
-
-```
-A web designer at a tidy desk sketching website wireframes in a notebook next to a large monitor showing a colourful, out-of-focus web page design. Studio with plants and daylight, coffee cup, focused creative mood. Photorealistic documentary-style photo, shot on a full-frame camera with a 35mm lens, natural light, real textures and small everyday imperfections, candid moment (people not posing or looking at the camera), true-to-life colours, shallow depth of field. No text, no logos, no brand names, no watermarks, no readable screens. Landscape 3:2 (1536 x 1024).
-```
-
-## Service pages
-
-### 15. `custom-website-design.png`
-
 Used on: service pages. Alt text: Web designer sketching website layouts next to a large monitor.
 
 ```
 A web designer at a tidy desk sketching website wireframes in a notebook next to a large monitor showing a colourful, out-of-focus web page design. Studio with plants and daylight, coffee cup, focused creative mood. Photorealistic documentary-style photo, shot on a full-frame camera with a 35mm lens, natural light, real textures and small everyday imperfections, candid moment (people not posing or looking at the camera), true-to-life colours, shallow depth of field. No text, no logos, no brand names, no watermarks, no readable screens. Landscape 3:2 (1536 x 1024).
 ```
 
-### 16. `website-redesign.png`
+### 15. `website-redesign.png`
 
 Used on: service pages. Alt text: Designer comparing an old and a new website layout on a laptop and a tablet.
 
@@ -138,7 +128,7 @@ Used on: service pages. Alt text: Designer comparing an old and a new website la
 Close view of a designer's hands at a desk comparing two website layouts, one on a laptop and one on a tablet, both screens softly out of focus. Printed page mockups with sticky notes spread on the desk, natural light. Photorealistic documentary-style photo, shot on a full-frame camera with a 35mm lens, natural light, real textures and small everyday imperfections, candid moment (people not posing or looking at the camera), true-to-life colours, shallow depth of field. No text, no logos, no brand names, no watermarks, no readable screens. Landscape 3:2 (1536 x 1024).
 ```
 
-### 17. `local-seo.png`
+### 16. `local-seo.png`
 
 Used on: service pages. Alt text: Customer looking up local businesses on a map app while walking down a high street.
 
@@ -146,7 +136,7 @@ Used on: service pages. Alt text: Customer looking up local businesses on a map 
 A young woman standing on a small-town high street holding her phone with a generic map app showing location pins (no logos, screen slightly blurred), independent shop fronts behind her, late afternoon light. Photorealistic documentary-style photo, shot on a full-frame camera with a 35mm lens, natural light, real textures and small everyday imperfections, candid moment (people not posing or looking at the camera), true-to-life colours, shallow depth of field. No text, no logos, no brand names, no watermarks, no readable screens. Landscape 3:2 (1536 x 1024).
 ```
 
-### 18. `website-maintenance.png`
+### 17. `website-maintenance.png`
 
 Used on: service pages. Alt text: Web developer checking website performance charts on a monitor.
 
@@ -156,7 +146,7 @@ A web developer sitting at a desk reviewing simple performance charts on a monit
 
 ## Guides (articles)
 
-### 19. `small-business-website-cost.png`
+### 18. `small-business-website-cost.png`
 
 Used on: guides (articles). Alt text: Small business owner planning a website budget with a laptop and notebook.
 
@@ -164,7 +154,7 @@ Used on: guides (articles). Alt text: Small business owner planning a website bu
 A small business owner in his 40s at a kitchen table planning a budget with an open laptop, a notebook with handwritten numbers, a calculator and a mug of coffee. Morning light, focused and thoughtful expression. Photorealistic documentary-style photo, shot on a full-frame camera with a 35mm lens, natural light, real textures and small everyday imperfections, candid moment (people not posing or looking at the camera), true-to-life colours, shallow depth of field. No text, no logos, no brand names, no watermarks, no readable screens. Landscape 3:2 (1536 x 1024).
 ```
 
-### 20. `website-vs-google-business-profile.png`
+### 19. `website-vs-google-business-profile.png`
 
 Used on: guides (articles). Alt text: Person searching for a nearby business on their phone outside a row of local shops.
 
@@ -172,7 +162,7 @@ Used on: guides (articles). Alt text: Person searching for a nearby business on 
 Over-the-shoulder view of a person on a city sidewalk looking at a phone showing a generic map with business pins (screen softly blurred, no logos), a row of local shops and cafés in front of them, golden-hour light. Photorealistic documentary-style photo, shot on a full-frame camera with a 35mm lens, natural light, real textures and small everyday imperfections, candid moment (people not posing or looking at the camera), true-to-life colours, shallow depth of field. No text, no logos, no brand names, no watermarks, no readable screens. Landscape 3:2 (1536 x 1024).
 ```
 
-### 21. `website-not-getting-leads.png`
+### 20. `website-not-getting-leads.png`
 
 Used on: guides (articles). Alt text: Shop owner looking at a laptop with a quiet phone on the counter.
 
@@ -182,7 +172,7 @@ The owner of a small hardware or gift shop leaning on the counter, looking at a 
 
 ## About page
 
-### 22. `about.png`
+### 21. `about.png`
 
 Used on: about page. Alt text: Web design workspace with a laptop, sketches and notes.
 
