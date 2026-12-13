@@ -438,9 +438,9 @@ def home(ctx):
 </ol></div></section>
 
 <section class="section section-soft"><div class="container">
-<div class="section-head"><h2>Recent work</h2><p>Custom platforms and websites built for clients worldwide, plus web tools we build and run ourselves.</p></div>
+<div class="section-head"><h2>Recent work</h2><p>Real websites we’ve built for local businesses and companies around the world.</p></div>
 <div class="grid g-3 m-scroll">
-{work_cards(ctx, limit=3)}
+{work_cards(ctx, keys=["roofing", "cleaning", "travel"])}
 </div>
 <p style="margin-top:2rem"><a class="btn btn-ghost" href="{ctx.u('work/')}">View all work {icon('arrow')}</a></p>
 </div></section>
@@ -468,22 +468,87 @@ def home(ctx):
 
 # ---------- shared cards
 WORK = [
-    ("Legal careers platform", "Platform · PHP / MySQL", "linear-gradient(135deg,#2B1066 0%,#0A0A0B 70%)",
-     "A full job and recruiting platform for the legal sector in Morocco: employer dashboards, candidate profiles, job alerts and an admin panel, built and extended over several phases.", None),
-    ("Travel agency website rebuild", "Rebuild · Laravel", "linear-gradient(135deg,#1F1F23 0%,#3A1B8C 100%)",
-     "A slow, hard-to-manage WordPress site rebuilt in Laravel for a travel agency in Uruguay: faster pages, cleaner structure and easier content updates.", None),
-    ("PagePulsar", "Our product · Website checkup tool", "linear-gradient(135deg,#0A0A0B 0%,#7322FC 140%)",
-     "A free website checkup tool for local businesses (restaurants, dentists, contractors) that scores a site and explains what to fix.", "https://pagepulsar.online"),
-    ("ProjectCostKit", "Our product · Calculators", "linear-gradient(135deg,#36363C 0%,#0A0A0B 70%)",
-     "Home improvement cost calculators and guides for homeowners and home service businesses in the US and UK.", "https://projectcostkit.com"),
+    dict(key="tutoring", cat="local", title="Tutoring business website", where="Melbourne, Australia", icon="layers",
+         desc="A focused website for a specialist VCE Biology tutor, built to turn parents' and students' visits into enquiries.",
+         built=["Program, results and reviews sections", "Enquiry buttons on every section", "FAQ for parents and students", "Fast, mobile-first layout"],
+         tech=["HTML", "CSS", "JavaScript"]),
+    dict(key="roofing", cat="local", title="Roofing contractor website", where="Roofing company", icon="roof",
+         desc="A multi-page website for a roofing company, with strong calls to action and a project gallery that builds trust before the first call.",
+         built=["Home, about, services and contact pages", "Project gallery", "Call Now and Get a Quote buttons", "Mobile-friendly navigation"],
+         tech=["HTML", "CSS", "JavaScript"]),
+    dict(key="cleaning", cat="local", title="Cleaning company website", where="Netherlands", icon="sparkle",
+         desc="A Dutch-language website for a professional cleaning company, organised by sector and service with a quote request on every page.",
+         built=["Sector and service pages", "Clear step-by-step process section", "Quote request flow", "Built as a fast single-page app"],
+         tech=["React", "React Router"]),
+    dict(key="pizzeria", cat="local", title="Pizzeria website", where="Spain", icon="utensils",
+         desc="A playful, fully custom website for a pizzeria, with an illustrated brand style that matches the restaurant itself.",
+         built=["Full menu with prices by category", "Events, about and contact pages", "Online ordering links", "Custom illustrated design"],
+         tech=["HTML", "CSS", "JavaScript"]),
+    dict(key="tech-company", cat="business", title="Software company website", where="Technology company", icon="layers",
+         desc="A multi-page company website presenting a group of digital platforms for careers, skills and financial growth.",
+         built=["Platform overview and detail sections", "About, why us and partners pages", "Contact page", "Responsive, animated layout"],
+         tech=["HTML", "CSS", "JavaScript"]),
+    dict(key="it-services", cat="business", title="IT services company website", where="IT agency", icon="monitor",
+         desc="A complete website for an IT services company, with a page for each service and a blog to support search visibility.",
+         built=["Separate service pages (web, ecommerce, marketing)", "Blog", "Free quote call to action", "About and contact pages"],
+         tech=["HTML", "CSS", "JavaScript"]),
+    dict(key="finance-jp", cat="business", title="Business finance landing page", where="Japan", icon="chart",
+         desc="A Japanese-language lead generation page for an invoice finance company, designed around a short consultation form.",
+         built=["Consultation request form above the fold", "Trust badges and review score", "Benefit and comparison sections", "Mobile-first layout"],
+         tech=["HTML", "CSS", "JavaScript"]),
+    dict(key="travel", cat="platform", title="Travel agency and hotel websites", where="Uruguay and Brazil", icon="globe",
+         desc="A slow WordPress site rebuilt as a fast Laravel platform for a travel agency, followed by a second site for a hotel and thermal resort.",
+         built=["Trip search, packages and promotions", "Easy admin for pages, offers and enquiries", "Reservation request system with email alerts", "WordPress importer and 301 redirects to keep rankings"],
+         tech=["Laravel", "Livewire", "Filament", "Tailwind"]),
+    dict(key="legal", cat="platform", title="Legal careers platform", where="Morocco", icon="scale",
+         desc="A job and recruitment platform for the legal sector, built and extended over several phases with the same client.",
+         built=["Recruiter space for posting jobs", "Candidate profiles and applications", "Articles and news section", "Admin panel"],
+         tech=["PHP", "MySQL"], bg="linear-gradient(135deg,#2B1066 0%,#0A0A0B 70%)"),
+    dict(key="parts", cat="platform", title="Vehicle parts marketplace features", where="UK and Europe", icon="search",
+         desc="Custom features for an online auction marketplace for vehicle parts, so buyers only see parts that fit their vehicle.",
+         built=["Vehicle fitment search with “Fits your vehicle” labels", "My Garage with saved vehicles", "Seller tools to add fitment data and import CSV files", "Mobile-friendly fitment pages"],
+         tech=["PHP", "MySQL", "PHP Pro Bid"], bg="linear-gradient(135deg,#1F1F23 0%,#3A1B8C 100%)"),
+    dict(key="store", cat="platform", title="Multi-vendor online store support", where="Ecommerce marketplace", icon="shield",
+         desc="Ongoing technical care for a Magento marketplace: security, speed, vendor tools and product feeds.",
+         built=["Security clean-up and hardening", "Speed fixes and stuck indexers cleared", "Vendor, membership and commission fixes", "Product feeds for shopping ads"],
+         tech=["Magento 2", "Linux server"], bg="linear-gradient(135deg,#0A0A0B 0%,#5B1BD0 140%)"),
+    dict(key="pagepulsar", cat="product", title="PagePulsar", where="Live tool", icon="pulse", link="https://pagepulsar.online",
+         desc="A free website checkup tool for local businesses that scores a site and explains, in plain English, what to fix.",
+         built=["Instant website health score", "Plain-English fix list", "Guides for local businesses"], tech=["JavaScript", "Cloudflare Workers"]),
+    dict(key="projectcostkit", cat="product", title="ProjectCostKit", where="Live tool", icon="chart", link="https://projectcostkit.com",
+         desc="Home improvement cost calculators and guides for homeowners and home service businesses in the US and UK.",
+         built=["Project cost calculators", "Buying and cost guides"], tech=["HTML", "CSS", "JavaScript"]),
 ]
+WORK_CATS = [("local", "Local businesses"), ("business", "Business websites"), ("platform", "Platforms & web apps"), ("product", "Our products")]
+WORK_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "assets", "img", "work")
 
-def work_cards(ctx, limit=None):
+def work_img(ctx, key, alt, eager=False):
+    if not os.path.exists(os.path.join(WORK_DIR, key + ".webp")):
+        return ""
+    small = f'{ctx.a("img/work/" + key + "-800.webp")} 800w, ' if os.path.exists(os.path.join(WORK_DIR, key + "-800.webp")) else ""
+    load = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    return (f'<img src="{ctx.a("img/work/" + key + ".webp")}" srcset="{small}{ctx.a("img/work/" + key + ".webp")} 1600w" '
+            f'sizes="(max-width: 700px) 92vw, 50vw" width="1600" height="1000" alt="{alt}" decoding="async"{load}>')
+
+def work_cards(ctx, limit=None, keys=None, detailed=False):
+    items = [w for w in WORK if w["key"] in keys] if keys else WORK
+    if keys:
+        items = sorted(items, key=lambda w: keys.index(w["key"]))
     out = []
-    for title, tag, bg, desc, link in WORK[:limit] if limit else WORK:
-        visit = f'<p style="margin-top:1rem"><a href="{link}" rel="noopener" target="_blank">Visit {title} ↗</a></p>' if link else ""
-        out.append(f'''<article class="work-card"><div class="work-visual" style="background:{bg}"><p class="label">{title}<small>{tag.split(" · ")[0]}</small></p></div>
-<div class="work-body"><span class="tag">{tag}</span><h3>{title}</h3><p>{desc}</p>{visit}</div></article>''')
+    for i, w in enumerate(items[:limit] if limit else items):
+        alt = f"Desktop and mobile screenshots of the {w['title']}" + ("" if w["cat"] == "product" else f" ({w['where']})")
+        img = work_img(ctx, w["key"], alt, eager=detailed and i < 2)
+        cat = dict(WORK_CATS)[w["cat"]]
+        visual = (f'<div class="work-shot">{img}</div>' if img else
+                  f'<div class="work-visual" style="background:{w.get("bg", "var(--metal)")}"><span class="work-glyph">{icon(w["icon"])}</span>'
+                  f'<p class="label">{w["title"]}<small>{w["where"]}</small></p><span class="work-note">Private platform: screenshots on request</span></div>')
+        link = f'<p class="work-link"><a href="{w["link"]}" rel="noopener" target="_blank">Visit {w["title"]} {icon("arrow")}</a></p>' if w.get("link") else ""
+        extra = ""
+        if detailed:
+            extra = ('<ul class="work-built">' + "".join(f"<li>{icon('check')}{b}</li>" for b in w["built"]) + "</ul>"
+                     + '<p class="work-tech">' + "".join(f"<span>{t}</span>" for t in w["tech"]) + "</p>")
+        out.append(f'''<article class="work-card" data-cat="{w["cat"]}">{visual}
+<div class="work-body"><span class="tag">{cat} · {w["where"]}</span><h3>{w["title"]}</h3><p>{w["desc"]}</p>{extra}{link}</div></article>''')
     return "".join(out)
 
 def pricing_cards(ctx, compact=False):
@@ -767,17 +832,32 @@ for _d in INDUSTRY_DATA:
     page("industries/" + _d["slug"] + "/", _d["title"], _d["desc"], priority="0.8")(lambda ctx, _d=_d: industry_page(ctx, _d))
 
 # ---------- WORK
-@page("work/", "Our Work | Websites & Web Platforms | Floruv",
-      "See websites, web platforms and tools built by Floruv, from a legal careers platform to a travel agency rebuild and our own website checkup tool.", priority="0.7")
+@page("work/", "Our Work | Websites for Local Businesses & Platforms | Floruv",
+      "Real websites and platforms we built for clients in Australia, Europe, Japan and South America: roofing, cleaning, tutoring, restaurants and travel.", priority="0.8")
 def work(ctx):
-    hero, bc = page_hero(ctx, [("work/", "Work")], "Our work", "Websites and web platforms we’ve built",
-        "Custom platforms for clients around the world, plus web tools we build and run ourselves. Every project is hand-coded, fast and built to last.", ctas=False)
-    body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container"><div class="grid g-2">{work_cards(ctx)}</div></div></section>
+    hero, bc = page_hero(ctx, [("work/", "Work")], "Our work", "Real projects for real businesses",
+        "Websites and web platforms built for clients in Australia, Europe, Japan, South America and North Africa. We keep client names private, so each project is shown by industry.", ctas=False)
+    tabs = '<button type="button" class="chip is-on" data-filter="all">All projects</button>' + "".join(
+        f'<button type="button" class="chip" data-filter="{k}">{v}</button>' for k, v in WORK_CATS)
+    stats = [(str(len([w for w in WORK if w["cat"] != "product"])), "client projects shown"), ("7+", "countries"), ("4.5+", "years building websites"), ("100%", "hand-coded")]
+    st = "".join(f"<li><strong>{a}</strong><span>{b}</span></li>" for a, b in stats)
+    body = hero + f'''<section class="section" style="padding-top:.5rem"><div class="container">
+<ul class="work-stats">{st}</ul>
+<div class="work-filter" role="group" aria-label="Filter projects">{tabs}</div>
+<div class="work-grid" id="work-grid">{work_cards(ctx, detailed=True)}</div>
+<p class="form-note" style="margin-top:1.5rem">Screenshots are real, with client logos, names and contact details blurred to protect their privacy.</p>
+</div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>Want results like these for your business?</h2>
 <p>Start with a free audit of your current website. We’ll show you exactly what we would improve.</p></div>
-<div class="btn-row"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free audit {icon('arrow')}</a><a class="btn btn-ghost" href="{ctx.u('services/')}">Explore services</a></div></div></section>
-{cta_band(ctx)}'''
-    return body, [bc]
+<div class="btn-row"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free audit {icon('arrow')}</a><a class="btn btn-ghost" href="{ctx.u('website-cost-calculator/')}">Estimate my website cost</a></div></div></section>
+{cta_band(ctx)}
+<script>(function(){{var b=document.querySelectorAll('.work-filter .chip'),c=document.querySelectorAll('#work-grid .work-card');
+b.forEach(function(x){{x.addEventListener('click',function(){{var f=x.getAttribute('data-filter');b.forEach(function(y){{y.classList.toggle('is-on',y===x);y.setAttribute('aria-pressed',y===x);}});
+c.forEach(function(k){{k.hidden=!(f==='all'||k.getAttribute('data-cat')===f);}});}});}});}})();</script>'''
+    items = [{"@type": "ListItem", "position": i + 1, "item": {"@type": "CreativeWork", "name": w["title"], "description": w["desc"],
+              **({"image": abs_url("assets/img/work/" + w["key"] + ".webp")} if os.path.exists(os.path.join(WORK_DIR, w["key"] + ".webp")) else {}),
+              "creator": {"@id": CONFIG["site_url"] + "/#organization"}}} for i, w in enumerate(WORK)]
+    return body, [bc, {"@type": "ItemList", "name": "Floruv projects", "itemListElement": items}]
 
 # ---------- PRICING
 PRICING_FAQ = [
