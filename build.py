@@ -285,7 +285,7 @@ def head(ctx, title, desc, schemas, noindex=False):
 <link rel="apple-touch-icon" href="{ctx.a('img/apple-touch-icon.png')}">
 <link rel="manifest" href="{ctx.u('site.webmanifest')}">
 <link rel="preload" href="{ctx.a('fonts/plus-jakarta-sans-var.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{ctx.a('css/styles.css')}">
+<link rel="stylesheet" href="{ctx.a('css/styles.css')}?v={CSS_VER}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -1023,10 +1023,12 @@ def notfound(ctx):
 </div></section>'''
     return body, []
 
+import hashlib
+CSS_VER = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "assets", "css", "styles.css"), "rb").read()).hexdigest()[:8]
+
 ANIM_JS = r'''(function(){
 var d=document,root=d.documentElement,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,fine=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
-if(reduce)return;
-root.classList.add('anim');
+root.classList.add('anim');if(reduce)root.classList.add('rm');
 /* scroll reveal with stagger */
 var sel='.section-head,.card,.steps li,.work-card,.fix,.price-card,.promises li,.ask-list li,.page-list li,.faq details,.table-wrap,.cta-band,.guide-links,.work-stats li,.calc-form,.calc-result,.author-box,.toc,.post-photo,.about-photo,.checklist li,.chip-search,.mistake';
 var narrow=innerWidth<=700,els=[].slice.call(d.querySelectorAll(sel)).filter(function(e){return !e.closest('.site-header,.site-footer,.hero')&&!e.parentElement.closest('.card,.faq,.calc-form')&&!(narrow&&e.parentElement.classList.contains('m-scroll'))});
@@ -1049,7 +1051,7 @@ var toast=d.querySelector('.hero .toast');if(toast){var msgs=['New booking reque
 var txt=null;for(var i=0;i<tt.length;i++){if(tt[i].nodeType===3&&tt[i].nodeValue.trim()){txt=tt[i];break;}}
 if(txt)setInterval(function(){toast.classList.remove('pop');void toast.offsetWidth;ti=(ti+1)%msgs.length;txt.nodeValue=msgs[ti];toast.classList.add('pop');},3600);}
 /* pointer effects (desktop only) */
-if(fine){d.querySelectorAll('.card,.work-card,.price-card,.promises li,.steps li,.calc-result').forEach(function(c){c.classList.add('spot');
+if(fine&&!reduce){d.querySelectorAll('.card,.work-card,.price-card,.promises li,.steps li,.calc-result').forEach(function(c){c.classList.add('spot');
 c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
 var hv=d.querySelector('.hero-visual');if(hv){var hg=hv.parentElement;hg.addEventListener('pointermove',function(e){var r=hv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
 hv.style.transform='perspective(1200px) rotateY('+(x*6).toFixed(2)+'deg) rotateX('+(-y*6).toFixed(2)+'deg)';});hg.addEventListener('pointerleave',function(){hv.style.transform='';});}
