@@ -340,6 +340,7 @@ document.querySelectorAll('form[data-next]').forEach(function(fm){{var n=fm.quer
 try{{var est=new URLSearchParams(location.search).get('estimate');if(est){{var ei=document.querySelector('input[name="estimate"]');if(ei)ei.value=est;var ta=document.querySelector('textarea[name="message"]');if(ta&&!ta.value)ta.value='My website cost calculator estimate: '+est+'\\n\\n';}}}}catch(e){{}}
 }})();
 </script>
+<script>{ANIM_JS}</script>
 </body>
 </html>
 '''
@@ -1022,6 +1023,43 @@ def notfound(ctx):
 </div></section>'''
     return body, []
 
+ANIM_JS = r'''(function(){
+var d=document,root=d.documentElement,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,fine=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+if(reduce)return;
+root.classList.add('anim');
+/* scroll reveal with stagger */
+var sel='.section-head,.card,.steps li,.work-card,.fix,.price-card,.promises li,.ask-list li,.page-list li,.faq details,.table-wrap,.cta-band,.guide-links,.work-stats li,.calc-form,.calc-result,.author-box,.toc,.post-photo,.about-photo,.checklist li,.chip-search,.mistake';
+var narrow=innerWidth<=700,els=[].slice.call(d.querySelectorAll(sel)).filter(function(e){return !e.closest('.site-header,.site-footer,.hero')&&!e.parentElement.closest('.card,.faq,.calc-form')&&!(narrow&&e.parentElement.classList.contains('m-scroll'))});
+if(narrow)[].push.apply(els,d.querySelectorAll('.m-scroll'));
+var seen=new Map();els.forEach(function(e){var p=e.parentElement,i=seen.get(p)||0;seen.set(p,i+1);e.style.setProperty('--rd',Math.min(i,6)*70+'ms');e.classList.add('rv');});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('rv','in');t.style.removeProperty('--rd');},900+(parseInt(t.style.getPropertyValue('--rd'))||0));}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+els.forEach(function(e){io.observe(e)});}else{els.forEach(function(e){e.classList.add('in')})}
+/* count up numbers */
+function countUp(el){var tn=null,w=d.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode()){if(/\d/.test(w.currentNode.nodeValue)){tn=w.currentNode;break;}}if(!tn)return;
+var m=tn.nodeValue.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;var to=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,t0=null,dur=1100;
+function fmt(v){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})}
+tn.nodeValue=m[1]+fmt(0)+m[3];function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);tn.nodeValue=m[1]+fmt(to*e)+m[3];if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){countUp(x.target);co.unobserve(x.target);}})},{threshold:.6});
+d.querySelectorAll('.work-stats strong,.price-card .price').forEach(function(e){co.observe(e)});}
+/* rotating headline word */
+var hl=d.querySelector('.hero h1 .hl');if(hl){var words=['more customers.','more calls.','more bookings.','more five-star reviews.'],wi=0;hl.setAttribute('aria-live','off');var h1=hl.parentElement,fit=function(){h1.style.minHeight='';var cur=hl.textContent,mx=0;words.forEach(function(w){hl.textContent=w;mx=Math.max(mx,h1.offsetHeight);});hl.textContent=cur;h1.style.minHeight=mx+'px';};fit();addEventListener('resize',fit);
+setInterval(function(){hl.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;hl.textContent=words[wi];hl.classList.remove('out');},380);},3200);}
+/* hero notification cycling */
+var toast=d.querySelector('.hero .toast');if(toast){var msgs=['New booking request received','New quote request: roof repair','New 5-star Google review','Call from your Google profile'],ti=0,tt=toast.childNodes;
+var txt=null;for(var i=0;i<tt.length;i++){if(tt[i].nodeType===3&&tt[i].nodeValue.trim()){txt=tt[i];break;}}
+if(txt)setInterval(function(){toast.classList.remove('pop');void toast.offsetWidth;ti=(ti+1)%msgs.length;txt.nodeValue=msgs[ti];toast.classList.add('pop');},3600);}
+/* pointer effects (desktop only) */
+if(fine){d.querySelectorAll('.card,.work-card,.price-card,.promises li,.steps li,.calc-result').forEach(function(c){c.classList.add('spot');
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
+var hv=d.querySelector('.hero-visual');if(hv){var hg=hv.parentElement;hg.addEventListener('pointermove',function(e){var r=hv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+hv.style.transform='perspective(1200px) rotateY('+(x*6).toFixed(2)+'deg) rotateX('+(-y*6).toFixed(2)+'deg)';});hg.addEventListener('pointerleave',function(){hv.style.transform='';});}
+d.querySelectorAll('.btn-primary').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--bx',(e.clientX-r.left-r.width/2)*.12+'px');b.style.setProperty('--by',(e.clientY-r.top-r.height/2)*.2+'px');});
+b.addEventListener('pointerleave',function(){b.style.setProperty('--bx','0px');b.style.setProperty('--by','0px');});});}
+/* reading progress on guides */
+var bar=d.querySelector('.read-progress'),post=d.querySelector('.post-layout');if(bar&&post){var up=function(){var r=post.getBoundingClientRect(),h=r.height-innerHeight*.6,p=Math.min(1,Math.max(0,-r.top/h));bar.style.transform='scaleX('+p+')';};addEventListener('scroll',up,{passive:true});up();}
+})();
+'''
+
 # ---------------------------------------------------------------- SHARED v3 BLOCKS (research-driven)
 def A(key):
     return CONFIG["addons"][key]
@@ -1170,7 +1208,7 @@ def blog_post(ctx, b):
                  "services/local-seo/": "Local SEO", "free-website-audit/": "Free website audit", "services/website-redesign/": "Website redesign"}
     rel = related(ctx, [(p, rel_names[p]) for p in b["related"]], "Related")
     date_h = "10 December 2026" if b["date"] == "2026-12-10" else b["date"]
-    body = f'''<article class="post"><header class="page-hero post-hero"><div class="container">{bc_html}
+    body = f'''<div class="read-progress" aria-hidden="true"></div><article class="post"><header class="page-hero post-hero"><div class="container">{bc_html}
 <p class="eyebrow" style="margin-top:1.5rem"><span class="dot"></span>{b["category"]}</p>
 <h1>{b["title"]}</h1><p class="lead">{b["desc"]}</p>
 <p class="post-meta">By <a href="{ctx.u('about/')}">{CONFIG['founder']}</a> · Updated <time datetime="{b["date"]}">{date_h}</time> · {b["read_min"]} min read</p></div></header>
@@ -1209,6 +1247,11 @@ CALC_JS = r"""
   var out = {price: document.getElementById('c-price'), range: document.getElementById('c-range'), monthly: document.getElementById('c-monthly'),
              pkg: document.getElementById('c-pkg'), list: document.getElementById('c-list'), pages: document.getElementById('c-pages-v'), cta: document.getElementById('c-cta')};
   function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  var shown = 0, raf = null;
+  function tween(el, to){ var from = shown, t0 = null, rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(rm || !from){ shown = to; el.textContent = money(to); return; } cancelAnimationFrame(raf);
+    el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+    (function st(t){ if(!t0) t0 = t; var k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from) * e; el.textContent = money(shown); if(k < 1) raf = requestAnimationFrame(st); else shown = to; })(performance.now()); }
   function calc(){
     var pages = parseInt(f.pages.value, 10); out.pages.textContent = pages;
     var lines = [], base, pkg;
@@ -1229,7 +1272,7 @@ CALC_JS = r"""
     if(f.care.checked){ monthly += C.care; mlines.push('Care plan ' + money(C.care) + '/mo'); }
     if(f.seo.checked){ monthly += C.seo; mlines.push('Local SEO ' + money(C.seo) + '/mo'); }
     var high = Math.ceil(total * 1.15 / 10) * 10;
-    out.price.textContent = money(total);
+    tween(out.price, total);
     out.range.textContent = 'Typical fixed quote: ' + money(total) + ' to ' + money(high) + ' one-time';
     out.monthly.textContent = monthly ? ('Plus ' + money(monthly) + '/month (' + mlines.join(' + ') + ')') : 'No monthly plan selected';
     out.pkg.textContent = pkg;
