@@ -17,6 +17,11 @@ PHOTOS = {
         prompt="The owner of a small independent neighbourhood bakery in the United States, a woman in her late 30s with an apron, "
                "standing behind her wooden counter and smiling at her smartphone as if a new order just came in. Fresh bread and pastries "
                "on shelves behind her, warm morning sunlight through the shop window, a few soft out-of-focus details of the café."),
+    "home-hero-bg": dict(ratio=LAND, alt="Independent shops on a small-town main street at dusk",
+        prompt="Wide cinematic photo of a small-town main street in the United States at blue hour, a row of independent local "
+               "businesses (bakery, barber shop, hardware store, café) with warm lights glowing in their windows, a few people walking, "
+               "soft bokeh, calm and slightly dark overall with the brightest details at the sides and a quiet, simple area in the "
+               "middle of the frame where large white text can sit."),
     # ---------------- industries
     "contractor-website-design": dict(ratio=LAND, alt="General contractor walking a homeowner through plans in a kitchen under renovation",
         prompt="A general contractor in his 40s wearing a work shirt and tool belt, showing printed renovation plans to a homeowner couple "

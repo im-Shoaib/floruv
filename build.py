@@ -209,6 +209,20 @@ def photo_figure(ctx, key, cls="photo", eager=False, sizes="(max-width: 700px) 1
     img = photo_img(ctx, key, eager, sizes)
     return f'<figure class="{cls}">{img}</figure>' if img else ""
 
+def hero_bg(ctx):
+    """Background for the home hero: a photo if src/assets/img/photos/home-hero-bg.webp exists,
+    otherwise a moving collage of real project screenshots (client details blurred)."""
+    if has_photo("home-hero-bg"):
+        ctx.og = "home-hero-bg"
+        return f'<div class="hero-bg hero-bg-photo" aria-hidden="true">{photo_img(ctx, "home-hero-bg", eager=True, sizes="100vw").replace(PHOTOS["home-hero-bg"]["alt"], "")}</div>'
+    tiles = [f"img/hero/tile-{i}.webp" for i in range(1, 11)]
+    cols = [tiles[0:3], tiles[3:6], tiles[6:9], [tiles[9], tiles[0], tiles[4]]]
+    html = []
+    for ci, col in enumerate(cols):
+        imgs = "".join(f'<img src="{ctx.a(t)}" alt="" width="640" height="400" decoding="async"{" fetchpriority=\"low\"" if ci < 2 else " loading=\"lazy\""}>' for t in col)
+        html.append(f'<div class="hero-col"><div class="hero-col-track">{imgs}{imgs}</div></div>')
+    return f'<div class="hero-bg" aria-hidden="true"><div class="hero-mosaic">{"".join(html)}</div></div>'
+
 def home_visual(ctx):
     toast = f'<div class="toast"><span class="tick">{icon("check")}</span>New booking request received<small>Example</small></div>'
     if has_photo("home-hero"):
@@ -399,17 +413,19 @@ HOME_FAQ = [
 def home(ctx):
     svc_links = "".join(f'<a class="chip" href="{ctx.u(p)}">{n}</a>' for p, n, _, _ in SERVICES)
     body = f'''
-<section class="hero"><div class="container hero-grid">
-<div class="hero-copy">
-<p class="eyebrow"><span class="dot"></span>Web design studio for local businesses · US &amp; UK</p>
-<h1>Small business web design that wins you <span class="hl">more customers.</span></h1>
+<section class="hero hero-xl" aria-labelledby="hero-h">
+{hero_bg(ctx)}
+<div class="container hero-center"><div class="hero-copy">
+<p class="eyebrow eyebrow-glass"><span class="dot"></span>Web design studio for local businesses<span class="eb-x">· US &amp; UK</span></p>
+<h1 id="hero-h">Small business web design that wins you <span class="hl">more customers.</span></h1>
 <p class="lead">Floruv builds fast, mobile-first websites for contractors, roofers, dentists, salons, restaurants and other local businesses, then helps you get found on Google and keeps everything running.</p>
-<div class="btn-row"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free website audit {icon('arrow')}</a>
-<a class="btn btn-ghost" href="{ctx.u('work/')}">See our work</a></div>
+<div class="btn-row"><a class="btn btn-primary btn-lg" href="{ctx.u('free-website-audit/')}">Get my free website audit {icon('arrow')}</a>
+<a class="btn btn-glass btn-lg" href="{ctx.u('work/')}">See our work</a></div>
 <ul class="trust"><li>{icon('check')}Fixed-price packages</li><li>{icon('check')}You own your website</li><li>{icon('check')}4.5+ years building custom websites</li></ul>
-</div>
-{home_visual(ctx)}
-</div></section>
+</div></div>
+<div class="toast hero-toast" aria-hidden="true"><span class="tick">{icon('check')}</span>New booking request received<small>Example</small></div>
+<a class="hero-scroll" href="#services" aria-label="Scroll to services"><span></span></a>
+</section>
 
 <section class="strip" aria-label="Industries we build websites for"><div class="container"><span>Websites for:</span><div class="strip-chips">{industry_chips(ctx)}<a class="chip" href="{ctx.u('industries/')}">All industries</a></div></div></section>
 
@@ -1044,7 +1060,7 @@ tn.nodeValue=m[1]+fmt(0)+m[3];function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t
 if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){countUp(x.target);co.unobserve(x.target);}})},{threshold:.6});
 d.querySelectorAll('.work-stats strong,.price-card .price').forEach(function(e){co.observe(e)});}
 /* rotating headline word */
-var hl=d.querySelector('.hero h1 .hl');if(hl){var words=['more customers.','more calls.','more bookings.','more five-star reviews.'],wi=0;hl.setAttribute('aria-live','off');var h1=hl.parentElement,fit=function(){h1.style.minHeight='';var cur=hl.textContent,mx=0;words.forEach(function(w){hl.textContent=w;mx=Math.max(mx,h1.offsetHeight);});hl.textContent=cur;h1.style.minHeight=mx+'px';};fit();addEventListener('resize',fit);
+var hl=d.querySelector('.hero h1 .hl');if(hl){var words=['more customers.','more calls.','more bookings.','more reviews.'],wi=0;hl.setAttribute('aria-live','off');var h1=hl.parentElement,fit=function(){h1.style.minHeight='';var cur=hl.textContent,mx=0;words.forEach(function(w){hl.textContent=w;mx=Math.max(mx,h1.offsetHeight);});hl.textContent=cur;h1.style.minHeight=mx+'px';};fit();addEventListener('resize',fit);
 setInterval(function(){hl.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;hl.textContent=words[wi];hl.classList.remove('out');},380);},3200);}
 /* hero notification cycling */
 var toast=d.querySelector('.hero .toast');if(toast){var msgs=['New booking request received','New quote request: roof repair','New 5-star Google review','Call from your Google profile'],ti=0,tt=toast.childNodes;

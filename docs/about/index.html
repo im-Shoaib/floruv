@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/styles.css?v=9ea521ab">
+<link rel="stylesheet" href="../assets/css/styles.css?v=c8b0b74a">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://floruv.com/#organization","name":"Floruv","url":"https://floruv.com/","logo":"https://floruv.com/assets/img/floruv-logo-large.png","image":"https://floruv.com/assets/img/og-image.jpg","email":"floruvdigital@gmail.com","description":"Floruv is a web design studio building fast, SEO-ready websites, local SEO and website care plans for small and local businesses in the United States and United Kingdom.","founder":{"@type":"Person","name":"Shoaib Ahmad"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"United Kingdom"}],"knowsAbout":["Web design","Website redesign","Local SEO","Website maintenance","Small business websites"],"priceRange":"$$"},{"@type":"WebSite","@id":"https://floruv.com/#website","url":"https://floruv.com/","name":"Floruv","publisher":{"@id":"https://floruv.com/#organization"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://floruv.com/"},{"@type":"ListItem","position":2,"name":"About","item":"https://floruv.com/about/"}]},{"@type":"AboutPage","name":"About Floruv","url":"https://floruv.com/about/"}]}</script>
 </head>
 <body>
@@ -107,7 +107,7 @@ tn.nodeValue=m[1]+fmt(0)+m[3];function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t
 if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){countUp(x.target);co.unobserve(x.target);}})},{threshold:.6});
 d.querySelectorAll('.work-stats strong,.price-card .price').forEach(function(e){co.observe(e)});}
 /* rotating headline word */
-var hl=d.querySelector('.hero h1 .hl');if(hl){var words=['more customers.','more calls.','more bookings.','more five-star reviews.'],wi=0;hl.setAttribute('aria-live','off');var h1=hl.parentElement,fit=function(){h1.style.minHeight='';var cur=hl.textContent,mx=0;words.forEach(function(w){hl.textContent=w;mx=Math.max(mx,h1.offsetHeight);});hl.textContent=cur;h1.style.minHeight=mx+'px';};fit();addEventListener('resize',fit);
+var hl=d.querySelector('.hero h1 .hl');if(hl){var words=['more customers.','more calls.','more bookings.','more reviews.'],wi=0;hl.setAttribute('aria-live','off');var h1=hl.parentElement,fit=function(){h1.style.minHeight='';var cur=hl.textContent,mx=0;words.forEach(function(w){hl.textContent=w;mx=Math.max(mx,h1.offsetHeight);});hl.textContent=cur;h1.style.minHeight=mx+'px';};fit();addEventListener('resize',fit);
 setInterval(function(){hl.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;hl.textContent=words[wi];hl.classList.remove('out');},380);},3200);}
 /* hero notification cycling */
 var toast=d.querySelector('.hero .toast');if(toast){var msgs=['New booking request received','New quote request: roof repair','New 5-star Google review','Call from your Google profile'],ti=0,tt=toast.childNodes;
