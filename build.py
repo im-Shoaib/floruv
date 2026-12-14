@@ -17,8 +17,8 @@ CONFIG = {
     "founder": "Shoaib Ahmad",
     "updated": "2026-12-10",
     "prices": {                                  # starting prices shown on the site (USD)
-        "starter": "499",
-        "growth": "999",
+        "starter": "199",
+        "growth": "599",
         "care": "79",
         "seo": "249",
     },
@@ -156,19 +156,31 @@ def cta_band(ctx, title="Find out what your website is costing you.",
 </div></section>'''
 
 def service_cards(ctx, exclude=None, variant=True):
-    styles = ["metal", "violet", "", ""]
     out = []
     i = 0
     for path, name, ic, desc in SERVICES:
         if path == exclude:
             continue
-        st = styles[i] if variant else ""
-        out.append(f'''<article class="card service-card {st}"><div><span class="icon-tile">{icon(ic)}</span>
+        out.append(f'''<article class="card service-card svc"><span class="svc-num">0{i + 1}</span><div><span class="icon-tile">{icon(ic)}</span>
 <h3><a href="{ctx.u(path)}" style="color:inherit;text-decoration:none">{name}</a></h3><p>{desc}</p></div>
 <a class="card-link" href="{ctx.u(path)}" aria-label="Learn more about {name}">Learn more {icon('arrow')}</a></article>''')
         i += 1
     cls = "g-4" if len(out) == 4 else "g-3"
     return f'<div class="grid {cls} m-scroll">{"".join(out)}</div>'
+
+SVC_SHORT = {"services/custom-website-design/": "New sites built from scratch", "services/website-redesign/": "Modernise without losing rankings",
+             "services/local-seo/": "Get found in Google Maps", "services/website-maintenance/": "Updates, backups and edits"}
+
+def industry_marquee(ctx):
+    half = (len(INDUSTRIES) + 1) // 2
+    rows = [INDUSTRIES[:half], INDUSTRIES[half:]]
+    out = []
+    for ri, row in enumerate(rows):
+        chips = "".join(f'<a class="mq-chip" href="{ctx.u(p)}"><span class="mq-ic">{icon(ic)}</span>{n}</a>' for p, n, ic in row)
+        chips += f'<a class="mq-chip mq-all" href="{ctx.u("industries/")}">All industries {icon("arrow")}</a>'
+        dup = chips.replace("<a ", '<a tabindex="-1" ')
+        out.append(f'<div class="marquee{" rev" if ri else ""}"><div class="mq-track">{chips}</div><div class="mq-track" aria-hidden="true">{dup}</div></div>')
+    return "".join(out)
 
 def industry_chips(ctx):
     return "".join(f'<a class="chip" href="{ctx.u(p)}">{n}</a>' for p, n, _ in INDUSTRIES)
@@ -396,22 +408,28 @@ def page(path, title, desc, priority="0.7", noindex=False):
 # ---------- HOME
 HOME_FAQ = [
     ("How much does a small business website cost?",
-     f"Our fixed-price website packages start at ${P('starter')} for a focused site of up to 5 pages, and ${P('growth')} for a larger site with local SEO set up. You get a full quote before any work starts."),
+     f"Our website packages start at ${P('starter')} for a focused site of up to 5 pages, and ${P('growth')} for a larger site with local SEO set up. Every budget is different, so you get a written quote that fits yours before any work starts."),
+    ("Can you work with my budget?",
+     "Yes. Every business is different, so we start with what will bring you the most customers and suggest a plan that fits your budget. Many owners start with a smaller site and add pages, features or SEO later."),
     ("How long does it take to build a website?",
      "Most small business websites go live in 2 to 4 weeks, depending on the number of pages and how quickly content and approvals come in."),
     ("Do you work with businesses outside the US and UK?",
      "Yes. Most of our clients are local businesses in the US and UK, but we work with businesses anywhere that serve customers online."),
     ("Will my website show up on Google?",
      "Every site we build is technically SEO-ready: fast loading, mobile-first, clean structure, page titles, schema markup and a sitemap. For stronger local rankings we also offer a dedicated Local SEO service."),
+    ("Do I need to write the content myself?",
+     f"No. You can send us your own text and photos, or we can write clear, search-friendly copy for you for ${CONFIG['addons']['copy_page']} per page. We also help you pick good photos."),
+    ("Can you redesign my current website?",
+     "Yes. We rebuild slow or outdated websites on any platform (WordPress, Wix, Squarespace or custom code) and set up redirects so you keep the Google rankings you already have."),
     ("What happens after my website launches?",
-     f"You own your website. If you want us to keep it updated, secure and backed up, our care plans start at ${P('care')} per month, or you can manage it yourself."),
+     f"You own your website, domain and content. We fix anything that breaks for 30 days after launch. If you want us to keep it updated, secure and backed up, our care plans start at ${P('care')} per month, or you can manage it yourself."),
 ]
 
 @page("", "Small Business Web Design & Local SEO | Floruv",
-      "Floruv designs fast, modern websites for small and local businesses in the US & UK. Fixed-price web design, local SEO and care plans. Get a free website audit.",
+      "Floruv designs fast, modern websites for small and local businesses in the US & UK. Web design for every budget, local SEO and care plans. Free audit.",
       priority="1.0")
 def home(ctx):
-    svc_links = "".join(f'<a class="chip" href="{ctx.u(p)}">{n}</a>' for p, n, _, _ in SERVICES)
+    svc_links = "".join(f'<a class="explore-card" href="{ctx.u(p)}"><span class="icon-tile">{icon(ic)}</span><span><strong>{n}</strong><small>{SVC_SHORT[p]}</small></span>{icon("arrow")}</a>' for p, n, ic, d in SERVICES)
     body = f'''
 <section class="hero hero-xl" aria-labelledby="hero-h">
 {hero_bg(ctx)}
@@ -421,13 +439,13 @@ def home(ctx):
 <p class="lead">Floruv builds fast, mobile-first websites for contractors, roofers, dentists, salons, restaurants and other local businesses, then helps you get found on Google and keeps everything running.</p>
 <div class="btn-row"><a class="btn btn-primary btn-lg" href="{ctx.u('free-website-audit/')}">Get my free website audit {icon('arrow')}</a>
 <a class="btn btn-glass btn-lg" href="{ctx.u('work/')}">See our work</a></div>
-<ul class="trust"><li>{icon('check')}Fixed-price packages</li><li>{icon('check')}You own your website</li><li>{icon('check')}4.5+ years building custom websites</li></ul>
+<ul class="trust"><li>{icon('check')}Plans for every budget</li><li>{icon('check')}You own your website</li><li>{icon('check')}4.5+ years building custom websites</li></ul>
 </div></div>
 <div class="toast hero-toast" aria-hidden="true"><span class="tick">{icon('check')}</span>New booking request received<small>Example</small></div>
-<a class="hero-scroll" href="#services" aria-label="Scroll to services"><span></span></a>
 </section>
 
-<section class="strip" aria-label="Industries we build websites for"><div class="container"><span>Websites for:</span><div class="strip-chips">{industry_chips(ctx)}<a class="chip" href="{ctx.u('industries/')}">All industries</a></div></div></section>
+<section class="marquee-sec" aria-label="Industries we build websites for"><p class="marquee-label">Websites built for local businesses in every trade</p>
+{industry_marquee(ctx)}</section>
 
 <section class="section" id="services"><div class="container">
 <div class="section-head"><h2>Web design services for small businesses</h2>
@@ -435,24 +453,19 @@ def home(ctx):
 {service_cards(ctx)}
 </div></section>
 
-<section class="section section-soft"><div class="container">
-<div class="section-head"><h2>Is your website quietly losing you customers?</h2>
-<p>Most local business websites lose leads for the same four reasons. We fix all of them.</p></div>
-<div class="grid g-2 m-scroll">
-<div class="fix"><span class="num">01</span><div><h3>It’s slow on phones</h3><p>Most local searches happen on mobile. If your site takes too long to load, people hit back and call a competitor. We build lightweight sites that load fast on any connection.</p></div></div>
-<div class="fix"><span class="num">02</span><div><h3>Nobody can find it on Google</h3><p>Without proper page titles, service pages, schema and a Google Business Profile, you don’t show up for “near me” searches. Our sites are SEO-ready from day one.</p></div></div>
-<div class="fix"><span class="num">03</span><div><h3>Visitors don’t know what to do</h3><p>No clear phone button, no quote form, no booking link. We design every page around one goal: getting the customer to call, book or request a quote.</p></div></div>
-<div class="fix"><span class="num">04</span><div><h3>It looks outdated</h3><p>An old design makes a great business look small. A modern, trustworthy website helps you win better jobs and charge what you’re worth.</p></div></div>
-</div></div></section>
+<section class="section section-soft lose"><div class="container lose-grid">
+<div class="lose-panel metal"><p class="eyebrow eyebrow-dark"><span class="dot"></span>Free website audit</p>
+<h2>Is your website quietly losing you customers?</h2>
+<p>Most local business websites lose leads for the same four reasons. A free audit shows which ones apply to yours.</p>
+<div class="score" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="score-bg"/><circle cx="60" cy="60" r="52" class="score-fg" pathLength="100"/></svg><div><strong>46</strong><span>/100</span></div></div>
+<p class="score-note">Example score for a typical outdated local business website</p>
+<a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Check my website free {icon('arrow')}</a></div>
+<ol class="lose-list"><li class="lose-item"><span class="lose-ic">{icon("bolt")}</span><div><h3>It’s slow on phones</h3><p>Most local searches happen on a phone. When a page takes too long, people go back and call a competitor.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> Lightweight, hand-coded pages that load fast on any connection.</span></p></div></li><li class="lose-item"><span class="lose-ic">{icon("search")}</span><div><h3>Nobody finds it on Google</h3><p>Without proper titles, service pages, schema and a Google Business Profile, you miss the “near me” searches.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> SEO-ready structure from day one, with a page for every service.</span></p></div></li><li class="lose-item"><span class="lose-ic">{icon("phone")}</span><div><h3>Visitors don’t know what to do</h3><p>No clear phone button, no quote form, no booking link, so interested visitors leave.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> Every page is designed around one action: call, book or request a quote.</span></p></div></li><li class="lose-item"><span class="lose-ic">{icon("sparkle")}</span><div><h3>It looks outdated</h3><p>An old design makes a great business look small and makes people doubt your prices.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> A modern, trustworthy design that helps you win better jobs.</span></p></div></li></ol>
+</div></section>
 
 <section class="section"><div class="container">
 <div class="section-head"><h2>From free audit to launch in four steps</h2><p>A simple, transparent process with weekly updates, so you always know where your project stands.</p></div>
-<ol class="steps m-scroll">
-<li><span class="n">01</span><h3>Free audit</h3><p>We review your current website and competitors and show you exactly what’s holding you back.</p></li>
-<li><span class="n">02</span><h3>Plan &amp; fixed quote</h3><p>You get a clear scope, timeline and one fixed price. No hourly billing, no surprise invoices.</p></li>
-<li><span class="n">03</span><h3>Design &amp; build</h3><p>We design, write and build your site, sharing progress every week. You approve each stage.</p></li>
-<li class="metal"><span class="n">04</span><h3>Launch &amp; grow</h3><p>We launch, connect Google tools, and keep improving your site with an optional care plan.</p></li>
-</ol></div></section>
+<ol class="steps steps-v2 m-scroll"><li><div class="step-top"><span class="n">01</span><span class="step-ic">{icon("search")}</span></div><h3>Free audit</h3><p>We review your current website and competitors and show you exactly what’s holding you back.</p></li><li><div class="step-top"><span class="n">02</span><span class="step-ic">{icon("check")}</span></div><h3>Plan &amp; quote</h3><p>You get a clear scope, timeline and a written quote that fits your budget. No hourly billing, no surprise invoices.</p></li><li><div class="step-top"><span class="n">03</span><span class="step-ic">{icon("monitor")}</span></div><h3>Design &amp; build</h3><p>We design, write and build your site, sharing progress every week. You approve each stage.</p></li><li><div class="step-top"><span class="n">04</span><span class="step-ic">{icon("bolt")}</span></div><h3>Launch &amp; grow</h3><p>We launch, connect Google tools, and keep improving your site with an optional care plan.</p></li></ol></div></section>
 
 <section class="section section-soft"><div class="container">
 <div class="section-head"><h2>Recent work</h2><p>Real websites we’ve built for local businesses and companies around the world.</p></div>
@@ -463,7 +476,7 @@ def home(ctx):
 </div></section>
 
 <section class="section"><div class="container">
-<div class="section-head"><h2>Simple, fixed pricing</h2><p>Know the full cost before we start. Every package includes mobile-first design, on-page SEO and a launch checklist.</p></div>
+<div class="section-head"><h2>Pricing for every budget</h2><p>Start small or go all in, and know the full cost before we start. Every package includes mobile-first design, on-page SEO and a launch checklist.</p></div>
 {pricing_cards(ctx, compact=True)}
 </div></section>
 
@@ -475,9 +488,9 @@ def home(ctx):
 <section class="section"><div class="container"><div class="section-head"><h2>Guides for local business owners</h2>
 <p>Straight answers to the questions we hear most, written for owners, not marketers.</p></div>{blog_cards(ctx)}</div></section>
 <section class="section section-soft"><div class="container">
-<div class="section-head center"><h2>Frequently asked questions</h2><p>Quick answers about cost, timelines and how we work. Still curious? <a href="{ctx.u('contact/')}">Send us a message.</a></p></div>
+<div class="section-head center"><h2>Frequently asked questions</h2><p class="faq-intro">Quick answers about cost, timelines and how we work. Still curious? <a class="nowrap" href="{ctx.u('contact/')}">Send us a message.</a></p></div>
 {faq_html(HOME_FAQ)}
-<div style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center">{svc_links}</div>
+<div class="explore"><p class="explore-label">Explore our services</p><div class="explore-grid">{svc_links}</div></div>
 </div></section>
 {cta_band(ctx)}
 '''
@@ -589,11 +602,11 @@ def pricing_cards(ctx, compact=False):
 <p>Ongoing work to climb Google Maps and local search results.</p>{li(seo)}
 <a class="btn btn-ghost" href="{ctx.u('services/local-seo/')}">See Local SEO</a></article>'''
     cls = "g-4" if not compact else "g-3"
-    return f'<div class="grid {cls}">{cards}</div><p class="form-note" style="margin-top:1.25rem">Prices in USD and shown as starting prices. Your exact fixed quote depends on page count, features and content.</p>'
+    return f'<div class="grid {cls}">{cards}</div><p class="form-note" style="margin-top:1.25rem">Prices in USD and shown as starting prices. Your exact quote depends on page count, features and content.</p>'
 
 # ---------- SERVICES HUB
 @page("services/", "Web Design & SEO Services for Small Businesses | Floruv",
-      "Custom website design, website redesign, local SEO and monthly website care plans for small and local businesses in the US and UK. Fixed prices, one team.", priority="0.9")
+      "Custom website design, website redesign, local SEO and monthly website care plans for small and local businesses in the US and UK. Clear prices, one team.", priority="0.9")
 def services_hub(ctx):
     hero, bc = page_hero(ctx, [("services/", "Services")], "Services",
         "Web design and SEO services for small businesses",
@@ -617,7 +630,7 @@ def service_page(ctx, path, name, eyebrow, h1, lead, intro_html, included, who, 
 <aside class="side"><div class="card metal"><span class="icon-tile">{icon('bolt')}</span><h3>{price_line[0]}</h3><p>{price_line[1]}</p>
 <p style="margin-top:1.25rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get a free audit</a></p></div></aside>
 </div></section>
-<section class="section section-soft"><div class="container"><div class="section-head"><h2>What’s included</h2><p>Everything you need, nothing you don’t. Each item is part of the fixed price.</p></div>
+<section class="section section-soft"><div class="container"><div class="section-head"><h2>What’s included</h2><p>Everything you need, nothing you don’t. Each item is included in your quoted price.</p></div>
 {checklist(included)}</div></section>
 <section class="section"><div class="container"><div class="section-head"><h2>Who it’s for</h2></div>
 <div class="grid g-3">{"".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in who)}</div>
@@ -632,7 +645,7 @@ def service_page(ctx, path, name, eyebrow, h1, lead, intro_html, included, who, 
     return body, [bc, svc, faq_schema(faqs)]
 
 @page("services/custom-website-design/", "Custom Website Design for Small Businesses | Floruv",
-      f"Custom, mobile-first website design for small businesses, built from scratch to bring in calls and bookings. Fixed prices from ${CONFIG['prices']['starter']}. Free audit.", priority="0.9")
+      f"Custom, mobile-first website design for small businesses, built from scratch to bring in calls and bookings. Prices from ${CONFIG['prices']['starter']}. Free audit.", priority="0.9")
 def svc_custom(ctx):
     p = "services/custom-website-design/"
     intro = f'''<h2>A website built around getting you customers</h2>
@@ -655,7 +668,7 @@ def svc_custom(ctx):
     who = [("New businesses", "Launch with a website that looks established from day one."),
            ("Local service pros", "Contractors, clinics and salons who need calls and bookings."),
            ("Growing companies", "Businesses ready to replace a DIY site with something professional.")]
-    faqs = [("How much does a custom website cost?", f"Our custom website packages start at ${P('starter')} for up to 5 pages and ${P('growth')} for up to 10 pages with local SEO setup. You get a fixed quote after a free consultation."),
+    faqs = [("How much does a custom website cost?", f"Our custom website packages start at ${P('starter')} for up to 5 pages and ${P('growth')} for up to 10 pages with local SEO setup. You get a written quote after a free consultation."),
             ("How long does a custom website take?", "Most small business websites launch in 2 to 4 weeks. Larger sites with more pages or features can take longer."),
             ("Do I own my website?", "Yes. Once the project is paid, the website, design and content are yours. We never lock you into a contract."),
             ("Can you write the content for my website?", "Yes. We help write clear, search-friendly copy for your services. You review and approve everything before launch."),
@@ -664,7 +677,7 @@ def svc_custom(ctx):
         "Custom website design for small businesses",
         "Fast, mobile-first websites designed from scratch to turn local searches into calls, bookings and quote requests.",
         intro, included, who, faqs,
-        (f"From ${P('starter')}", "Fixed price, agreed before we start. Most sites launch in 2-4 weeks."),
+        (f"From ${P('starter')}", "Price agreed in writing before we start. Most sites launch in 2-4 weeks."),
         [("services/website-redesign/", "Website Redesign"), ("services/local-seo/", "Local SEO"), ("services/website-maintenance/", "Website Care Plans"), ("pricing/", "Pricing")],
         "Web design")
 
@@ -692,7 +705,7 @@ def svc_redesign(ctx):
            ("Slow WordPress sites", "Sites weighed down by heavy themes and too many plugins."),
            ("DIY builder sites", "Owners who outgrew Wix or Squarespace and want more leads.")]
     faqs = [("Will a redesign hurt my Google rankings?", "Not when it’s done properly. We keep pages that rank, redirect anything that changes, and monitor Search Console after launch."),
-            ("How much does a website redesign cost?", f"Redesigns are quoted at a fixed price based on page count and features. Most fit within our ${P('starter')} and ${P('growth')} packages."),
+            ("How much does a website redesign cost?", f"Redesigns are quoted up front based on page count and features. Most fit within our ${P('starter')} and ${P('growth')} packages."),
             ("Can you keep my existing content?", "Yes. We keep what works, improve what doesn’t, and rewrite pages that aren’t converting."),
             ("Can you move my site off WordPress or Wix?", "Yes. We can rebuild your site on a faster setup and move your content, images and domain across."),
             ("How long does a redesign take?", "Typically 2 to 5 weeks, depending on the size of the current site.")]
@@ -700,7 +713,7 @@ def svc_redesign(ctx):
         "Website redesign services for small businesses",
         "Turn an outdated, slow website into a fast, modern one that earns trust in seconds, without losing the Google rankings you’ve built.",
         intro, included, who, faqs,
-        ("Fixed-price redesigns", "Clear scope, SEO-safe migration and weekly updates."),
+        ("Clear, agreed quotes", "Clear scope, SEO-safe migration and weekly updates."),
         [("services/custom-website-design/", "Custom Website Design"), ("services/local-seo/", "Local SEO"), ("services/website-maintenance/", "Website Care Plans"), ("free-website-audit/", "Free Website Audit")],
         "Website redesign")
 
@@ -880,17 +893,17 @@ c.forEach(function(k){{k.hidden=!(f==='all'||k.getAttribute('data-cat')===f);}})
 PRICING_FAQ = [
     ("How much does a website cost for a small business?",
      f"With Floruv, small business websites start at ${P('starter')} for up to 5 pages and ${P('growth')} for up to 10 pages with local SEO setup. Ongoing care plans start at ${P('care')} per month."),
-    ("Are there any hidden costs?", "No. You get a fixed quote before we start. The only other costs are your domain name and, if you don’t take a care plan, your own hosting."),
+    ("Are there any hidden costs?", "No. You get a written quote before we start. The only other costs are your domain name and, if you don’t take a care plan, your own hosting."),
     ("Do you require a deposit?", "Yes. We usually take 50% to begin and 50% before launch. Care plans and SEO are billed monthly."),
     ("What payment methods do you accept?", "We accept international payments by invoice. We’ll confirm the options that work best for you when we send your quote."),
     ("Do I have to sign a long-term contract?", "No. Website projects are one-time payments, and monthly plans can be cancelled anytime."),
 ]
 
-@page("pricing/", "Website Pricing for Small Businesses | Fixed Prices | Floruv",
-      f"Clear, fixed website pricing for small businesses: websites from ${CONFIG['prices']['starter']}, care plans from ${CONFIG['prices']['care']}/month and local SEO from ${CONFIG['prices']['seo']}/month. No hidden costs.", priority="0.9")
+@page("pricing/", "Website Pricing for Small Businesses | Floruv",
+      f"Clear website pricing for every budget: websites from ${CONFIG['prices']['starter']}, care plans from ${CONFIG['prices']['care']}/month and local SEO from ${CONFIG['prices']['seo']}/month. No hidden costs.", priority="0.9")
 def pricing(ctx):
-    hero, bc = page_hero(ctx, [("pricing/", "Pricing")], "Pricing", "Simple, fixed website pricing",
-        "No hourly billing and no surprise invoices. Choose a starting package, and we’ll confirm a fixed price after a free consultation.", ctas=False)
+    hero, bc = page_hero(ctx, [("pricing/", "Pricing")], "Pricing", "Website pricing for every budget",
+        "No hourly billing and no surprise invoices. Choose a starting package, and we’ll confirm your price in writing after a free consultation.", ctas=False)
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{pricing_cards(ctx)}
 <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="{ctx.u('website-cost-calculator/')}">Estimate your exact price with the calculator {icon('arrow')}</a></p></div></section>
 {addons_html(ctx)}
@@ -898,7 +911,7 @@ def pricing(ctx):
 {promises_html(ctx)}
 <section class="section section-soft"><div class="container two-col"><div class="main prose">
 <h2>What affects the price of a website?</h2>
-<p>Every business is different, so your final fixed quote depends on a few things:</p>
+<p>Every business is different, so your final quote depends on a few things:</p>
 <ul><li><strong>Number of pages</strong>: especially service and location pages.</li>
 <li><strong>Features</strong>: booking, online ordering links, galleries, multilingual content.</li>
 <li><strong>Content</strong>: whether you supply text and photos or want help writing them.</li>
@@ -931,7 +944,7 @@ def about(ctx):
 <p>Floruv brings together developers, designers and SEO specialists under one roof, so small businesses get the expertise of an agency with the attention of a dedicated partner.</p>
 <h2>What we believe</h2>
 <ul><li><strong>Results over decoration.</strong> A beautiful website that doesn’t bring in customers isn’t doing its job.</li>
-<li><strong>Clear prices.</strong> Fixed quotes, agreed up front, with no lock-in contracts.</li>
+<li><strong>Clear prices.</strong> Written quotes, agreed up front, with no lock-in contracts.</li>
 <li><strong>You own everything.</strong> Your website, domain and content always belong to you.</li>
 <li><strong>Honest advice.</strong> If something won’t help your business, we’ll tell you.</li></ul>
 <h2>How we work with clients in the US and UK</h2>
@@ -976,7 +989,7 @@ def contact(ctx):
 <div class="hero-grid" style="margin-top:1.5rem;align-items:flex-start">
 <div class="hero-copy"><p class="eyebrow"><span class="dot"></span>Contact</p>
 <h1 style="font-size:clamp(38px,5vw,66px);line-height:1.04;letter-spacing:-.045em;margin:1.25rem 0">Let’s talk about your website</h1>
-<p class="lead">Tell us a little about your business and what you need. We’ll reply with honest advice and, if it’s a fit, a fixed quote.</p>
+<p class="lead">Tell us a little about your business and what you need. We’ll reply with honest advice and, if it’s a fit, a clear written quote.</p>
 <ul class="contact-points">
 <li>{icon('mail')}<div><strong>Email</strong><br><a href="mailto:{CONFIG['email']}">{CONFIG['email']}</a></div></li>
 <li>{icon('clock')}<div><strong>Response time</strong><br><span style="color:var(--body)">Usually within one business day.</span></div></li>
@@ -1023,7 +1036,7 @@ def privacy(ctx):
 def terms(ctx):
     return legal(ctx, "terms/", "Terms of Service", f'''
 <p>These terms apply to your use of this website. Specific projects are governed by the written quote or agreement we send you.</p>
-<h2>Website content</h2><p>Content on this website is provided for general information. Prices shown are starting prices in USD; your fixed price is confirmed in a written quote.</p>
+<h2>Website content</h2><p>Content on this website is provided for general information. Prices shown are starting prices in USD; your final price is confirmed in a written quote.</p>
 <h2>Projects and payments</h2><p>Project scope, timelines, payment terms and deliverables are set out in each quote. Website projects are typically paid 50% upfront and 50% before launch. Monthly services are billed monthly and can be cancelled at any time.</p>
 <h2>Ownership</h2><p>Once a website project is paid in full, the website design and content we create for you belong to you. Third-party tools and licences remain subject to their own terms.</p>
 <h2>Limitation of liability</h2><p>We take care to keep this website accurate, but we can’t guarantee it is always error-free or available. We are not liable for indirect losses arising from the use of this website.</p>
@@ -1084,7 +1097,7 @@ def A(key):
 
 def promises_html(ctx):
     items = [("shield", "You own everything", "Your website, domain, content and logins are yours. No hostage clauses."),
-             ("check", "Fixed price, in writing", "A clear scope and one price before any work starts."),
+             ("check", "A clear quote, in writing", "Scope and price agreed before any work starts, to fit your budget."),
              ("refresh", "No long-term contracts", "Projects are one-time. Monthly plans cancel anytime."),
              ("bolt", "30 days of free fixes", "If anything breaks after launch, we fix it, free for 30 days."),
              ("clock", "Replies within one business day", "One point of contact, weekly updates, no chasing.")]
@@ -1109,7 +1122,7 @@ def compare_html(ctx):
 <div class="table-wrap"><table class="compare-table compare-wide">
 <thead><tr><th scope="col"></th><th scope="col">DIY builder</th><th scope="col">Freelancer</th><th scope="col">Large agency</th><th scope="col" class="hl-col">Floruv</th></tr></thead>
 <tbody>
-<tr><th scope="row">Typical cost to build</th><td>Monthly plan + your time</td><td>$500-$5,000+</td><td>$5,000-$15,000+</td><td class="hl-col">From ${P('starter')} fixed</td></tr>
+<tr><th scope="row">Typical cost to build</th><td>Monthly plan + your time</td><td>$500-$5,000+</td><td>$5,000-$15,000+</td><td class="hl-col">From ${P('starter')}</td></tr>
 <tr><th scope="row">Who builds it</th><td>You</td><td>One person</td><td>A team you rarely speak to</td><td class="hl-col">A small team, one contact</td></tr>
 <tr><th scope="row">Typical timeline</th><td>Several weekends</td><td>2-6 weeks</td><td>Often 6-16 weeks</td><td class="hl-col">2-4 weeks</td></tr>
 <tr><th scope="row">Local SEO structure</th><td>Up to you</td><td>Varies</td><td>Usually, at extra cost</td><td class="hl-col">Built in</td></tr>
@@ -1126,12 +1139,23 @@ def guide_links(ctx, slugs, title="Helpful guides"):
     items = "".join(f'<li><a href="{ctx.u("blog/" + s + "/")}">{post_by_slug(s)["title"]}</a></li>' for s in slugs)
     return f'<div class="guide-links"><h2>{title}</h2><ul>{items}</ul></div>'
 
+BLOG_COVER = {"small-business-website-cost": ("chart", "Cost guide", "2026 prices"),
+              "website-vs-google-business-profile": ("pin", "Website vs", "Google profile"),
+              "website-not-getting-leads": ("bolt", "12 fixes", "for more leads")}
+
+def blog_cover(ctx, slug):
+    if has_photo(slug):
+        return photo_figure(ctx, slug, "thumb", sizes="(max-width: 700px) 90vw, 33vw")
+    ic, a, b = BLOG_COVER.get(slug, ("layers", "Guide", ""))
+    return (f'<div class="thumb cover" aria-hidden="true"><span class="cover-ic">{icon(ic)}</span>'
+            f'<span class="cover-t"><strong>{a}</strong><em>{b}</em></span><span class="cover-logo">floruv guides</span></div>')
+
 def blog_cards(ctx, exclude=None, scroll=True):
     out = []
     for b in BLOG_POSTS:
         if b["slug"] == exclude:
             continue
-        out.append(f'''<article class="card post-card{" has-thumb" if has_photo(b["slug"]) else ""}">{photo_figure(ctx, b["slug"], "thumb", sizes="(max-width: 700px) 90vw, 33vw")}<span class="tag">{b["category"]} · {b["read_min"]} min read</span>
+        out.append(f'''<article class="card post-card has-thumb">{blog_cover(ctx, b["slug"])}<span class="tag">{b["category"]} · {b["read_min"]} min read</span>
 <h3><a href="{ctx.u("blog/" + b["slug"] + "/")}">{b["title"]}</a></h3><p>{b["excerpt"]}</p>
 <a class="card-link" href="{ctx.u("blog/" + b["slug"] + "/")}" aria-label="Read: {b["title"]}">Read the guide {icon('arrow')}</a></article>''')
     return f'<div class="grid g-3{" m-scroll" if scroll else ""}">{"".join(out)}</div>'
@@ -1252,10 +1276,10 @@ for _b in BLOG_POSTS:
 
 # ---------- WEBSITE COST CALCULATOR
 CALC_FAQ = [
-    ("How accurate is this website cost estimate?", "It uses our real package and add-on prices, so it’s a close guide. Your final fixed price is confirmed in writing after a short free consultation."),
+    ("How accurate is this website cost estimate?", "It uses our real package and add-on prices, so it’s a close guide. Your final price is confirmed in writing after a short free consultation."),
     ("Why does the number of pages matter so much?", "Each page needs planning, writing, design and SEO work. More focused service and area pages also mean more searches you can rank for."),
     ("Is the estimate in US dollars?", "Yes. We work with clients in the US, UK and worldwide and invoice in USD; we’re happy to quote in GBP on request."),
-    ("Do I have to give my email to see the price?", "No. The estimate appears instantly. Send it to us only if you want an exact fixed quote."),
+    ("Do I have to give my email to see the price?", "No. The estimate appears instantly. Send it to us only if you want an exact quote."),
 ]
 
 CALC_JS = r"""
@@ -1291,7 +1315,7 @@ CALC_JS = r"""
     if(f.seo.checked){ monthly += C.seo; mlines.push('Local SEO ' + money(C.seo) + '/mo'); }
     var high = Math.ceil(total * 1.15 / 10) * 10;
     tween(out.price, total);
-    out.range.textContent = 'Typical fixed quote: ' + money(total) + ' to ' + money(high) + ' one-time';
+    out.range.textContent = 'Typical quote: ' + money(total) + ' to ' + money(high) + ' one-time';
     out.monthly.textContent = monthly ? ('Plus ' + money(monthly) + '/month (' + mlines.join(' + ') + ')') : 'No monthly plan selected';
     out.pkg.textContent = pkg;
     out.list.innerHTML = '';
@@ -1336,8 +1360,8 @@ def calculator(ctx):
 <aside class="calc-result metal" aria-live="polite"><p class="c-label">Your estimate</p><p class="c-price" id="c-price">$0</p>
 <p class="c-range-text" id="c-range"></p><p class="c-monthly" id="c-monthly"></p>
 <p class="c-label" style="margin-top:1.25rem">Recommended: <span id="c-pkg"></span></p><ul class="c-list" id="c-list"></ul>
-<a class="btn btn-primary" id="c-cta" data-base="{contact_base}" href="{contact_base}">Get my exact fixed quote {icon('arrow')}</a>
-<p class="c-small">Estimates use our published prices in USD. Your fixed price is confirmed in writing before work starts.</p></aside>
+<a class="btn btn-primary" id="c-cta" data-base="{contact_base}" href="{contact_base}">Get my exact quote {icon('arrow')}</a>
+<p class="c-small">Estimates use our published prices in USD. Your price is confirmed in writing before work starts.</p></aside>
 </div></div></section>
 <section class="section section-soft"><div class="container two-col"><div class="main prose">
 <h2>How we estimate website costs</h2>

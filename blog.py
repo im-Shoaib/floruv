@@ -30,7 +30,7 @@ BLOG_POSTS = [
 <tr><td><strong>DIY website builder</strong></td><td>Monthly plan (Wix paid plans start around $17/month) + your time</td><td>You</td><td>Brand-new businesses testing an idea</td></tr>
 <tr><td><strong>Freelancer</strong></td><td>$500-$5,000+</td><td>One person</td><td>Simple sites, if you find a reliable one</td></tr>
 <tr><td><strong>Large agency</strong></td><td>$5,000-$15,000+</td><td>A team, often with an account manager in between</td><td>Bigger companies with complex needs</td></tr>
-<tr><td><strong>Specialist small-business studio</strong></td><td>Fixed packages, e.g. Floruv from ${STARTER}</td><td>A small team with one point of contact</td><td>Local service businesses that want leads</td></tr>
+<tr><td><strong>Specialist small-business studio</strong></td><td>Packages for different budgets, e.g. Floruv from ${STARTER}</td><td>A small team with one point of contact</td><td>Local service businesses that want leads</td></tr>
 </tbody></table></div>
 <p class="note">Builder pricing from <a href="https://www.wix.com/blog/website-builder-vs-web-developer" rel="noopener" target="_blank">Wix</a>; freelancer and agency ranges from <a href="https://wpengine.com/blog/how-much-does-a-small-business-website-cost-in-2026/" rel="noopener" target="_blank">WP Engine</a>.</p>
 <p>A DIY builder looks cheapest, but the real cost is your time, and the leads a slow, generic site quietly loses. Clutch’s data shows small businesses are split almost evenly: 54% hire a professional and 46% build the site themselves (<a href="https://clutch.co/resources/diy-website-versus-agency-web-design-outsourcing" rel="noopener" target="_blank">Clutch</a>).</p>
@@ -68,7 +68,7 @@ BLOG_POSTS = [
 <li><strong>Launch extras:</strong> Google Business Profile set up properly, Google Analytics and Search Console connected.</li>
 <li><strong>Monthly:</strong> a care plan so the site stays fast and secure, and local SEO if you’re in a competitive area.</li>
 </ol>
-<p>Floruv’s fixed packages start at ${STARTER} for up to 5 pages and ${GROWTH} for up to 10 pages with local SEO setup (<a href="{PRICING}">see full pricing</a>).</p>
+<p>Floruv’s packages start at ${STARTER} for up to 5 pages and ${GROWTH} for up to 10 pages with local SEO setup (<a href="{PRICING}">see full pricing</a>).</p>
 
 <h2 id="red-flags">Red flags in a website quote</h2>
 <ul>
@@ -80,7 +80,7 @@ BLOG_POSTS = [
 </ul>
 <p>Not sure what your current website is costing you? <a href="{AUDIT}">Get a free website audit</a> and we’ll show you exactly what to fix first.</p>
 """,
-        faqs=[("How much does a basic small business website cost?", "A basic 5-page professional website typically costs from a few hundred dollars with a freelancer to several thousand with an agency. Floruv’s fixed-price Starter package begins at ${STARTER}."),
+        faqs=[("How much does a basic small business website cost?", "A basic 5-page professional website typically costs from a few hundred dollars with a freelancer to several thousand with an agency. Floruv’s Starter package begins at ${STARTER}."),
               ("Is a website builder cheaper than hiring a designer?", "The monthly fee is lower, but you pay with your own time, and template sites often convert fewer visitors. For a business that relies on local leads, a professionally built site usually pays for itself faster."),
               ("What monthly costs should I expect?", "Hosting, domain renewal and, ideally, a care plan for updates, backups and security. Local SEO is an optional extra for competitive areas."),
               ("Why do website quotes vary so much?", "Quotes differ on page count, who writes the content, custom vs template design, features and whether ongoing support is included. Compare what’s included, not just the headline price.")],

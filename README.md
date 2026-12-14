@@ -31,7 +31,7 @@ Custom domain (once bought): Settings → Pages → Custom domain → `floruv.co
 The site is built for the domain in `CONFIG["site_url"]` (currently `https://floruv.com`); pages also work on a sub-path, but the 404 page and SEO canonical links are only correct on the real domain.
 
 ## Before launch
-- **Prices:** `CONFIG["prices"]` holds starting prices (starter 499, growth 999, care 79/mo, local SEO 249/mo) and `CONFIG["addons"]` the add-on prices. The pricing page, comparison table and cost calculator all read from these — set your own and rebuild.
+- **Prices:** `CONFIG["prices"]` holds starting prices (starter 199, growth 599, care 79/mo, local SEO 249/mo) and `CONFIG["addons"]` the add-on prices. The pricing page, comparison table and cost calculator all read from these — set your own and rebuild.
 - **Promises:** check you're happy with the promises in `promises_html()` (30 days of free fixes, reply within one business day).
 - **Forms (FormSubmit):** the first submission sends an activation email to `floruvdigital@gmail.com`. Confirm it once — send a test form yourself first.
 - **Social profiles:** add LinkedIn / Facebook URLs to `CONFIG["same_as"]`.
