@@ -60,18 +60,14 @@ PHOTOS = {
         prompt="An attorney in a suit jacket listening to a client across a wooden desk in a small, warm law office. Bookshelves with legal "
                "books, a notepad and documents on the desk, daylight from a window, calm and trustworthy mood."),
     # ---------------- services
-    "custom-website-design": dict(ratio=LAND, alt="Web designer sketching website layouts next to a large monitor",
-        prompt="A web designer at a tidy desk sketching website wireframes in a notebook next to a large monitor showing a colourful, "
-               "out-of-focus web page design. Studio with plants and daylight, coffee cup, focused creative mood."),
-    "website-redesign": dict(ratio=LAND, alt="Designer comparing an old and a new website layout on a laptop and a tablet",
-        prompt="Close view of a designer's hands at a desk comparing two website layouts, one on a laptop and one on a tablet, both screens "
-               "softly out of focus. Printed page mockups with sticky notes spread on the desk, natural light."),
-    "local-seo": dict(ratio=LAND, alt="Customer looking up local businesses on a map app while walking down a high street",
-        prompt="A young woman standing on a small-town high street holding her phone with a generic map app showing location pins "
-               "(no logos, screen slightly blurred), independent shop fronts behind her, late afternoon light."),
-    "website-maintenance": dict(ratio=LAND, alt="Web developer checking website performance charts on a monitor",
-        prompt="A web developer sitting at a desk reviewing simple performance charts on a monitor (screen out of focus, no readable text), "
-               "a second laptop open beside it, calm, organised home office with daylight and a plant."),
+    "custom-website-design": dict(ratio=LAND, alt="Laptop and phone showing a new small business website on a designer's desk",
+        prompt="A laptop and a smartphone side by side on a clean wooden desk, both showing the same bright, modern small-business website layout (big hero photo, buttons and image blocks, shapes only, no readable text). A web designer's hand rests on the trackpad, a notebook with layout sketches and a coffee cup nearby, soft daylight from a window. The website on the screens is clearly the main subject."),
+    "website-redesign": dict(ratio=LAND, alt='An old printed website with red pen marks next to a tablet showing a clean new design',
+        prompt='On a desk, a printed page of an old, cluttered website covered in red pen circles and notes lies next to a tablet showing a clean, modern, airy website layout (shapes and photos only, no readable text). Clear before-and-after feeling: messy old version on the left, fresh new version on the right. Soft natural light, shallow depth of field.'),
+    "local-seo": dict(ratio=LAND, alt='Hand holding a phone with a map pin in front of a local shop',
+        prompt='A hand holding a smartphone in the foreground showing a simple map with one large glowing location pin (generic map, no logos, no readable text). Behind it, slightly out of focus, the warm-lit storefront of a small independent local business on a quiet street at dusk.'),
+    "website-maintenance": dict(ratio=LAND, alt='Laptop showing a healthy website dashboard with green check marks on a tidy desk',
+        prompt='A laptop on a tidy desk showing a simple, calm website health dashboard with green check marks, a small padlock icon and smooth line charts (shapes only, no readable text). A phone beside it shows the same green status. Soft morning light, a plant and a coffee cup, feeling of everything being safe and under control.'),
     # ---------------- guides
     "small-business-website-cost": dict(ratio=LAND, alt="Small business owner planning a website budget with a laptop and notebook",
         prompt="A small business owner in his 40s at a kitchen table planning a budget with an open laptop, a notebook with handwritten "
