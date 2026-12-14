@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.app{display:grid;grid-template-columns:190px 1fr;height:562px}
+.sidebar{background:#0F0F12;color:#C8C8D0;padding:20px 14px;font-size:13px}
+.sidebar .lg{color:#fff;font-weight:800;font-size:15px;margin-bottom:24px;display:flex;gap:8px;align-items:center}.sidebar .lg b{width:18px;height:18px;border-radius:6px;background:#7322FC;display:block}
+.sidebar div.it{padding:9px 10px;border-radius:10px;margin-bottom:4px;font-weight:600}.sidebar div.on{background:rgba(115,34,252,.25);color:#fff}
+.main{padding:22px 26px;background:#FAFAFC}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h3{font-size:21px;letter-spacing:-.02em}
+.ok{background:#E8F7EC;color:#167A3A}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.k{padding:14px}.k .l{font-size:11px;color:#8B86A0;font-weight:700}.k .n{font-size:24px;font-weight:800;letter-spacing:-.03em;margin-top:6px}.k .s{font-size:11px;color:#1E9E4A;font-weight:700;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:12px}
+.act{padding:16px}.act h4,.rep h4{font-size:13px;margin-bottom:8px}
+.row{display:flex;gap:10px;align-items:center;font-size:12.5px;padding:8px 0;border-bottom:1px solid #F0F0F4}.row:last-child{border:0}
+.row i{width:20px;height:20px;border-radius:50%;background:#E8F7EC;color:#1E9E4A;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;flex:0 0 20px}
+.row span{margin-left:auto;color:#8B86A0;font-size:11px}
+.rep{padding:16px}
+</style></head><body>
+<div class="browser shadow abs" style="left:80px;top:170px;width:1040px;height:470px">
+ <div class="bar"><i></i><i></i><i></i><div class="url">yourbusiness.example · monthly care report</div></div>
+ <div class="app"><div class="sidebar"><div class="lg"><b></b>Care report</div><div class="it on">Overview</div><div class="it">Backups</div><div class="it">Security</div><div class="it">Updates</div><div class="it">Speed</div><div class="it">Monthly reports</div></div>
+ <div class="main"><div class="top"><h3>Website health</h3><span class="pill ok">● All systems normal</span></div>
+  <div class="kpis"><div class="card k"><div class="l">UPTIME, 30 DAYS</div><div class="n">99.98%</div><svg width="150" height="26" viewBox="0 0 150 26" style="margin-top:6px"><path d="M0 18 L20 16 L40 17 L60 12 L80 14 L100 9 L120 10 L150 6" fill="none" stroke="#7322FC" stroke-width="2.5"/></svg></div>
+   <div class="card k"><div class="l">LAST BACKUP</div><div class="n">03:00</div><div class="s">✓ Today, stored off-site</div></div>
+   <div class="card k"><div class="l">SECURITY SCAN</div><div class="n">Clean</div><div class="s">✓ No issues found</div></div>
+   <div class="card k" style="display:flex;gap:10px;align-items:center"><svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="none" stroke="#EEE9FB" stroke-width="7"/><circle cx="29" cy="29" r="24" fill="none" stroke="#1E9E4A" stroke-width="7" stroke-dasharray="145 151" transform="rotate(-90 29 29)" stroke-linecap="round"/><text x="29" y="34" text-anchor="middle" font-size="15" font-weight="800" font-family="PJ">96</text></svg><div><div class="l">PAGE SPEED</div><div class="s">Mobile</div></div></div></div>
+  <div class="grid2"><div class="card act"><h4>Recent activity</h4>
+   <div class="row"><i>✓</i>Software and plugins updated<span>Today</span></div><div class="row"><i>✓</i>SSL certificate renewed<span>Yesterday</span></div><div class="row"><i>✓</i>Contact form tested, emails delivered<span>Mon</span></div><div class="row"><i>✓</i>Broken link fixed on Services page<span>Mon</span></div><div class="row"><i>✓</i>New photos added to Gallery<span>Last week</span></div></div>
+   <div class="card rep"><h4>Monthly report</h4><svg width="100%" height="150" viewBox="0 0 260 150"><g fill="#E9E2FB"><rect x="10" y="70" width="28" height="80" rx="6"/><rect x="52" y="58" width="28" height="92" rx="6"/><rect x="94" y="64" width="28" height="86" rx="6"/></g><g fill="#7322FC"><rect x="136" y="44" width="28" height="106" rx="6"/><rect x="178" y="30" width="28" height="120" rx="6"/><rect x="220" y="16" width="28" height="134" rx="6"/></g></svg><div style="font-size:11px;color:#8B86A0;margin-top:6px">Visitors per month</div></div></div>
+ </div></div></div>
+<span class="ex">Illustration · example data</span>
+</body></html>

@@ -60,22 +60,22 @@ PHOTOS = {
         prompt="An attorney in a suit jacket listening to a client across a wooden desk in a small, warm law office. Bookshelves with legal "
                "books, a notepad and documents on the desk, daylight from a window, calm and trustworthy mood."),
     # ---------------- services
-    "custom-website-design": dict(ratio=LAND, alt="Laptop and phone showing a new small business website on a designer's desk",
+    "custom-website-design": dict(ratio=LAND, alt='Illustration: a custom landscaping website shown on a laptop and phone, with brand colours and fonts', made="tools/illustrations/custom-website-design.html",
         prompt="A laptop and a smartphone side by side on a clean wooden desk, both showing the same bright, modern small-business website layout (big hero photo, buttons and image blocks, shapes only, no readable text). A web designer's hand rests on the trackpad, a notebook with layout sketches and a coffee cup nearby, soft daylight from a window. The website on the screens is clearly the main subject."),
-    "website-redesign": dict(ratio=LAND, alt='An old printed website with red pen marks next to a tablet showing a clean new design',
+    "website-redesign": dict(ratio=LAND, alt='Illustration: before and after of a plumbing website, an outdated page next to a modern redesign', made="tools/illustrations/website-redesign.html",
         prompt='On a desk, a printed page of an old, cluttered website covered in red pen circles and notes lies next to a tablet showing a clean, modern, airy website layout (shapes and photos only, no readable text). Clear before-and-after feeling: messy old version on the left, fresh new version on the right. Soft natural light, shallow depth of field.'),
-    "local-seo": dict(ratio=LAND, alt='Hand holding a phone with a map pin in front of a local shop',
+    "local-seo": dict(ratio=LAND, alt='Illustration: a phone showing a local map search with the business highlighted, plus a business profile checklist', made="tools/illustrations/local-seo.html",
         prompt='A hand holding a smartphone in the foreground showing a simple map with one large glowing location pin (generic map, no logos, no readable text). Behind it, slightly out of focus, the warm-lit storefront of a small independent local business on a quiet street at dusk.'),
-    "website-maintenance": dict(ratio=LAND, alt='Laptop showing a healthy website dashboard with green check marks on a tidy desk',
+    "website-maintenance": dict(ratio=LAND, alt='Illustration: a monthly website care report showing uptime, backups, security and recent updates', made="tools/illustrations/website-maintenance.html",
         prompt='A laptop on a tidy desk showing a simple, calm website health dashboard with green check marks, a small padlock icon and smooth line charts (shapes only, no readable text). A phone beside it shows the same green status. Soft morning light, a plant and a coffee cup, feeling of everything being safe and under control.'),
     # ---------------- guides
-    "small-business-website-cost": dict(ratio=LAND, alt="Small business owner planning a website budget with a laptop and notebook",
+    "small-business-website-cost": dict(ratio=LAND, alt='Illustration: chart comparing website costs for DIY, freelancers, agencies and Floruv, next to a cost calculator', made="tools/illustrations/small-business-website-cost.html",
         prompt="A small business owner in his 40s at a kitchen table planning a budget with an open laptop, a notebook with handwritten "
                "numbers, a calculator and a mug of coffee. Morning light, focused and thoughtful expression."),
-    "website-vs-google-business-profile": dict(ratio=LAND, alt="Person searching for a nearby business on their phone outside a row of local shops",
+    "website-vs-google-business-profile": dict(ratio=LAND, alt="Illustration: a bakery's business profile on a phone linking to its website on a laptop", made="tools/illustrations/website-vs-google-business-profile.html",
         prompt="Over-the-shoulder view of a person on a city sidewalk looking at a phone showing a generic map with business pins "
                "(screen softly blurred, no logos), a row of local shops and cafés in front of them, golden-hour light."),
-    "website-not-getting-leads": dict(ratio=LAND, alt="Shop owner looking at a laptop with a quiet phone on the counter",
+    "website-not-getting-leads": dict(ratio=LAND, alt='Illustration: analytics showing many visitors but few leads, next to a mobile site with common problems', made="tools/illustrations/website-not-getting-leads.html",
         prompt="The owner of a small hardware or gift shop leaning on the counter, looking at a laptop with a puzzled, thoughtful "
                "expression, phone lying silent next to it. Empty shop, late afternoon light through the window."),
     # ---------------- about

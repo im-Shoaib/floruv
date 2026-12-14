@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.split{display:grid;grid-template-columns:1fr 1fr;height:602px;position:relative}
+.old{background:#E9E6D3;font-family:"DejaVu Serif",serif;color:#222;padding:14px;position:relative;overflow:hidden}
+.old .ban{background:#1E3F9E;color:#FFEB3B;text-align:center;font-weight:bold;font-size:19px;padding:12px 6px;border:3px ridge #9AA9D9;letter-spacing:.5px}
+.old .row{display:grid;grid-template-columns:120px 1fr;gap:10px;margin-top:10px}
+.old .side{background:#CFCBB3;border:2px inset #ddd;padding:8px;font-size:12px;line-height:1.9}
+.old .side a{color:#0000EE;text-decoration:underline;display:block}
+.old .main{font-size:12.5px;line-height:1.55}
+.old h2{font-size:17px;color:#B00000;text-decoration:underline;margin-bottom:6px}
+.old .img{height:110px;background:repeating-linear-gradient(45deg,#c9c6b4 0 8px,#d8d5c2 8px 16px);border:2px solid #999;display:flex;align-items:center;justify-content:center;font-size:11px;color:#666;margin:8px 0}
+.old .cnt{display:inline-block;background:#000;color:#3F3;font-family:monospace;padding:2px 6px;font-size:12px;letter-spacing:2px}
+.old .blink{color:#C00;font-weight:bold}
+.new{background:linear-gradient(180deg,#F5F8FF,#fff 55%);padding:22px 26px;position:relative}
+.nnav{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#334;font-weight:600}
+.nlogo{font-weight:800;font-size:14.5px;color:#0B1B3F;display:flex;gap:6px;align-items:center}.nlogo b{width:16px;height:16px;border-radius:5px;background:#1F6BFF;display:block}
+.new h1{font-size:34px;line-height:1.03;letter-spacing:-.04em;color:#0B1B3F;margin-top:30px}
+.new p{font-size:12.5px;color:#4A5570;margin:12px 0 16px;line-height:1.5}
+.b1{background:#1F6BFF;color:#fff}.b2{background:#fff;border:1.5px solid #D3DDF5;color:#0B1B3F}
+.badges{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.badges span{font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;background:#EAF1FF;color:#1F4FBF}
+.nimg{height:170px;border-radius:16px;margin-top:18px;background:linear-gradient(135deg,#1F6BFF,#0B1B3F);position:relative;overflow:hidden}
+.nimg svg{position:absolute;right:16px;bottom:0}
+.div{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06);z-index:3}
+.knob{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#7322FC;color:#fff;display:flex;align-items:center;justify-content:center;z-index:4;box-shadow:0 10px 24px -6px rgba(115,34,252,.8);font-weight:800;font-size:16px}
+.lab{position:absolute;top:16px;z-index:4}
+</style></head><body>
+<div class="browser shadow abs" style="left:70px;top:110px;width:1060px;height:580px">
+ <div class="bar"><i></i><i></i><i></i><div class="url">smithplumbing.example</div></div>
+ <div class="split">
+  <div class="old"><div class="ban">~ WELCOME TO SMITH PLUMBING CO. ~</div>
+   <div class="row"><div class="side"><a>Home</a><a>About Us</a><a>Services</a><a>Photo Gallery</a><a>Links</a><a>Guestbook</a><a>Contact Us</a></div>
+   <div class="main"><h2>Serving The Area Since 1998!!</h2>Welcome to our web site. We are a family owned plumbing company. Please click on the links on the left to see our many services. <span class="blink">NEW!!</span> Now accepting checks.<div class="img">[ image ]</div>For an estimate please print our form and fax it to our office. Best viewed in 800x600.<br><br>You are visitor number: <span class="cnt">004213</span></div></div></div>
+  <div class="new"><div class="nnav"><div class="nlogo"><b></b>Smith Plumbing</div><span>Services&nbsp;&nbsp; Reviews&nbsp;&nbsp; Areas</span><span class="btn b1" style="padding:7px 12px;font-size:11.5px">Book online</span></div>
+   <h1>Plumbing help, today.</h1><p>Same-day repairs, water heaters and drain cleaning from licensed local plumbers.</p>
+   <span class="btn b1">Call now</span> <span class="btn b2" style="margin-left:6px">Get a free quote</span>
+   <div class="badges"><span>Same-day service</span><span>Licensed &amp; insured</span><span>★ 4.9 rated</span></div>
+   <div class="nimg"><svg width="220" height="150" viewBox="0 0 220 150"><circle cx="160" cy="40" r="60" fill="rgba(255,255,255,.08)"/><rect x="40" y="70" width="140" height="14" rx="7" fill="rgba(255,255,255,.25)"/><rect x="90" y="40" width="14" height="110" rx="7" fill="rgba(255,255,255,.25)"/><circle cx="97" cy="77" r="16" fill="rgba(255,255,255,.35)"/></svg></div>
+  </div>
+  <div class="div"></div><div class="knob">‹ ›</div>
+  <span class="pill lab" style="left:16px;top:auto;bottom:16px;background:#3A3A3A;color:#fff">Before</span><span class="pill vbg lab" style="right:16px;top:auto;bottom:16px">After</span>
+ </div></div>
+</body></html>

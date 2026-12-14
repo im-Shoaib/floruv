@@ -12,6 +12,7 @@ Static, SEO-optimized website for **Floruv** — web design, local SEO and websi
 | `src/assets/img/work/` | Real project screenshots (client logos, names and contacts blurred). Project details live in `WORK` in build.py. |
 | `photos.py` | Photo slots: file name, alt text and the prompt for every image. A photo only appears on the site when its file exists. |
 | `tools/prepare_photos.py` | Crops and converts your generated images (from `photos-src/`) into fast `.webp` files. |
+| `tools/illustrations/` | HTML mockups behind the service and guide images (fictional businesses, example data). Edit a file and run `python tools/illustrations/render.py` to re-render. |
 | `IMAGE-PROMPTS.md` | Copy-paste prompts for all site images. |
 | `blog.py` | Guides/articles (`BLOG_POSTS`). Add a dict to publish a new article — it gets its own page, schema, sitemap entry and cards automatically. |
 | `SEO-KEYWORDS.md` | Keyword map and next SEO steps. |
