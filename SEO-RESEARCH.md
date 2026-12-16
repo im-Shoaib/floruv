@@ -107,3 +107,25 @@ Each guide: 1,500–2,500 words, one comparison table, cited numbers, 5–8 FAQs
 2. Floruv Google Business Profile (service-area business).
 3. Profiles on Clutch, DesignRush, GoodFirms, LinkedIn — these directories rank and AI tools cite them.
 4. Ask every client for a review and a case study (before/after, calls/leads numbers).
+
+---
+
+## 8. Positioning update (16 Dec 2026): from "websites for every local business" to "websites + AI + development"
+
+**Problem.** "Web design for local businesses" is one of the most crowded agency markets. Positioning research is consistent: a generalist is "just another web designer", while a specialist is the obvious choice for a defined buyer and can charge more (DreamHost, Liquid Web, Webflow, InMotion). But a niche must also be big enough and match real expertise (InMotion: "positioning without expertise is a short-term strategy").
+
+**Our real proof** (Fiverr, Dec 2026): 4.9 average from 80 reviews (72 five-star), Level 2, 120+ projects, clients in 16+ countries, ~1 hour reply time, strongest in PHP/Laravel, full-stack apps and bug fixes, plus real platforms (travel agency in Laravel, legal careers platform, parts-marketplace fitment).
+
+**Market gaps found**
+- Small businesses use AI but few have it working: 76% use AI, only 14% have it in core operations, 73% want help (Goldman Sachs, Mar 2026).
+- Leads go unanswered: 44% of business calls unanswered across 70M calls (Invoca via JustCall); only 3% of businesses reply to a lead within 5 minutes (NP Digital, 2026).
+- AI chatbots for small business: SaaS $19-$400/month; custom builds commonly quoted $5k-$15k (jahanzaib.ai, Denser, Bluehost). Automation agencies: single workflow $1.5k-$5k (Taskip via Startupik), most agencies don't publish prices.
+- Laravel freelance rates in the US $67-$171/hr (SecondTalent); offshore $15-$75/hr (GoodFirms).
+
+**Decision implemented**
+1. Lead message: *Websites and AI that win you more customers* (web + web apps + AI under one roof). Web-only agencies can't do AI/dev; no-code AI agencies can't build real software. We do both.
+2. Four new services with their own pages: AI Chatbots (from $299 setup), AI Automation (from $249/workflow), Web App Development in React/Next.js (from $1,499), Laravel & PHP Development (from $25/hr). Prices are in `CONFIG["prices"]`.
+3. Trust: real Fiverr stats band, 9 verbatim reviews (country only, link to Fiverr), founder spotlight, sourced AI facts.
+4. Marketing focus (recommended, not a site change): run outreach to **home-service businesses** (roofing, plumbing/HVAC, cleaning, landscaping) with the "website + AI assistant + missed-lead follow-up" bundle, and use **Laravel/React development for agencies and startups** as the second lane where the Fiverr proof is strongest.
+
+**Next content to write**: "AI chatbot for small business: cost and setup", "Missed-call text back explained", "n8n vs Zapier for small business", "Hire a Laravel developer: freelancer vs agency".

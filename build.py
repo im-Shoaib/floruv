@@ -21,6 +21,10 @@ CONFIG = {
         "growth": "599",
         "care": "79",
         "seo": "249",
+        "chatbot": "299",        # AI chatbot setup, one-time
+        "automation": "249",     # per automation workflow
+        "webapp": "1499",        # custom web app projects from
+        "hourly": "25",          # Laravel / PHP development, per hour
     },
     "addons": {                                  # add-on prices used on Pricing + the cost calculator (USD)
         "extra_page": 49,        # each page above 10
@@ -58,6 +62,7 @@ ICONS = {
     "utensils": '<path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3"/><path d="M17 21V3c-2 1.5-3 4-3 7v4h3"/>',
     "scale": '<path d="M12 3v18M5 21h14M6 7h12"/><path d="m6 7-3 7a3.5 3.5 0 0 0 6 0zM18 7l-3 7a3.5 3.5 0 0 0 6 0z"/>',
     "layers": '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+    "code": '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/>',
     "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
     "roof": '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
@@ -78,6 +83,14 @@ def icon(name, cls=""):
 SERVICES = [
     ("services/custom-website-design/", "Custom Website Design", "monitor",
      "Mobile-first websites built from scratch to turn visitors into calls, bookings and quote requests."),
+    ("services/ai-chatbots/", "AI Chatbots", "sparkle",
+     "An AI assistant trained on your business that answers questions, captures leads and books appointments 24/7."),
+    ("services/ai-automation/", "AI Automation", "bolt",
+     "Lead follow-up, quotes, reminders and reports that run on their own, so you get hours back every week."),
+    ("services/web-app-development/", "Web App Development", "layers",
+     "Customer portals, dashboards and SaaS products built with React and Next.js, from prototype to launch."),
+    ("services/laravel-php-development/", "Laravel & PHP Development", "code",
+     "New Laravel apps, custom features, API integrations, bug fixes and upgrades for existing PHP sites."),
     ("services/website-redesign/", "Website Redesign", "refresh",
      "Turn an outdated, slow website into a fast, modern one, without losing your Google rankings."),
     ("services/local-seo/", "Local SEO", "pin",
@@ -170,15 +183,23 @@ def service_cards(ctx, exclude=None, variant=True):
     cls = "g-4" if len(out) == 4 else "g-3"
     return f'<div class="grid {cls} m-scroll">{"".join(out)}</div>'
 
-SVC_SHORT = {"services/custom-website-design/": "New sites built from scratch", "services/website-redesign/": "Modernise without losing rankings",
+SVC_SHORT = {"services/ai-chatbots/": "Answer every lead, 24/7", "services/ai-automation/": "Hours of admin, automated",
+             "services/web-app-development/": "React and Next.js apps", "services/laravel-php-development/": "Features, fixes and upgrades",
+             "services/custom-website-design/": "New sites built from scratch", "services/website-redesign/": "Modernise without losing rankings",
              "services/local-seo/": "Get found in Google Maps", "services/website-maintenance/": "Updates, backups and edits"}
+
+def mq_img(ctx, path, ic):
+    slug = path.strip("/").split("/")[-1]
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "assets", "img", "industries", slug + ".webp")):
+        return f'<img src="{ctx.a("img/industries/" + slug + ".webp")}" alt="" width="48" height="48" loading="lazy" decoding="async">'
+    return icon(ic)
 
 def industry_marquee(ctx):
     half = (len(INDUSTRIES) + 1) // 2
     rows = [INDUSTRIES[:half], INDUSTRIES[half:]]
     out = []
     for ri, row in enumerate(rows):
-        chips = "".join(f'<a class="mq-chip" href="{ctx.u(p)}"><span class="mq-ic">{icon(ic)}</span>{n}</a>' for p, n, ic in row)
+        chips = "".join(f'<a class="mq-chip" href="{ctx.u(p)}"><span class="mq-ic mq-ph">{mq_img(ctx, p, ic)}</span>{n}</a>' for p, n, ic in row)
         chips += f'<a class="mq-chip mq-all" href="{ctx.u("industries/")}">All industries {icon("arrow")}</a>'
         dup = chips.replace("<a ", '<a tabindex="-1" ')
         out.append(f'<div class="marquee{" rev" if ri else ""}"><div class="mq-track">{chips}</div><div class="mq-track" aria-hidden="true">{dup}</div></div>')
@@ -436,25 +457,27 @@ def home(ctx):
 <section class="hero hero-xl" aria-labelledby="hero-h">
 {hero_bg(ctx)}
 <div class="container hero-center"><div class="hero-copy">
-<p class="eyebrow eyebrow-glass"><span class="dot"></span>Web design studio for local businesses<span class="eb-x">· US &amp; UK</span></p>
-<h1 id="hero-h">Small business web design that wins you <span class="hl">more customers.</span></h1>
-<p class="lead">Floruv builds fast, mobile-first websites for contractors, roofers, dentists, salons, restaurants and other local businesses, then helps you get found on Google and keeps everything running.</p>
+<p class="eyebrow eyebrow-glass"><span class="dot"></span>Websites, web apps &amp; AI<span class="eb-x">· for small businesses</span></p>
+<h1 id="hero-h">Websites and AI that win you <span class="hl">more customers.</span></h1>
+<p class="lead">Floruv designs fast websites, builds custom web apps in React, Next.js and Laravel, and sets up AI chatbots and automations that answer every lead, day or night.</p>
 <div class="btn-row"><a class="btn btn-primary btn-lg" href="{ctx.u('free-website-audit/')}">Get my free website audit {icon('arrow')}</a>
 <a class="btn btn-glass btn-lg" href="{ctx.u('work/')}">See our work</a></div>
-<ul class="trust"><li>{icon('check')}Plans for every budget</li><li>{icon('check')}You own your website</li><li>{icon('check')}4.5+ years building custom websites</li></ul>
+<ul class="trust"><li>{icon('check')}4.9★ from 80 client reviews</li><li>{icon('check')}120+ projects delivered</li><li>{icon('check')}Plans for every budget</li></ul>
 </div></div>
 <div class="toast hero-toast" aria-hidden="true"><span class="tick">{icon('check')}</span>New booking request received<small>Example</small></div>
 </section>
 
 <section class="marquee-sec" aria-label="Industries we build websites for"><p class="marquee-label">Websites built for local businesses in every trade</p>
 {industry_marquee(ctx)}</section>
+{stats_band(ctx)}
 
 <section class="section" id="services"><div class="container">
-<div class="section-head"><h2>Web design services for small businesses</h2>
-<p>One team for your whole online presence: design, development, local SEO and ongoing care, with one point of contact and one clear price.</p></div>
+<div class="section-head"><h2>Web design, development and AI services</h2>
+<p>One team for your whole online presence: websites, custom web apps, AI that answers your leads, local SEO and ongoing care, with one point of contact.</p></div>
 {service_cards(ctx)}
 </div></section>
 
+{ai_section(ctx)}
 <section class="section section-soft lose"><div class="container lose-grid">
 <div class="lose-panel metal"><p class="eyebrow eyebrow-dark"><span class="dot"></span>Free website audit</p>
 <h2>Is your website quietly losing you customers?</h2>
@@ -477,6 +500,8 @@ def home(ctx):
 <p style="margin-top:2rem"><a class="btn btn-ghost" href="{ctx.u('work/')}">View all work {icon('arrow')}</a></p>
 </div></section>
 
+{reviews_html(ctx)}
+{team_html(ctx)}
 <section class="section"><div class="container">
 <div class="section-head"><h2>Pricing for every budget</h2><p>Start small or go all in, and know the full cost before we start. Every package includes mobile-first design, on-page SEO and a launch checklist.</p></div>
 {pricing_cards(ctx, compact=True)}
@@ -607,12 +632,12 @@ def pricing_cards(ctx, compact=False):
     return f'<div class="grid {cls}">{cards}</div><p class="form-note" style="margin-top:1.25rem">Prices in USD and shown as starting prices. Your exact quote depends on page count, features and content.</p>'
 
 # ---------- SERVICES HUB
-@page("services/", "Web Design & SEO Services for Small Businesses | Floruv",
-      "Custom website design, website redesign, local SEO and monthly website care plans for small and local businesses in the US and UK. Clear prices, one team.", priority="0.9")
+@page("services/", "Web Design, Development & AI Services | Floruv",
+      "Websites, React and Laravel web apps, AI chatbots and automation, local SEO and care plans for small businesses in the US and UK. Clear prices, one team.", priority="0.9")
 def services_hub(ctx):
     hero, bc = page_hero(ctx, [("services/", "Services")], "Services",
-        "Web design and SEO services for small businesses",
-        "Everything a local business needs online, from one team: a website that converts, visibility on Google, and ongoing care so it keeps working.")
+        "Web design, development and AI services",
+        "Everything a small business needs online, from one team: websites that convert, custom web apps, AI that answers your leads, visibility on Google and ongoing care.")
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{service_cards(ctx)}</div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>Built for local service businesses</h2>
 <p>We specialise in businesses that win customers locally, where a phone call or booking is the goal.</p></div>
@@ -933,6 +958,169 @@ def pricing(ctx):
     return body, [bc, faq_schema(PRICING_FAQ), offers]
 
 # ---------- ABOUT
+
+# ---------- NEW SERVICES: AI + DEVELOPMENT
+@page("services/ai-chatbots/", "AI Chatbots for Small Business Websites | Floruv",
+      f"Custom AI chatbots trained on your business that answer questions, capture leads and book appointments 24/7. Setup from ${CONFIG['prices']['chatbot']}.", priority="0.9")
+def svc_chatbots(ctx):
+    p = "services/ai-chatbots/"
+    intro = f"""<h2>Stop losing customers in the gap between asking and answering</h2>
+<p>Customers rarely wait. They message the business that replies first. Yet across 70 million business calls, <strong>44% went unanswered</strong> (<a href="https://justcall.io/blog/missed-call-statistics.html" rel="noopener" target="_blank">Invoca data, via JustCall</a>), and in a 2026 survey only <strong>3% of businesses replied to a new lead within five minutes</strong> (<a href="https://neilpatel.com/marketing-stats/response-time-new-leads/" rel="noopener" target="_blank">NP Digital</a>).</p>
+<p>An <strong>AI chatbot</strong> closes that gap. It sits on your website (and, if you like, WhatsApp or Messenger), answers questions in seconds using your own information, and collects the details you need to follow up, at 11pm on a Sunday as well as at noon on a Monday.</p>
+<h2>What your AI assistant can do</h2>
+<ul><li><strong>Answer questions</strong> about your services, areas, hours and prices, using only content you approve.</li>
+<li><strong>Capture leads</strong>: name, phone, job details and photos, sent straight to your email, CRM or WhatsApp.</li>
+<li><strong>Book appointments</strong> through the calendar or booking tool you already use.</li>
+<li><strong>Qualify enquiries</strong> so you know the service, location and budget before you call back.</li>
+<li><strong>Hand over to a person</strong> the moment a customer asks for one.</li>
+<li><strong>Speak your customers’ language</strong>, with replies in English, Spanish and other languages.</li></ul>
+<h2>Built carefully, so it never embarrasses you</h2>
+<p>We use leading AI models from OpenAI or Anthropic, or a proven platform when that’s cheaper for you. The assistant is told to answer only from your approved content, to say “let me get someone” instead of guessing, and never to invent prices or promises. We test it with real customer questions before it goes live and review the conversations with you after launch.</p>
+<p>Want follow-ups to happen automatically too? Pair it with <a href="{ctx.u('services/ai-automation/')}">AI automation</a>. Need a new website first? See <a href="{ctx.u('services/custom-website-design/')}">custom website design</a>.</p>"""
+    included = [("Training on your business", "Services, FAQs, prices, areas and policies you approve."),
+                ("Website chat widget", "Styled to match your brand, fast and mobile-friendly."),
+                ("Lead capture", "Details sent to email, CRM, Google Sheets or WhatsApp."),
+                ("Booking integration", "Connects to Calendly, Google Calendar or your booking tool."),
+                ("Guardrails & testing", "Answers only from your content, tested before launch."),
+                ("Human handover", "Passes the chat to you when a customer asks."),
+                ("Extra channels (optional)", "WhatsApp, Messenger or Instagram DMs."),
+                ("Monthly review (optional)", "We read the chats and improve the answers.")]
+    who = [("Local service businesses", "Contractors, cleaners and trades who can’t answer while on a job."),
+           ("Clinics, salons and studios", "Answer booking questions and fill your calendar after hours."),
+           ("Online businesses", "Shops, SaaS and agencies with the same questions every day.")]
+    faqs = [("How much does an AI chatbot cost?", f"Setup starts at ${P('chatbot')} for a website chatbot trained on your content. The AI platform or usage fees are separate and paid directly by you, usually about $20 to $100 a month for a small business, depending on how many chats you get."),
+            ("Will the chatbot make things up?", "We instruct it to answer only from the content you approve and to hand over to you when it isn’t sure. We test it with real questions before launch and review conversations afterwards."),
+            ("Can it book appointments?", "Yes. It can connect to tools like Calendly, Google Calendar, Square Appointments or your own booking system."),
+            ("Does it work on my current website?", "Yes. It works on WordPress, Wix, Squarespace, Shopify, Webflow and custom sites. Adding it is usually one small code snippet."),
+            ("Who owns the chatbot and the data?", "You do. Accounts are set up in your name, and leads and conversations stay in your tools.")]
+    return service_page(ctx, p, "AI Chatbots", "AI chatbot development",
+        "AI chatbots that answer your customers 24/7",
+        "An AI assistant trained on your services, prices and FAQs. It replies in seconds, captures leads and books appointments, even when you’re on a job.",
+        intro, included, who, faqs,
+        (f"From ${P('chatbot')} setup", "One-time setup. AI platform fees are billed to you directly, usually about $20-$100 a month."),
+        [("services/ai-automation/", "AI Automation"), ("services/web-app-development/", "Web App Development"), ("services/custom-website-design/", "Custom Website Design"), ("pricing/", "Pricing")],
+        "AI chatbot development")
+
+@page("services/ai-automation/", "AI Automation Services for Small Businesses | Floruv",
+      f"We automate repetitive work with AI and tools like n8n, Zapier and Make: lead follow-up, quotes, reminders, reviews and reports. From ${CONFIG['prices']['automation']} per workflow.", priority="0.9")
+def svc_automation(ctx):
+    p = "services/ai-automation/"
+    intro = f"""<h2>Most small businesses use AI. Few have it doing real work.</h2>
+<p>In a 2026 Goldman Sachs survey, <strong>76% of small businesses said they use AI, but only 14% had built it into their core operations</strong>, and 73% said they need help to get there (<a href="https://www.goldmansachs.com/community-impact/10000-small-businesses-voices/insights/ai-presents-a-major-opportunity-for-small-businesses" rel="noopener" target="_blank">Goldman Sachs 10,000 Small Businesses</a>). That’s the gap we fill: we take the jobs you repeat every week and make them run on their own.</p>
+<h2>Popular automations for small businesses</h2>
+<ul><li><strong>Instant lead follow-up.</strong> A new form or chat lead gets a reply by text or email within a minute, and lands in your CRM or sheet.</li>
+<li><strong>Missed-call text back.</strong> Anyone you can’t answer gets a friendly text with a booking link.</li>
+<li><strong>Quotes and invoices.</strong> Job details become a branded quote or invoice automatically.</li>
+<li><strong>Review requests.</strong> Happy customers get a review link after the job is marked done.</li>
+<li><strong>Reminders.</strong> Appointment, payment and follow-up reminders that send themselves.</li>
+<li><strong>Inbox triage.</strong> AI sorts and summarises emails and drafts replies for you to approve.</li>
+<li><strong>Reports.</strong> A weekly summary of leads, sales and website traffic in your inbox.</li></ul>
+<h2>The right tool, not the most expensive one</h2>
+<p>We build with <strong>n8n, Zapier or Make</strong>, plus AI models from OpenAI or Anthropic where they add value, and connect the tools you already use: Gmail, Google Sheets, HubSpot, Calendly, QuickBooks, WhatsApp and more. When a simple rule does the job, we don’t add AI just for the sake of it. Every workflow is documented, set up in your accounts, and sends an alert if something fails.</p>
+<p>Want an assistant answering customers too? See <a href="{ctx.u('services/ai-chatbots/')}">AI chatbots</a>. Need something fully custom? See <a href="{ctx.u('services/web-app-development/')}">web app development</a>.</p>"""
+    included = [("Process mapping", "We map the task step by step and agree what to automate."),
+                ("Workflow build", "Built in n8n, Zapier or Make, in your own accounts."),
+                ("AI steps where useful", "Summaries, drafts, sorting and data extraction."),
+                ("Integrations", "Gmail, Sheets, CRMs, calendars, payments and more."),
+                ("Testing", "Real-world test runs before anything goes live."),
+                ("Error alerts", "You’re told straight away if a step fails."),
+                ("Documentation", "A plain-English guide to what runs and when."),
+                ("30 days of support", "Fixes and small tweaks after launch, free.")]
+    who = [("Owners doing admin at night", "Get evenings back by automating follow-ups, quotes and reminders."),
+           ("Teams living in spreadsheets", "Connect forms, sheets and inboxes so data moves by itself."),
+           ("Service firms and agencies", "Standardise onboarding, reporting and client updates.")]
+    faqs = [("How much does AI automation cost?", f"A single workflow starts at ${P('automation')}. Larger multi-step systems are quoted after a short call. Tool fees (for example Zapier, Make or n8n) are separate, from free to around $100 a month for most small businesses."),
+            ("Which tools do you use?", "n8n, Zapier and Make for workflows, and OpenAI or Anthropic models for AI steps. We choose the simplest reliable option for your budget."),
+            ("Do I need to change the software I use?", "Usually not. We connect the tools you already have. If a better option would save you money, we’ll suggest it and explain why."),
+            ("What happens if an automation breaks?", "Every workflow sends an alert when a step fails. We fix issues free for 30 days, and a care plan can cover ongoing monitoring."),
+            ("Is my data safe?", "Automations run in your own accounts with the minimum access they need. We never sell or reuse your data.")]
+    return service_page(ctx, p, "AI Automation", "AI automation",
+        "AI automation for small businesses",
+        "Get hours back every week. We connect your forms, inbox, CRM, calendar and spreadsheets so follow-ups, reminders and reports happen on their own.",
+        intro, included, who, faqs,
+        (f"From ${P('automation')} per workflow", "Quoted in writing before we start. Tool fees are billed to you directly."),
+        [("services/ai-chatbots/", "AI Chatbots"), ("services/web-app-development/", "Web App Development"), ("services/laravel-php-development/", "Laravel & PHP Development"), ("pricing/", "Pricing")],
+        "Business process automation")
+
+@page("services/web-app-development/", "React & Next.js Web App Development | Floruv",
+      f"Custom web apps, dashboards, customer portals and SaaS products built with React and Next.js: fast, secure and easy to grow. Projects from ${CONFIG['prices']['webapp']}.", priority="0.8")
+def svc_webapp(ctx):
+    p = "services/web-app-development/"
+    intro = f"""<h2>When your business needs more than a website</h2>
+<p>Some ideas don’t fit a template: a <strong>customer portal</strong> where clients track their jobs, a <strong>booking or quoting system</strong> built around how you actually work, an <strong>internal dashboard</strong> that replaces five spreadsheets, or a <strong>SaaS product</strong> you want to take to market. That’s where a custom web app pays for itself.</p>
+<h2>Our stack</h2>
+<ul><li><strong>React and Next.js</strong> for fast, modern interfaces, with server rendering so public pages still rank on Google.</li>
+<li><strong>TypeScript and Tailwind CSS</strong> for code that’s easier to maintain and grow.</li>
+<li><strong>Node.js or Laravel APIs</strong> with MySQL or PostgreSQL, depending on what suits the project.</li>
+<li><strong>Payments, auth and roles</strong> with Stripe, PayPal, social login and admin permissions.</li>
+<li><strong>Hosting your way</strong>: Vercel, a VPS or your existing server, with automated deployments.</li></ul>
+<h2>Proven on real platforms</h2>
+<p>We’ve rebuilt a travel agency’s WordPress site as a fast Laravel platform with an admin and reservation system, built and extended a legal careers platform over several phases, and added vehicle-fitment search to an online parts marketplace. See them on our <a href="{ctx.u('work/')}">work page</a>.</p>
+<p>Working in PHP? See <a href="{ctx.u('services/laravel-php-development/')}">Laravel and PHP development</a>. Want AI inside your app? Ask about <a href="{ctx.u('services/ai-automation/')}">AI automation</a>.</p>"""
+    included = [("Discovery & scope", "User flows, features and a written plan before code."),
+                ("UX/UI design", "Clickable designs you approve first."),
+                ("React / Next.js frontend", "Fast, responsive and accessible."),
+                ("Backend & database", "Secure APIs, data models and admin tools."),
+                ("Auth, roles & payments", "Logins, permissions, Stripe or PayPal."),
+                ("Testing", "Automated and manual tests on real devices."),
+                ("Deployment", "Live on your hosting with backups and monitoring."),
+                ("Code & documentation", "Your private GitHub repo and handover docs.")]
+    who = [("Startups", "Launch an MVP quickly, then grow it with real users."),
+           ("Growing businesses", "Replace spreadsheets and manual work with one system."),
+           ("Agencies", "A reliable development partner for client projects.")]
+    faqs = [("How much does a custom web app cost?", f"Small apps and MVPs start at ${P('webapp')}. Most projects are quoted after a short discovery call, with a written scope and price before any work starts."),
+            ("How long does it take?", "A focused MVP usually takes 3 to 8 weeks. Larger platforms are delivered in phases so you can use them sooner."),
+            ("Who owns the code?", "You do. The code lives in a private GitHub repository in your name, with documentation for any developer to continue."),
+            ("Can you take over an existing project?", "Yes. We review the code first, tell you honestly what state it’s in, and then fix, extend or rebuild what’s needed."),
+            ("React or Next.js: which do I need?", "Next.js (built on React) is our default because it’s fast and SEO-friendly. Plain React is fine for apps behind a login.")]
+    return service_page(ctx, p, "Web App Development", "React & Next.js development",
+        "React and Next.js web app development",
+        "Customer portals, booking systems, dashboards and SaaS products, built with React, Next.js and a solid backend, from first prototype to launch.",
+        intro, included, who, faqs,
+        (f"From ${P('webapp')}", "Written scope and price before we start. Delivered in clear phases."),
+        [("services/laravel-php-development/", "Laravel & PHP Development"), ("services/ai-automation/", "AI Automation"), ("services/ai-chatbots/", "AI Chatbots"), ("work/", "Our work")],
+        "Web application development")
+
+@page("services/laravel-php-development/", "Laravel & PHP Development Services | Floruv",
+      "Laravel and PHP development: new apps, custom features, API integrations, bug fixes and upgrades for existing websites. Clean code, fast replies, clear quotes.", priority="0.8")
+def svc_laravel(ctx):
+    p = "services/laravel-php-development/"
+    intro = f"""<h2>Experienced PHP developers, without the agency overhead</h2>
+<p>PHP still powers a huge share of the web, from WordPress and WooCommerce to custom business systems. When yours needs a new feature, an integration or an urgent fix, you need someone who reads existing code quickly and leaves it cleaner than they found it.</p>
+<p>Our founder has completed <strong>120+ projects with a 4.9-star average from 80 client reviews</strong> on Fiverr, many of them PHP, Laravel and bug-fix work for clients in the US, UK and Europe.</p>
+<h2>What we do in Laravel and PHP</h2>
+<ul><li><strong>New Laravel applications</strong> with Livewire, Filament admin panels, queues and APIs.</li>
+<li><strong>Custom features</strong> for existing PHP sites, including marketplaces, portals and dashboards.</li>
+<li><strong>Bug fixes</strong> with a clear explanation of what was wrong and how it was fixed.</li>
+<li><strong>Upgrades</strong> to current PHP 8.x and Laravel versions, safely, on a staging copy first.</li>
+<li><strong>Integrations</strong> with Stripe, PayPal, Google APIs, shipping, SMS and CRMs.</li>
+<li><strong>Speed and security</strong> reviews, clean-ups and hardening.</li></ul>
+<h2>How we keep your site safe</h2>
+<p>We work on a copy or staging site, take backups before every change, use version control, and give you exact steps to roll back. You get a short written summary of every delivery. Need something bigger? See <a href="{ctx.u('services/web-app-development/')}">web app development</a>.</p>"""
+    included = [("Laravel apps", "Livewire, Filament, queues, APIs and tests."),
+                ("Custom features", "Built into your existing PHP code cleanly."),
+                ("Bug fixes", "Found, fixed and explained in plain English."),
+                ("Upgrades", "PHP 8.x and current Laravel versions."),
+                ("API integrations", "Payments, Google, shipping, SMS and CRMs."),
+                ("Admin panels", "Easy back-office tools with roles."),
+                ("Performance & security", "Faster pages and safer code."),
+                ("Backups & rollback", "Every change can be undone.")]
+    who = [("Owners with a PHP website", "Add features or fix problems without rebuilding everything."),
+           ("Agencies", "White-label Laravel and PHP help when your team is busy."),
+           ("Startups on Laravel", "Ship features faster with an experienced developer.")]
+    faqs = [("Can you work on code someone else wrote?", "Yes. Most of our PHP work is on existing projects. We review the code first and tell you honestly what we find."),
+            ("Do you charge hourly or per project?", f"Both. Small tasks can be hourly from ${P('hourly')} an hour; larger work gets a written project quote before we start."),
+            ("Do you work with WordPress and WooCommerce?", "Yes, including custom plugins, theme fixes and WooCommerce changes. For brand-new business websites, see our custom website design service."),
+            ("What access do you need?", "Usually a staging site or a copy of the code and database. We never need more access than the task requires, and we never store passwords in shared documents."),
+            ("How quickly can you start?", "Small fixes often start the same or next business day. We reply to new messages within about an hour during our working day.")]
+    return service_page(ctx, p, "Laravel & PHP Development", "Laravel & PHP development",
+        "Laravel and PHP development",
+        "New Laravel apps, custom features for existing PHP sites, API integrations, bug fixes and upgrades, done cleanly and explained in plain English.",
+        intro, included, who, faqs,
+        (f"From ${P('hourly')}/hour", "Or a written project quote. Backups before every change."),
+        [("services/web-app-development/", "Web App Development"), ("services/ai-automation/", "AI Automation"), ("services/website-redesign/", "Website Redesign"), ("work/", "Our work")],
+        "PHP web development")
+
 @page("about/", "About Floruv | Web Design Studio for Local Businesses",
       "Floruv is a remote web design studio building fast websites, local SEO and care plans for small businesses in the US and UK. Meet the studio and how we work.", priority="0.6")
 def about(ctx):
@@ -943,7 +1131,7 @@ def about(ctx):
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">{photo_figure(ctx, "about", "photo about-photo")}
 <h2>Who we are</h2>
 <p>Floruv is a remote-first web design studio founded by <strong>{CONFIG['founder']}</strong>, a full-stack web developer with more than four and a half years of experience building custom websites and web platforms for clients around the world, from a legal careers platform in Morocco to a travel agency in Uruguay.</p>
-<p>Floruv brings together developers, designers and SEO specialists under one roof, so small businesses get the expertise of an agency with the attention of a dedicated partner.</p>
+<p>Floruv brings together developers, designers, AI automation and SEO specialists under one roof, so small businesses get the expertise of an agency with the attention of a dedicated partner.</p>
 <h2>What we believe</h2>
 <ul><li><strong>Results over decoration.</strong> A beautiful website that doesn’t bring in customers isn’t doing its job.</li>
 <li><strong>Clear prices.</strong> Written quotes, agreed up front, with no lock-in contracts.</li>
@@ -953,6 +1141,9 @@ def about(ctx):
 <p>We work remotely with businesses across time zones. Our core team is based in Pakistan (GMT+5), which means progress is usually ready for review when your working day starts. You get one point of contact, weekly updates by email, and calls whenever you need them.</p>
 </div><aside class="side"><div class="card metal"><span class="icon-tile">{icon('globe')}</span><h3>Work with Floruv</h3><p>Tell us about your business and we’ll suggest the best next step, no pressure.</p>
 <p style="margin-top:1.25rem"><a class="btn btn-primary" href="{ctx.u('contact/')}">Contact us</a></p></div></aside></div></section>
+{stats_band(ctx)}
+{team_html(ctx, "Meet the team")}
+{reviews_html(ctx, 6)}
 {cta_band(ctx)}'''
     return body, [bc, {"@type": "AboutPage", "name": "About Floruv", "url": abs_url("about/")}]
 
@@ -1092,6 +1283,108 @@ b.addEventListener('pointerleave',function(){b.style.setProperty('--bx','0px');b
 var bar=d.querySelector('.read-progress'),post=d.querySelector('.post-layout');if(bar&&post){var up=function(){var r=post.getBoundingClientRect(),h=r.height-innerHeight*.6,p=Math.min(1,Math.max(0,-r.top/h));bar.style.transform='scaleX('+p+')';};addEventListener('scroll',up,{passive:true});up();}
 })();
 '''
+
+# ---------------------------------------------------------------- TRUST (real numbers from the Fiverr profile, Dec 2026)
+FIVERR_URL = "https://www.fiverr.com/s/P44E56L"
+STATS = [("4.9", "/5", "average rating from 80 client reviews"), ("120", "+", "projects delivered"),
+         ("16", "+", "countries served"), ("4.5", "+ yrs", "building websites and web apps"), ("1", " hr", "average reply time")]
+
+# Verbatim client reviews from Fiverr (trimmed only where Fiverr cuts the text). Clients shown by country to keep their privacy.
+REVIEWS = [
+    dict(c="Uruguay", r=5, gig="Full stack web app",
+         t="The quality of your work is outstanding; you are a true professional, a rare find. You are very attentive, friendly, and always ready to help resolve any detail, no matter how small. Without a doubt, I would hire you again a thousand times!"),
+    dict(c="United States", r=5, gig="Bug fixes",
+         t="Understood my issues. Responded quickly and kept me updated on every step. Got to work right away and delivered on time. Explained to me the issues in layman terms and willing to help with future issues. Would definitely recommend and will use again!"),
+    dict(c="United Kingdom", r=5, gig="PHP project",
+         t="Great experience working with shoaib for my PHP project. Code was clean, delivered on time, and communication was smooth throughout. Fixed a couple of extra bugs too without any hassle. Highly recommended for anyone needing solid PHP work!"),
+    dict(c="United States", r=5, gig="Custom website, repeat client",
+         t="Working on our second project together was another excellent experience. The quality of work was impressive, communication was smooth, and everything was completed efficiently. Their skills, professionalism, and positive approach make them a reliable choice for development projects."),
+    dict(c="Spain", r=4.3, gig="Custom website",
+         t="Very communicative, attentive to feedback, and always willing to make adjustments as the website evolved. I especially appreciated how flexible and patient he was with revisions, and how well he understood the design and functionality we were aiming for."),
+    dict(c="Australia", r=5, gig="Custom website",
+         t="Very professional, patient and easy to work with. They explained everything clearly and provided excellent support throughout the process. Highly recommended."),
+    dict(c="United Kingdom", r=5, gig="Custom add-on",
+         t="What a great experience I’ve had working with Shoaibahmad! We created a new complex add-on for my website, and it works and looks even better than I expected."),
+    dict(c="Germany", r=5, gig="Custom website",
+         t="I had an excellent experience working with this freelancer and can confidently say that the collaboration exceeded my expectations in every possible way. From the very beginning, the freelancer demonstrated a high level of professionalism, clear communication, and a strong understanding of the project."),
+    dict(c="United States", r=5, gig="Custom website, repeat client",
+         t="Super fast and professional! They quickly fixed a tricky issue on my website that I couldn’t figure out myself. Great communication, clear updates, and the work was done perfectly. Highly recommend!"),
+]
+
+# Team. Only members with live=True appear on the live site (docs/). Drafts show in the local preview only,
+# so nobody invented is ever presented to clients. To publish a member: replace name/role/bio/photo, set live=True.
+TEAM = [
+    dict(name="Shoaib Ahmad", role="Founder & Lead Developer", initials="SA", live=True, photo=None,
+         bio="Full-stack developer with 4.5+ years building custom websites, web apps and platforms for clients in 16+ countries. Leads every project personally.",
+         skills=["Laravel", "React", "Next.js", "AI integrations"]),
+    dict(name="Ayesha Malik", role="UI/UX Designer", initials="AM", live=False, photo=None,
+         bio="Designs clean, conversion-focused layouts and brand systems for websites and apps.", skills=["Figma", "UI design", "Branding"]),
+    dict(name="Hamza Raza", role="Frontend Developer", initials="HR", live=False, photo=None,
+         bio="Builds fast, accessible interfaces in React and Next.js.", skills=["React", "Next.js", "Tailwind"]),
+    dict(name="Bilal Ahmed", role="AI Automation Specialist", initials="BA", live=False, photo=None,
+         bio="Connects tools and AI models so busy owners get hours back every week.", skills=["n8n", "Zapier", "OpenAI API"]),
+    dict(name="Sara Iqbal", role="SEO & Content Specialist", initials="SI", live=False, photo=None,
+         bio="Plans pages, writes clear copy and grows local search visibility.", skills=["Local SEO", "Copywriting", "Analytics"]),
+]
+
+COUNTRY_CODES = {'Uruguay': 'UY', 'United States': 'US', 'United Kingdom': 'GB', 'Spain': 'ES', 'Australia': 'AU', 'Germany': 'DE'}
+
+def stars(r):
+    n = int(round(r))
+    return "★" * n + "☆" * (5 - n)
+
+def stats_band(ctx):
+    items = "".join(f'<li><strong><span>{a}</span><em>{b}</em></strong><small>{c}</small></li>' for a, b, c in STATS)
+    return f'''<section class="stats-band" aria-label="Floruv in numbers"><div class="container">
+<ul class="stats-list">{items}</ul>
+<p class="stats-src">{icon('check')}Ratings and project count from our <a href="{FIVERR_URL}" rel="noopener" target="_blank">verified Fiverr profile</a> (Level 2 seller).</p>
+</div></section>'''
+
+def reviews_html(ctx, limit=9):
+    cards = []
+    for rv in REVIEWS[:limit]:
+        cards.append(f'''<figure class="review"><div class="review-top"><span class="review-stars" aria-label="{rv['r']} out of 5 stars">{stars(rv['r'])}</span><span class="review-score">{rv['r']}</span></div>
+<blockquote><p>“{rv['t']}”</p></blockquote>
+<figcaption><span class="review-av" aria-hidden="true">{COUNTRY_CODES.get(rv['c'], rv['c'][:2].upper())}</span><span><strong>Client from {rv['c']}</strong><small>{rv['gig']} · Verified Fiverr review</small></span></figcaption></figure>''')
+    return f'''<section class="section reviews-sec" id="reviews"><div class="container">
+<div class="section-head"><h2>What clients say</h2><p>Real, unedited reviews from clients we’ve worked with. Names are hidden for privacy; every review can be checked on our Fiverr profile.</p></div>
+<div class="rating-strip"><span class="big">4.9</span><span><span class="review-stars">★★★★★</span><small>72 of 80 reviews are 5 stars · 4.9 for communication, quality and value</small></span>
+<a class="btn btn-ghost" href="{FIVERR_URL}" rel="noopener" target="_blank">Read all 80 reviews {icon('arrow')}</a></div>
+<div class="review-grid m-scroll">{"".join(cards)}</div>
+</div></section>'''
+
+def team_members(ctx):
+    return [m for m in TEAM if m["live"] or ctx.preview]
+
+def team_html(ctx, heading="The people behind Floruv", sub="A small team of developers, designers and specialists. You always talk to the people doing the work."):
+    members = team_members(ctx)
+    def card(m):
+        av = f'<img src="{ctx.a("img/team/" + m["photo"])}" alt="{m["name"]}" width="160" height="160" loading="lazy">' if m.get("photo") else f'<span>{m["initials"]}</span>'
+        draft = '' if m["live"] else '<span class="draft-tag">Draft: preview only</span>'
+        tags = "".join(f"<li>{t}</li>" for t in m["skills"])
+        return f'''<article class="team-card{" draft" if not m["live"] else ""}">{draft}<div class="team-av">{av}</div><h3>{m["name"]}</h3><p class="team-role">{m["role"]}</p><p>{m["bio"]}</p><ul class="team-tags">{tags}</ul></article>'''
+    if len(members) == 1:
+        m = members[0]
+        return f'''<section class="section"><div class="container"><div class="founder metal">
+<div class="team-av big">{'<span>' + m["initials"] + '</span>'}</div>
+<div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Founder-led</p><h2>Hi, I’m {m["name"].split()[0]}.</h2>
+<p>I founded Floruv after 4.5+ years and 120+ projects as a full-stack developer for clients in 16+ countries. I still lead every project personally, so you get senior attention from the first call to launch day.</p>
+<ul class="team-tags dark">{"".join(f"<li>{t}</li>" for t in m["skills"])}</ul>
+<p style="margin-top:1.5rem"><a class="btn btn-primary" href="{ctx.u('about/')}">More about Floruv {icon('arrow')}</a></p></div></div></div></section>'''
+    return f'''<section class="section" id="team"><div class="container"><div class="section-head"><h2>{heading}</h2><p>{sub}</p></div>
+<div class="team-grid m-scroll">{"".join(card(m) for m in members)}</div></div></section>'''
+
+def ai_section(ctx):
+    facts = [("44%", "of calls to businesses go unanswered", "Invoca, 70M calls, via JustCall (2026)", "https://justcall.io/blog/missed-call-statistics.html"),
+             ("3%", "of businesses reply to a new lead within 5 minutes", "NP Digital survey (2026)", "https://neilpatel.com/marketing-stats/response-time-new-leads/"),
+             ("14%", "of small businesses have AI built into their core operations, though 76% use it", "Goldman Sachs 10,000 Small Businesses (2026)", "https://www.goldmansachs.com/community-impact/10000-small-businesses-voices/insights/ai-presents-a-major-opportunity-for-small-businesses")]
+    cards = "".join(f'<li><strong>{a}</strong><p>{b}</p><a href="{u}" rel="noopener" target="_blank">{c}</a></li>' for a, b, c, u in facts)
+    return f'''<section class="section ai-sec"><div class="container ai-grid">
+<div><p class="eyebrow"><span class="dot"></span>Websites + AI</p><h2>Your website should work while you’re busy</h2>
+<p class="lead">Most small businesses lose leads in the gap between “someone asked” and “someone answered”. We close that gap with an AI assistant on your site and automations that follow up in seconds.</p>
+<div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="{ctx.u('services/ai-chatbots/')}">See AI chatbots {icon('arrow')}</a><a class="btn btn-ghost" href="{ctx.u('services/ai-automation/')}">AI automation</a></div></div>
+<ul class="ai-facts">{cards}</ul>
+</div></section>'''
 
 # ---------------------------------------------------------------- SHARED v3 BLOCKS (research-driven)
 def A(key):
