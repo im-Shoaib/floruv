@@ -34,7 +34,7 @@ The site is built for the domain in `CONFIG["site_url"]` (currently `https://flo
 - **Prices:** `CONFIG["prices"]` holds Booked-Job System prices (Launch $995 setup + $149/mo, Growth $1,795 setup + $297/mo with founding setup $1,295 for first 5 clients, Scale $2,995 setup + $497/mo) and `CONFIG["addons"]` the add-on prices. The pricing page, comparison table and cost calculator all read from these — set your own and rebuild.
 - **Proof:** Fiverr stats on the site (4.9 rating, 327 reviews, 500+ projects) confirmed by the owner on 2026-12-23. Countries/years figures still to confirm.
 - **Promises:** check you're happy with the promises in `promises_html()` (30 days of free fixes, reply within one business day).
-- **Forms (FormSubmit):** the first submission sends an activation email to `floruvdigital@gmail.com`. Confirm it once — send a test form yourself first.
+- **Forms (Web3Forms):** free plan, recipient `floruvdigital@gmail.com`, form "Floruv Contact Form" for floruv.com (switched 2026-12-23 after FormSubmit host failure). Access key is in `build.py` (public form key).
 - **Social profiles:** add LinkedIn / Facebook URLs to `CONFIG["same_as"]`.
 
 ## After launch

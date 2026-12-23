@@ -50,13 +50,14 @@
 <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Response time</strong><br><span style="color:var(--body)">Usually within one business day.</span></div></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><strong>Who we work with</strong><br><span style="color:var(--body)">Small and local businesses in the US, UK and worldwide.</span></div></li>
 </ul></div>
-<div class="form-card" style="flex:1 1 440px;min-width:0;border:1.5px solid var(--line);background:#fff"><h2 style="font-size:26px;margin-bottom:1.25rem">Send us a message</h2><form class="form" action="https://formsubmit.co/floruvdigital@gmail.com" method="POST" data-next="../thank-you/">
-<input type="hidden" name="_subject" value="New enquiry | Floruv website">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="">
+<div class="form-card" style="flex:1 1 440px;min-width:0;border:1.5px solid var(--line);background:#fff"><h2 style="font-size:26px;margin-bottom:1.25rem">Send us a message</h2><form class="form" action="https://api.web3forms.com/submit" method="POST" data-next="../thank-you/">
+<input type="hidden" name="access_key" value="80e470c5-b5af-496e-8036-78ef6fef77fe">
+<input type="hidden" name="subject" value="New enquiry | Floruv website">
+<input type="hidden" name="from_name" value="Floruv website">
+<input type="hidden" name="redirect" value="https://floruv.com/thank-you/">
 <input type="hidden" name="form_type" value="contact">
 <input type="hidden" name="estimate" value="">
-<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 <div class="row"><label>Your name<input type="text" name="name" autocomplete="name" required></label>
 <label>Email address<input type="email" name="email" autocomplete="email" required></label></div>
 <div class="row"><label>Website URL (if you have one)<input type="url" name="website" placeholder="https://yourbusiness.com" inputmode="url"></label>

@@ -39,7 +39,8 @@ CONFIG = {
     },
     "same_as": [],                               # add LinkedIn / Facebook URLs when ready
 }
-FORM_ACTION = "https://formsubmit.co/" + CONFIG["email"]
+FORM_ACTION = "https://api.web3forms.com/submit"  # Web3Forms (free plan, recipient floruvdigital@gmail.com)
+WEB3FORMS_ACCESS_KEY = "80e470c5-b5af-496e-8036-78ef6fef77fe"  # public form key, safe in HTML
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
@@ -407,12 +408,13 @@ def form_html(ctx, kind):
     msg_req = "" if kind == "audit" else " required"
     btn = "Get my free Lead Leak Audit" if kind == "audit" else "Send message"
     return f'''<form class="form" action="{FORM_ACTION}" method="POST" data-next="{ctx.u('thank-you/')}">
-<input type="hidden" name="_subject" value="{subject}">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="">
+<input type="hidden" name="access_key" value="{WEB3FORMS_ACCESS_KEY}">
+<input type="hidden" name="subject" value="{subject}">
+<input type="hidden" name="from_name" value="Floruv website">
+<input type="hidden" name="redirect" value="{CONFIG['site_url']}/thank-you/">
 <input type="hidden" name="form_type" value="{kind}">
 <input type="hidden" name="estimate" value="">
-<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 <div class="row"><label>Your name<input type="text" name="name" autocomplete="name" required></label>
 <label>Email address<input type="email" name="email" autocomplete="email" required></label></div>
 <div class="row"><label>Website URL{"" if url_req else " (if you have one)"}<input type="url" name="website" placeholder="https://yourbusiness.com" inputmode="url"{url_req}></label>
@@ -1305,7 +1307,7 @@ def privacy(ctx):
 <h2>Information we collect</h2>
 <p>When you submit a form on this website, we collect the details you provide, such as your name, email address, website URL, business type and message. We use this only to reply to your enquiry and to provide the services you request.</p>
 <h2>How forms are processed</h2>
-<p>Our forms are delivered to our inbox by FormSubmit (formsubmit.co), a third-party form service. Your submission passes through their service so it can be emailed to us.</p>
+<p>Our forms are delivered to our inbox by Web3Forms (web3forms.com), a third-party form service. Your submission passes through their service so it can be emailed to us.</p>
 <h2>Cookies and analytics</h2>
 <p>This website does not use advertising cookies. If we add analytics in the future, we will update this policy to describe it.</p>
 <h2>How long we keep information</h2>
