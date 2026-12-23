@@ -470,7 +470,7 @@ def home(ctx):
 <p class="lead">The Booked-Job System for HVAC, plumbing, roofing and electrical firms: a website that converts, a Google profile that gets found, reviews that build trust, and missed-call text-back with instant follow-up, so every lead gets an answer in seconds, day or night.</p>
 <div class="btn-row"><a class="btn btn-primary btn-lg" href="{ctx.u('free-website-audit/')}">Get my free Lead Leak Audit {icon('arrow')}</a>
 <a class="btn btn-glass btn-lg" href="{ctx.u('services/booked-job-system/')}">See how it works</a></div>
-<ul class="trust"><li>{icon('check')}4.9★ from 327 client reviews</li><li>{icon('check')}500+ projects delivered</li><li>{icon('check')}Founding pricing for first 5 clients</li></ul>
+<ul class="trust"><li>{icon('check')}4.9★ client rating on Fiverr</li><li>{icon('check')}500+ projects delivered</li><li>{icon('check')}Founding pricing for first 5 clients</li></ul>
 </div></div>
 <div class="toast hero-toast" aria-hidden="true"><span class="tick">{icon('check')}</span>New booking request received<small>Example</small></div>
 </section>
@@ -1096,7 +1096,7 @@ def svc_laravel(ctx):
     p = "services/laravel-php-development/"
     intro = f"""<h2>Experienced PHP developers, without the agency overhead</h2>
 <p>PHP still powers a huge share of the web, from WordPress and WooCommerce to custom business systems. When yours needs a new feature, an integration or an urgent fix, you need someone who reads existing code quickly and leaves it cleaner than they found it.</p>
-<p>Our founder has completed <strong>500+ projects with a 4.9-star average from 327 client reviews</strong> on Fiverr, many of them PHP, Laravel and bug-fix work for clients in the US, UK and Europe.</p>
+<p>Our founder has completed <strong>500+ projects with a 4.9-star average from client reviews</strong> on Fiverr, many of them PHP, Laravel and bug-fix work for clients in the US, UK and Europe.</p>
 <h2>What we do in Laravel and PHP</h2>
 <ul><li><strong>New Laravel applications</strong> with Livewire, Filament admin panels, queues and APIs.</li>
 <li><strong>Custom features</strong> for existing PHP sites, including marketplaces, portals and dashboards.</li>
@@ -1377,7 +1377,7 @@ var bar=d.querySelector('.read-progress'),post=d.querySelector('.post-layout');i
 
 # ---------------------------------------------------------------- TRUST (real numbers from the Fiverr profile, Dec 2026)
 FIVERR_URL = "https://www.fiverr.com/s/P44E56L"
-STATS = [("4.9", "/5", "average rating from 327 client reviews"), ("500", "+", "projects delivered"),
+STATS = [("4.9", "/5", "average rating from client reviews"), ("500", "+", "projects delivered"),
          ("16", "+", "countries served"), ("4.5", "+ yrs", "building websites and web apps")]
 
 # Verbatim client reviews from Fiverr (trimmed only where Fiverr cuts the text). Clients shown by country to keep their privacy.
@@ -1439,8 +1439,8 @@ def reviews_html(ctx, limit=9):
 <figcaption><span class="review-av" aria-hidden="true">{COUNTRY_CODES.get(rv['c'], rv['c'][:2].upper())}</span><span><strong>Client from {rv['c']}</strong><small>{rv['gig']} · Verified Fiverr review</small></span></figcaption></figure>''')
     return f'''<section class="section reviews-sec" id="reviews"><div class="container">
 <div class="section-head"><h2>What clients say</h2><p>Real, unedited reviews from clients we’ve worked with. Names are hidden for privacy; every review can be checked on our Fiverr profile.</p></div>
-<div class="rating-strip"><span class="big">4.9</span><span><span class="review-stars">★★★★★</span><small>4.9 average from 327 client reviews on Fiverr</small></span>
-<a class="btn btn-ghost" href="{FIVERR_URL}" rel="noopener" target="_blank">Read all 327 reviews {icon('arrow')}</a></div>
+<div class="rating-strip"><span class="big">4.9</span><span><span class="review-stars">★★★★★</span><small>4.9 average rating from client reviews on Fiverr</small></span>
+<a class="btn btn-ghost" href="{FIVERR_URL}" rel="noopener" target="_blank">Read client reviews on Fiverr {icon('arrow')}</a></div>
 <div class="review-grid m-scroll">{"".join(cards)}</div>
 </div></section>'''
 
