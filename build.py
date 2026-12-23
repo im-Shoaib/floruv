@@ -1792,6 +1792,9 @@ def build(out_dir, preview):
                           {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
     open(os.path.join(out_dir, "site.webmanifest"), "w").write(json.dumps(manifest, indent=2))
     open(os.path.join(out_dir, ".nojekyll"), "w").write("")
+    if not preview:
+        # GitHub Pages custom domain (docs/ is the publishing source)
+        open(os.path.join(out_dir, "CNAME"), "w").write(CONFIG["site_url"].split("://",1)[1].strip("/") + "\n")
     print(f"built {len(PAGES)} pages -> {out_dir}")
 
 if __name__ == "__main__":
