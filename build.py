@@ -1801,6 +1801,8 @@ def build(out_dir, preview):
     if not preview:
         # GitHub Pages custom domain (docs/ is the publishing source)
         open(os.path.join(out_dir, "CNAME"), "w").write(CONFIG["site_url"].split("://",1)[1].strip("/") + "\n")
+        # Google Search Console verification (do not remove)
+        open(os.path.join(out_dir, "googlee51b4c3627ba9503.html"), "w").write("google-site-verification: googlee51b4c3627ba9503.html")
     print(f"built {len(PAGES)} pages -> {out_dir}")
 
 if __name__ == "__main__":
