@@ -829,7 +829,8 @@ def fill(ctx, text):
            "{LOCAL_SEO}": ctx.u("services/local-seo/"), "{REDESIGN}": ctx.u("services/website-redesign/"),
            "{CUSTOM}": ctx.u("services/custom-website-design/"), "{CARE}": ctx.u("services/website-maintenance/"),
            "{WORK}": ctx.u("work/"), "{AUDIT}": ctx.u("free-website-audit/"),
-           "{BOOKED}": ctx.u("services/booked-job-system/")}
+           "{BOOKED}": ctx.u("services/booked-job-system/"),
+           "{WHITE}": ctx.u("services/white-label-development/")}
     for k, v in rep.items():
         text = text.replace(k, v)
     for d in INDUSTRY_DATA:
@@ -1528,7 +1529,8 @@ def guide_links(ctx, slugs, title="Helpful guides"):
 BLOG_COVER = {"small-business-website-cost": ("chart", "Cost guide", "2026 prices"),
               "website-vs-google-business-profile": ("pin", "Website vs", "Google profile"),
               "website-not-getting-leads": ("bolt", "12 fixes", "for more leads"),
-              "speed-to-lead-missed-call-text-back-contractors": ("bolt", "Speed to lead", "missed-call text-back")}
+              "speed-to-lead-missed-call-text-back-contractors": ("bolt", "Speed to lead", "missed-call text-back"),
+              "missed-lead-problem-home-service-companies": ("phone", "The missed-lead", "problem, explained")}
 
 def blog_cover(ctx, slug):
     if has_photo(slug):
@@ -1635,7 +1637,7 @@ def blog_post(ctx, b):
     sources = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in b["sources"])
     rel_names = {"pricing/": "Pricing", "website-cost-calculator/": "Website cost calculator", "services/custom-website-design/": "Custom website design",
                  "services/local-seo/": "Local SEO", "free-website-audit/": "Free Lead Leak Audit", "services/website-redesign/": "Website redesign",
-                 "services/booked-job-system/": "Booked-Job System"}
+                 "services/booked-job-system/": "Booked-Job System", "services/white-label-development/": "White-Label Development"}
     rel = related(ctx, [(p, rel_names[p]) for p in b["related"]], "Related")
     _y, _m, _d = b["date"].split("-")
     date_h = f"{int(_d)} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(_m)-1]} {_y}"

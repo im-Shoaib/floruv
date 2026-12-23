@@ -1,13 +1,118 @@
 """Floruv blog articles.
 
 Each post becomes /blog/<slug>/. Text placeholders (filled at build time):
-  {CALC} {PRICING} {CUSTOM} {REDESIGN} {LOCAL_SEO} {CARE} {AUDIT} {CONTACT} {BOOKED}
+  {CALC} {PRICING} {CUSTOM} {REDESIGN} {LOCAL_SEO} {CARE} {AUDIT} {CONTACT} {BOOKED} {WHITE}
   {STARTER} {GROWTH} {CARE_P} {SEO_P}         -> links / prices from CONFIG
   {IND:<slug>}  {POST:<slug>}                  -> links to industry pages / other posts
 Every statistic links to its source in the post's `sources` list.
 """
 
 BLOG_POSTS = [
+    # ------------------------------------------------------------------ 0 (newest, pillar)
+    dict(
+        slug="missed-lead-problem-home-service-companies",
+        title="The Missed-Lead Problem: A Complete Guide for HVAC, Plumbing, Roofing & Electrical Companies",
+        seo_title="The Missed-Lead Problem for Home-Service Companies | Floruv",
+        desc="Missed calls, unanswered forms and stale quotes quietly cost HVAC, plumbing, roofing and electrical companies jobs. Here’s where leads leak — and the 5-part system that helps fix it.",
+        date="2026-12-23", read_min=8, category="Home Services Growth",
+        excerpt="Most home-service companies don’t have a traffic problem — they have a follow-up problem. This guide maps the five places leads leak, what the research actually says about response time, and the system that helps close the gap.",
+        toc=[("what-is-a-missed-lead", "What is a missed lead, exactly?"), ("where-leads-leak", "Where home-service leads actually leak"), ("speed-matters", "Why speed of first response matters"), ("five-parts", "The 5 parts of a booked-job system"), ("what-it-costs", "What it costs"), ("cannot-do", "What a system like this cannot do"), ("audit-yourself", "How to audit your own lead leaks in 30 minutes"), ("start-audit", "Start with the audit")],
+        body="""
+<p>A missed lead is any enquiry — a call, a form, a chat, a quote — that doesn’t get a timely, useful response. For HVAC, plumbing, roofing and electrical companies, missed leads are rarely caused by bad work or wrong pricing. They happen in the gap between a customer reaching out and somebody responding, and the fix is a follow-up system, not more ads: instant alerts, missed-call text-back, fast acknowledgement, quote follow-up and a review flow, working together.</p>
+<p>Floruv is a Pakistan-based agency that builds booked-job systems for US home-service companies and provides white-label development for agencies. This guide is the complete picture we walk owners through before they buy anything — including what a system like this cannot do.</p>
+
+<h2 id="what-is-a-missed-lead">What is a missed lead, exactly?</h2>
+<p>A missed lead is not just a missed call. It is any moment where a potential customer tried to move toward hiring you and the conversation stalled because nobody responded in time, or nobody responded at all. In practice, that covers four situations:</p>
+<ol>
+<li><strong>The missed call</strong> — the phone rings while the team is on jobs, after hours, or during a peak-season rush, and it goes to voicemail.</li>
+<li><strong>The unanswered form or chat</strong> — a website enquiry lands in an inbox that is checked once a day, or a chat widget nobody is watching.</li>
+<li><strong>The stale quote</strong> — an estimate is sent once and never mentioned again, even though the customer decides days later.</li>
+<li><strong>The after-hours enquiry</strong> — the customer needs help in the evening or at the weekend, finds no way to reach a person, and contacts the next company instead.</li>
+</ol>
+<p>Notice what these have in common: the customer had already chosen to contact you. The marketing worked. The leak is operational, which is good news — operational leaks can be measured and fixed without buying more traffic.</p>
+
+<h2 id="where-leads-leak">Where home-service leads actually leak</h2>
+<p>Most companies leak from the same five places. You may not leak from all five, but it is worth checking each one honestly.</p>
+<h3>1. Calls</h3>
+<p>Calls are still the main way urgent home-service work arrives, and they are the easiest lead to lose. CallRail’s January 2025 report, based on 1.1 million de-identified conversations across seven industries, put the home-services missed-call rate at 14% (<a href="https://business.theeveningleader.com/theeveningleader/article/bizwire-2025-1-15-callrail-releases-report-benchmarking-marketing-efforts-for-small-businesses" rel="noopener" target="_blank">CallRail</a>). That sample is CallRail’s own customers — businesses already paying for call tracking — so treat 14% as a benchmark from measured businesses, not a promise about yours. Your own phone log is the number that matters.</p>
+<h3>2. Website forms and chat</h3>
+<p>A form that only sends an email to a busy inbox is a slow system by design. If nobody is alerted the moment a form arrives, the reply waits until someone happens to check email — by which time the customer may already be talking to a competitor.</p>
+<h3>3. Google Business Profile and reviews</h3>
+<p>Many customers choose who to call from Google search and maps results before they ever see your website. An incomplete profile, wrong hours, or few recent reviews can lose the job before the phone rings. This leak is invisible in your call log, which is why it is so often missed.</p>
+<h3>4. Quotes</h3>
+<p>High-value work — a roof replacement, a system install, a panel upgrade — is usually quoted, not booked on the spot. If the quote is sent once and never followed up, you are relying on the customer to chase you. A short, polite follow-up sequence is designed to recover conversations that were lost to silence rather than price.</p>
+<h3>5. Past customers and old enquiries</h3>
+<p>Previous customers and old quotes are a warm list most companies never contact again. When a relevant season or service comes around, a helpful, consented reminder can restart conversations you already earned once.</p>
+
+<h2 id="speed-matters">Why speed of first response matters</h2>
+<p>The mechanism is simple: a customer with a burst pipe or a dead furnace rarely contacts one company and waits patiently. They contact several, and the first useful response usually gets the conversation. The research on lead response time is old but consistent, and it is worth citing carefully rather than repeating the inflated versions that circulate online.</p>
+<p>In a Harvard Business Review study published in March 2011, researchers audited 2,241 US companies by submitting a web-generated test lead to each. Only 37% responded within an hour, 23% never responded at all, and the average response time among companies that responded within 30 days was 42 hours. In a separate analysis of 1.25 million leads at 42 companies in the same study, firms that tried to contact a lead within an hour were nearly seven times as likely to qualify it as firms that waited an hour longer (<a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" rel="noopener" target="_blank">Harvard Business Review</a>).</p>
+<p>Two honest caveats. First, that study is from 2011 and measured web leads across industries, not home-service calls specifically — use it as evidence that response speed matters, not as a forecast for your business. Second, qualifying a lead is not the same as booking a job. No follow-up system can guarantee booked jobs, rankings or revenue, and you should be cautious of anyone who promises otherwise. What faster response does is keep you in conversations you have already earned.</p>
+<p>Our companion guide goes deeper on the response side: <a href="{POST:speed-to-lead-missed-call-text-back-contractors}">speed to lead and missed-call text-back for contractors</a>.</p>
+
+<h2 id="five-parts">The 5 parts of a booked-job system</h2>
+<p>A booked-job system is the set of connected fixes for the five leaks above. Each part helps on its own; together they cover the full path from first search to booked job and review.</p>
+<h3>Part 1: A conversion-focused website or landing page</h3>
+<p>The website’s job is to turn visitors into calls and enquiries: clear services, clear service area, tap-to-call on mobile, short forms, and honest proof. If pages don’t convert, faster follow-up has fewer leads to work with.</p>
+<h3>Part 2: Google Business Profile and review flow</h3>
+<p>Accurate profile details, current photos and hours, plus a simple system that asks every happy customer for a Google review while the experience is fresh — with a direct link, never paid for, and with responses to the reviews you receive.</p>
+<h3>Part 3: Missed-call text-back</h3>
+<p>When a call is missed, the caller automatically receives a text message opening a conversation that voicemail rarely would. This only works properly with documented consent handling, a working opt-out on every message, and — in the US — A2P 10DLC registration for business messaging, so carriers deliver your texts instead of filtering or blocking them (<a href="https://lumenmarketing.co/blog/sms-marketing-for-service-businesses" rel="noopener" target="_blank">A2P 10DLC overview</a>). Any provider who skips registration and consent is putting your number at risk.</p>
+<h3>Part 4: Instant lead follow-up</h3>
+<p>Every form, chat and call triggers an immediate alert to the owner or office, and the customer gets an honest acknowledgement straight away: what happens next, and by when. Where it fits, an AI assistant can capture job details and ask qualification questions you have approved — always disclosing that it is an assistant, and handing off to a human for emergencies or anything outside those approved answers.</p>
+<h3>Part 5: Quote follow-up</h3>
+<p>A short sequence of polite touches over the days after a quote is sent: checking it arrived, answering questions, and giving the customer a clear way to say yes — or no. Then it stops. Persistence is professional; pressure is not.</p>
+<p>This is exactly what we build inside the <a href="{BOOKED}">Booked-Job / Missed-Lead System</a>, set up for a fixed price and managed monthly.</p>
+
+<h2 id="what-it-costs">What it costs</h2>
+<p>Here is Floruv’s pricing in the open, so you can judge the shape of the investment before talking to anyone. Prices as of December 2026.</p>
+<div class="table-wrap"><table class="compare-table">
+<thead><tr><th scope="col">Plan</th><th scope="col">Setup</th><th scope="col">Monthly</th><th scope="col">Best for</th></tr></thead>
+<tbody>
+<tr><td><strong>Launch</strong></td><td>$995</td><td>$149/mo</td><td>Fixing the biggest leak first: follow-up basics on an existing presence</td></tr>
+<tr><td><strong>Growth</strong></td><td>$1,795 (founding setup $1,295 for the first 5 Growth clients)</td><td>$297/mo</td><td>The full 5-part system for a growing company</td></tr>
+<tr><td><strong>Scale</strong></td><td>$2,995</td><td>$497/mo</td><td>Larger operations, more locations, trades or volume</td></tr>
+</tbody></table></div>
+<p>Full inclusions for each plan are on our <a href="{PRICING}">pricing page</a>. A few cost notes that apply whoever you hire: business texting in the US involves A2P 10DLC brand and campaign registration through your messaging provider, with small registration and carrier fees passed through by that provider; third-party tool subscriptions, where needed, should be transparent and ideally on your own accounts; and ad spend, if you run ads, is separate from any follow-up system.</p>
+<p>For agencies reading this: the same build capacity is available under your brand through our <a href="{WHITE}">white-label development service</a> — Laravel, React, WordPress, landing pages and automation, under NDA, with no direct contact with your clients.</p>
+<p>Our track record: a 4.9 rating and 500+ completed projects on Fiverr.</p>
+
+<h2 id="cannot-do">What a system like this cannot do</h2>
+<p>Honesty about limits matters more than a sales pitch, so here they are plainly.</p>
+<ul>
+<li><strong>It cannot create demand.</strong> If nobody is searching for your services or calling, follow-up has nothing to follow up. Demand comes from your market, your reputation and your marketing.</li>
+<li><strong>It cannot fix pricing or capacity.</strong> If quotes are uncompetitive, or the team is booked out for weeks, faster replies won’t change that.</li>
+<li><strong>It cannot guarantee outcomes.</strong> No one can honestly guarantee rankings, leads, booked jobs or revenue. A system removes response-time leaks; closing remains your team’s strength.</li>
+<li><strong>Texting has rules.</strong> SMS follow-up requires documented consent, opt-out handling and A2P 10DLC registration in the US. Marketing texts need a higher standard of consent than service messages. This is general information, not legal advice — check your obligations for your situation.</li>
+<li><strong>Automation needs a human behind it.</strong> An AI assistant should disclose itself, stick to approved answers, and hand off to a person quickly — especially for emergencies, where it must never delay help.</li>
+</ul>
+
+<h2 id="audit-yourself">How to audit your own lead leaks in 30 minutes</h2>
+<p>You don’t need software to find your biggest leak. Work through this checklist with your phone log and inbox open:</p>
+<ol>
+<li><strong>Calls:</strong> Count last week’s inbound calls and how many were missed. What happened to each missed caller — callback, text, or nothing?</li>
+<li><strong>Forms:</strong> Submit a test enquiry on your own website. Time how long the first human response takes. Check who gets alerted, and how.</li>
+<li><strong>After hours:</strong> Call your own number in the evening. What does a customer experience — voicemail, an answering service, a text-back, or a dead end?</li>
+<li><strong>Google profile:</strong> Search for your main service plus your town. Is your profile complete, are hours accurate, and how recent is your latest review?</li>
+<li><strong>Quotes:</strong> List every quote sent in the last 30 days with no reply. How many got even one follow-up?</li>
+<li><strong>Reviews:</strong> Of your last ten completed jobs, how many customers were asked for a review, and how?</li>
+</ol>
+<p>Score each area honestly, then fix the worst leak first — it is usually cheaper and faster than buying more leads. If you’d rather have us run this check for you, our <a href="{AUDIT}">Free Lead Leak Audit</a> covers call handling, form response, Google presence, reviews and website conversion, and shows the top fixes in priority order. If your follow-up is already tight, we’ll tell you.</p>
+
+<h2 id="start-audit">Start with the audit</h2>
+<p>Before buying anything — from us or anyone — find out where your leads actually leak. Get the <a href="{AUDIT}">Free Lead Leak Audit</a>, see the <a href="{BOOKED}">Booked-Job System</a> in detail, or compare plans on the <a href="{PRICING}">pricing page</a>. Floruv: 4.9 rating, 500+ projects completed on Fiverr.</p>
+""",
+        faqs=[("What is missed-call text-back?", "Missed-call text-back automatically sends a text message to a caller whose call you missed, so the conversation can continue by text instead of ending at voicemail. In the US it requires documented consent handling, a working opt-out on every message, and A2P 10DLC registration for business messaging so carriers deliver your texts reliably."),
+              ("How fast should a contractor respond to a new lead?", "As fast as operationally possible: an automated acknowledgement immediately, and a human response within your stated business hours. The goal is minutes, not hours — in the Harvard Business Review study cited above, firms contacting a web lead within an hour were nearly seven times as likely to qualify it as firms that waited an hour longer, though that 2011 cross-industry finding is directional evidence, not a guarantee for any one business."),
+              ("Do I need a new website to fix missed leads?", "Not necessarily. Missed-call text-back, instant alerts and follow-up sequences can be added to many existing websites. A new or rebuilt site helps when the pages themselves aren’t turning visitors into calls and enquiries. An audit tells you which problem you actually have, so you don’t pay to fix the wrong one."),
+              ("Can an AI assistant book jobs for my company?", "It can capture job details, ask qualification questions you have approved, and book a visit or request a callback according to rules you set — with honest disclosure that it is an assistant and a fast handoff to a human for emergencies or anything outside those rules. It should support your team, not replace their judgement."),
+              ("Will a follow-up system guarantee more booked jobs?", "No — and be cautious of anyone who guarantees that. A follow-up system is designed to remove response-time leaks so more of the enquiries you already receive turn into conversations. Demand, pricing, capacity and closing remain your business’s strengths to bring."),
+              ("What does the Booked-Job System cost?", "Launch is $995 setup + $149/mo, Growth is $1,795 setup + $297/mo (founding setup $1,295 for the first five Growth clients), and Scale is $2,995 setup + $497/mo. See our <a href=\"{PRICING}\">pricing page</a> for what each plan includes.")],
+        sources=[("CallRail — “From conversations to conversions: How small businesses can market smarter” (January 2025), via Business Wire", "https://business.theeveningleader.com/theeveningleader/article/bizwire-2025-1-15-callrail-releases-report-benchmarking-marketing-efforts-for-small-businesses"),
+                 ("Oldroyd, McElheran & Elkington — “The Short Life of Online Sales Leads,” Harvard Business Review (March 2011)", "https://hbr.org/2011/03/the-short-life-of-online-sales-leads"),
+                 ("A2P 10DLC registration and SMS consent overview for service businesses (general information, not legal advice)", "https://lumenmarketing.co/blog/sms-marketing-for-service-businesses")],
+        related=["services/booked-job-system/", "services/white-label-development/", "pricing/", "free-website-audit/"],
+    ),
     # ------------------------------------------------------------------ 0 (newest)
     dict(
         slug="speed-to-lead-missed-call-text-back-contractors",
