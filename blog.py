@@ -1,13 +1,83 @@
 """Floruv blog articles.
 
 Each post becomes /blog/<slug>/. Text placeholders (filled at build time):
-  {CALC} {PRICING} {CUSTOM} {REDESIGN} {LOCAL_SEO} {CARE} {AUDIT} {CONTACT}
+  {CALC} {PRICING} {CUSTOM} {REDESIGN} {LOCAL_SEO} {CARE} {AUDIT} {CONTACT} {BOOKED}
   {STARTER} {GROWTH} {CARE_P} {SEO_P}         -> links / prices from CONFIG
   {IND:<slug>}  {POST:<slug>}                  -> links to industry pages / other posts
 Every statistic links to its source in the post's `sources` list.
 """
 
 BLOG_POSTS = [
+    # ------------------------------------------------------------------ 0 (newest)
+    dict(
+        slug="speed-to-lead-missed-call-text-back-contractors",
+        title="Speed to Lead for Contractors: How Missed-Call Text-Back and Fast Follow-Up Win More Jobs",
+        seo_title="Speed to Lead for Contractors | Missed-Call Text-Back Guide — Floruv",
+        desc="Missed calls and slow replies cost HVAC, plumbing, roofing and electrical companies booked jobs. Here’s the follow-up system that fixes it — templates included.",
+        date="2026-12-23", read_min=7, category="Lead generation",
+        excerpt="Contractors rarely lose jobs on price. They lose them in the gap between an enquiry and a response. Here’s the system that closes that gap.",
+        toc=[("missed-lead", "What counts as a “missed lead”?"), ("instant-alert", "Step 1: Instant owner alert"), ("acknowledgement", "Step 2: Immediate acknowledgement"), ("text-back", "Step 3: Missed-call text-back"), ("qualification", "Step 4: Qualification questions"), ("booking", "Step 5: Booking or callback offer"), ("quote-follow-up", "Step 6: Quote follow-up sequence"), ("review-request", "Step 7: Review request after the job"), ("cant-do", "What this system can’t do"), ("diy", "DIY or done-for-you?"), ("audit", "Start with the audit")],
+        body="""
+<p>Most HVAC, plumbing, roofing and electrical companies don’t lose jobs because their prices are wrong or their work is poor. They lose jobs in the gap between a customer reaching out and somebody responding. A call goes to voicemail during a job. A website form lands in an inbox nobody checks until evening. A quote is sent, then never mentioned again. In each case, the customer does the rational thing: they contact the next company on the list, and whoever responds first usually gets the conversation — and often the job.</p>
+<p>“Speed to lead” means closing that gap: how fast a new enquiry gets a meaningful first response, and whether follow-up continues until the customer books or declines. Here’s the system, step by step, with templates you can adapt.</p>
+
+<h2 id="missed-lead">What counts as a “missed lead”?</h2>
+<p>A missed lead is any enquiry that doesn’t get a timely, useful response. For most contractors, they leak from five places:</p>
+<ol>
+<li><strong>Missed calls</strong> — especially after hours, during peak season, or when the whole team is on jobs.</li>
+<li><strong>Unanswered forms and chats</strong> — a form that only sends an email to a busy inbox is a slow system by design.</li>
+<li><strong>Stale quotes</strong> — estimates sent once and never followed up, even though customers often decide days later.</li>
+<li><strong>Weak Google presence</strong> — an incomplete Google Business Profile or few recent reviews, so searchers choose a competitor before ever calling.</li>
+<li><strong>No reactivation</strong> — past customers and old quotes never contacted again when a relevant season or service comes around.</li>
+</ol>
+<p>You don’t need to fix all five at once. But you do need to know which ones are leaking, because each one needs a different fix. That’s exactly what our <a href="{AUDIT}">Free Lead Leak Audit</a> checks.</p>
+
+<h2 id="instant-alert">Step 1: Instant owner alert</h2>
+<p>The first fix is visibility. Every new call, form submission and chat should trigger an immediate alert to the owner or office — not sit in an inbox. If you know a lead arrived the minute it arrives, a human can often respond while the customer is still comparing companies. This single step costs almost nothing and changes behaviour immediately, because missed leads stop being invisible.</p>
+
+<h2 id="acknowledgement">Step 2: Immediate acknowledgement</h2>
+<p>If a human can’t respond straight away, the customer should still hear from you within moments. An automated text or email that says, in plain language, “Thanks — we’ve received your request and will reply by [time]” sets an expectation and stops the customer from immediately calling a competitor. The key is honesty: promise a response window you can actually keep.</p>
+<p>A simple template:</p>
+<blockquote class="note"><p>Hi [Name], thanks for contacting [Company]. We’ve received your request about [service] and will get back to you by [time] today. If it’s urgent, reply to this message and we’ll prioritise it.</p></blockquote>
+
+<h2 id="text-back">Step 3: Missed-call text-back</h2>
+<p>This is the highest-impact piece for most contractors. When a call is missed, the caller automatically receives a text message within moments, opening a conversation that voicemail never would. Most people won’t leave a voicemail; many will reply to a text.</p>
+<blockquote class="note"><p>Hi, this is [Company] — sorry we missed your call. How can we help? Reply here with a few details and we’ll get straight back to you.</p></blockquote>
+<p>Two important rules. First, texting customers requires proper consent and, in the US, A2P 10DLC registration for business messaging — any provider who skips this is putting your number at risk of being filtered or blocked. Second, every message needs a working opt-out, and opt-outs must be honoured immediately. A good system handles both by design; that’s part of what we set up inside the <a href="{BOOKED}">Booked-Job / Missed-Lead System</a>.</p>
+
+<h2 id="qualification">Step 4: Qualification questions</h2>
+<p>A fast response is only useful if it moves the job forward. Short qualification questions — what service, what area, how urgent, any photos of the problem — let you prioritise emergencies, decline out-of-area work politely, and arrive at the callback already informed. This can be handled by a person, or by an AI assistant working from answers you’ve approved, with a clear handoff to a human whenever a conversation goes beyond those answers. The assistant should always be honest that it’s an assistant; customers accept automation they can see through far more readily than automation pretending to be a person.</p>
+
+<h2 id="booking">Step 5: Booking or callback offer</h2>
+<p>Every follow-up should end with a concrete next step: a booked visit, a scheduled callback, or a request for the information needed to quote. “We’ll be in touch” is where leads go to die. “Can we come Thursday between 9 and 11, or is Friday better?” is how jobs get booked.</p>
+
+<h2 id="quote-follow-up">Step 6: Quote follow-up sequence</h2>
+<p>Quotes deserve their own system, because this is where high-value work quietly disappears. A short, polite sequence over the following days — checking the customer received the quote, answering questions, and giving a clear way to say yes — recovers jobs that were never lost on price, just on silence. Three touches is a sensible starting point; then stop. Persistence is professional, pressure is not, and every message should make it easy to decline.</p>
+<blockquote class="note"><p>Hi [Name], just checking you received our quote for [job]. Happy to answer any questions or adjust the scope if needed — would a quick call help?</p></blockquote>
+
+<h2 id="review-request">Step 7: Review request after the job</h2>
+<p>Once the job is done and the customer is happy, ask for a Google review while the experience is fresh — with a direct link, so it takes seconds. Reviews are what make the next customer choose you before calling, which means this step feeds the top of the same system. Ask every happy customer, never pay for reviews, and respond to the ones you receive.</p>
+
+<h2 id="cant-do">What this system can’t do</h2>
+<p>Honesty matters here. A follow-up system cannot create demand that doesn’t exist, fix pricing that’s wrong for your market, or close jobs your team doesn’t want. It also can’t guarantee booked jobs, rankings or revenue — anyone who promises that is selling you a story. What it does is remove the response-time leaks between the enquiries you already earn and the jobs you could already win. For most home-service companies, that gap is where the cheapest growth is hiding.</p>
+
+<h2 id="diy">DIY or done-for-you?</h2>
+<p>You can assemble this yourself from individual tools: a texting platform, form notifications, a CRM, review software. The tools are the easy part. The work is in the setup — consent and A2P registration, message templates, qualification rules, calendar and CRM connections, testing every path so nothing silently fails, and maintaining it as your services and seasons change.</p>
+<p>That’s the gap Floruv fills. Our Booked-Job / Missed-Lead System combines a conversion-focused website, Google Business Profile and review flow, missed-call text-back, instant follow-up, quote follow-up and an AI assistant for after-hours enquiries — set up for a fixed price and managed monthly. Launch is $995 setup + $149/mo, Growth is $1,795 + $297/mo (founding setup $1,295 for our first five Growth clients), and Scale is $2,995 + $497/mo. Full details are on our <a href="{PRICING}">pricing page</a>.</p>
+<p>Our background: a 4.9 rating across 327 reviews and 500+ completed projects on Fiverr. We’re a Pakistan-based team serving clients in the US, UK and EU, and we’d rather show you exactly where your leads leak than ask you to take our word for it.</p>
+
+<h2 id="audit">Start with the audit</h2>
+<p>Before buying anything — from us or anyone — find out where your leads actually leak. Our <a href="{AUDIT}">Free Lead Leak Audit</a> checks your call handling, form response, Google presence, reviews and website conversion, and shows you the top fixes in priority order. If your follow-up is already tight, we’ll tell you. If it isn’t, you’ll know exactly what to fix first.</p>
+""",
+        faqs=[("What is missed-call text-back?", "Missed-call text-back automatically sends a text message to a caller whose call you missed, so the conversation can continue by text instead of ending at voicemail. In the US it requires documented consent handling and A2P 10DLC registration for business messaging, plus a working opt-out on every message."),
+              ("How fast should a contractor respond to a new lead?", "As fast as operationally possible — an automated acknowledgement immediately, and a human response within your stated business hours. The goal is minutes, not hours, because customers typically contact more than one company and the first useful response usually gets the conversation."),
+              ("Do I need a new website to fix missed leads?", "Not necessarily. Text-back, instant alerts and follow-up sequences can be added to many existing websites. A new or rebuilt site helps when the pages themselves aren’t converting visitors into calls and enquiries — an audit will tell you which problem you actually have."),
+              ("Can an AI assistant book jobs for my company?", "It can capture job details, ask qualification questions you’ve approved, and book a visit or request a callback according to rules you set — with honest disclosure that it’s an assistant and a handoff to a human for anything outside those rules, including emergencies."),
+              ("Will a follow-up system guarantee more booked jobs?", "No — and be cautious of anyone who guarantees that. A follow-up system removes response-time leaks so more of the enquiries you already receive turn into conversations. Demand, pricing and closing remain your business’s strengths to bring."),
+              ("What does the Booked-Job System cost?", "Launch is $995 setup + $149/mo, Growth is $1,795 setup + $297/mo (founding setup $1,295 for the first five Growth clients), and Scale is $2,995 setup + $497/mo. See our <a href=\"{PRICING}\">pricing page</a> for what’s included in each plan.")],
+        sources=[],
+        related=["services/booked-job-system/", "pricing/", "free-website-audit/"],
+    ),
     # ------------------------------------------------------------------ 1
     dict(
         slug="small-business-website-cost",

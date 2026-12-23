@@ -826,7 +826,8 @@ def fill(ctx, text):
            "{CALC}": ctx.u("website-cost-calculator/"), "{PRICING}": ctx.u("pricing/"), "{CONTACT}": ctx.u("contact/"),
            "{LOCAL_SEO}": ctx.u("services/local-seo/"), "{REDESIGN}": ctx.u("services/website-redesign/"),
            "{CUSTOM}": ctx.u("services/custom-website-design/"), "{CARE}": ctx.u("services/website-maintenance/"),
-           "{WORK}": ctx.u("work/"), "{AUDIT}": ctx.u("free-website-audit/")}
+           "{WORK}": ctx.u("work/"), "{AUDIT}": ctx.u("free-website-audit/"),
+           "{BOOKED}": ctx.u("services/booked-job-system/")}
     for k, v in rep.items():
         text = text.replace(k, v)
     for d in INDUSTRY_DATA:
@@ -1524,7 +1525,8 @@ def guide_links(ctx, slugs, title="Helpful guides"):
 
 BLOG_COVER = {"small-business-website-cost": ("chart", "Cost guide", "2026 prices"),
               "website-vs-google-business-profile": ("pin", "Website vs", "Google profile"),
-              "website-not-getting-leads": ("bolt", "12 fixes", "for more leads")}
+              "website-not-getting-leads": ("bolt", "12 fixes", "for more leads"),
+              "speed-to-lead-missed-call-text-back-contractors": ("bolt", "Speed to lead", "missed-call text-back")}
 
 def blog_cover(ctx, slug):
     if has_photo(slug):
@@ -1630,16 +1632,18 @@ def blog_post(ctx, b):
     toc = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in b["toc"])
     sources = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in b["sources"])
     rel_names = {"pricing/": "Pricing", "website-cost-calculator/": "Website cost calculator", "services/custom-website-design/": "Custom website design",
-                 "services/local-seo/": "Local SEO", "free-website-audit/": "Free Lead Leak Audit", "services/website-redesign/": "Website redesign"}
+                 "services/local-seo/": "Local SEO", "free-website-audit/": "Free Lead Leak Audit", "services/website-redesign/": "Website redesign",
+                 "services/booked-job-system/": "Booked-Job System"}
     rel = related(ctx, [(p, rel_names[p]) for p in b["related"]], "Related")
-    date_h = "10 December 2026" if b["date"] == "2026-12-10" else b["date"]
+    _y, _m, _d = b["date"].split("-")
+    date_h = f"{int(_d)} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(_m)-1]} {_y}"
     body = f'''<div class="read-progress" aria-hidden="true"></div><article class="post"><header class="page-hero post-hero"><div class="container">{bc_html}
 <p class="eyebrow" style="margin-top:1.5rem"><span class="dot"></span>{b["category"]}</p>
 <h1>{b["title"]}</h1><p class="lead">{b["desc"]}</p>
 <p class="post-meta">By <a href="{ctx.u('about/')}">{CONFIG['founder']}</a> · Updated <time datetime="{b["date"]}">{date_h}</time> · {b["read_min"]} min read</p></div></header>
 {photo_figure(ctx, b["slug"], "photo post-photo container", eager=True, sizes="(max-width: 1100px) 100vw, 1100px")}<div class="container two-col post-layout"><div class="main prose">{fill(ctx, b["body"])}
 <h2 id="faq">Frequently asked questions</h2><div class="faq faq-left">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faqs)}</div>
-<h2 id="sources">Sources</h2><ol class="sources">{sources}</ol>
+{f'<h2 id="sources">Sources</h2><ol class="sources">{sources}</ol>' if sources else ""}
 {author_box(ctx)}{rel}</div>
 <aside class="side"><nav class="card toc" aria-label="On this page"><h2>On this page</h2><ol>{toc}<li><a href="#faq">FAQs</a></li></ol></nav>
 <div class="card metal" style="margin-top:1rem"><h3>Free Lead Leak Audit</h3><p>Get a prioritised fix list for your own website.</p>
