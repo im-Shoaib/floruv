@@ -1,6 +1,6 @@
 # Floruv — agency website
 
-Static, SEO-optimized website for **Floruv** — web design, local SEO and website care plans for small businesses in the US & UK.
+Static, SEO-optimized website for **Floruv** — the Booked-Job System for high-ticket local service businesses (first test: US home services — HVAC, plumbing, roofing, electrical), plus white-label Laravel/React/WordPress development for US, UK and EU agencies.
 
 ## Repo structure
 | Path | What it is |
@@ -31,7 +31,8 @@ Custom domain (once bought): Settings → Pages → Custom domain → `floruv.co
 The site is built for the domain in `CONFIG["site_url"]` (currently `https://floruv.com`); pages also work on a sub-path, but the 404 page and SEO canonical links are only correct on the real domain.
 
 ## Before launch
-- **Prices:** `CONFIG["prices"]` holds starting prices (starter 199, growth 599, care 79/mo, local SEO 249/mo) and `CONFIG["addons"]` the add-on prices. The pricing page, comparison table and cost calculator all read from these — set your own and rebuild.
+- **Prices:** `CONFIG["prices"]` holds Booked-Job System prices (Launch $995 setup + $149/mo, Growth $1,795 setup + $297/mo with founding setup $1,295 for first 5 clients, Scale $2,995 setup + $497/mo) and `CONFIG["addons"]` the add-on prices. The pricing page, comparison table and cost calculator all read from these — set your own and rebuild.
+- **Proof:** Fiverr stats on the site (4.9 rating, 327 reviews, 500+ projects) confirmed by the owner on 2026-12-23. Countries/years figures still to confirm.
 - **Promises:** check you're happy with the promises in `promises_html()` (30 days of free fixes, reply within one business day).
 - **Forms (FormSubmit):** the first submission sends an activation email to `floruvdigital@gmail.com`. Confirm it once — send a test form yourself first.
 - **Social profiles:** add LinkedIn / Facebook URLs to `CONFIG["same_as"]`.

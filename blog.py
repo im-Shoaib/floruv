@@ -68,7 +68,7 @@ BLOG_POSTS = [
 <li><strong>Launch extras:</strong> Google Business Profile set up properly, Google Analytics and Search Console connected.</li>
 <li><strong>Monthly:</strong> a care plan so the site stays fast and secure, and local SEO if you’re in a competitive area.</li>
 </ol>
-<p>Floruv’s packages start at ${STARTER} for up to 5 pages and ${GROWTH} for up to 10 pages with local SEO setup (<a href="{PRICING}">see full pricing</a>).</p>
+<p>Floruv’s Booked-Job System starts at ${STARTER} setup for Launch and ${GROWTH} setup for Growth, including website, Google profile, reviews and lead follow-up (<a href="{PRICING}">see full pricing</a>).</p>
 
 <h2 id="red-flags">Red flags in a website quote</h2>
 <ul>
@@ -78,9 +78,9 @@ BLOG_POSTS = [
 <li><strong>Hourly billing with no cap</strong>: ask for a fixed price for a defined scope.</li>
 <li><strong>No plan for after launch</strong>: who updates, backs up and secures the site?</li>
 </ul>
-<p>Not sure what your current website is costing you? <a href="{AUDIT}">Get a free website audit</a> and we’ll show you exactly what to fix first.</p>
+<p>Not sure what your current website is costing you? <a href="{AUDIT}">Get a free Lead Leak Audit</a> and we’ll show you exactly what to fix first.</p>
 """,
-        faqs=[("How much does a basic small business website cost?", "A basic 5-page professional website typically costs from a few hundred dollars with a freelancer to several thousand with an agency. Floruv’s Starter package begins at ${STARTER}."),
+        faqs=[("How much does a basic small business website cost?", "A basic 5-page professional website typically costs from a few hundred dollars with a freelancer to several thousand with an agency. Floruv’s Launch Booked-Job System begins at ${STARTER} setup."),
               ("Is a website builder cheaper than hiring a designer?", "The monthly fee is lower, but you pay with your own time, and template sites often convert fewer visitors. For a business that relies on local leads, a professionally built site usually pays for itself faster."),
               ("What monthly costs should I expect?", "Hosting, domain renewal and, ideally, a care plan for updates, backups and security. Local SEO is an optional extra for competitive areas."),
               ("Why do website quotes vary so much?", "Quotes differ on page count, who writes the content, custom vs template design, features and whether ongoing support is included. Compare what’s included, not just the headline price.")],
@@ -214,7 +214,7 @@ BLOG_POSTS = [
 <li><strong>Week 3:</strong> split your services into separate pages and fix titles, headings and the sitemap.</li>
 <li><strong>Week 4:</strong> speed up the mobile site and tidy your Google Business Profile.</li>
 </ol>
-<p>Prefer a second pair of eyes? <a href="{AUDIT}">Request a free website audit</a>. We’ll check speed, mobile, SEO and conversions and send you a prioritised fix list.</p>
+<p>Prefer a second pair of eyes? <a href="{AUDIT}">Request a free Lead Leak Audit</a>. We’ll check speed, mobile, SEO and conversions and send you a prioritised fix list.</p>
 """,
         faqs=[("Why does my website get traffic but no calls?", "Usually the page doesn’t answer the visitor’s question fast enough, doesn’t build trust, or doesn’t make the next step obvious on a phone. Fixes 5-11 in this guide cover the common causes."),
               ("How long does it take to see more leads after fixing my website?", "Conversion fixes like clearer calls to action can help within days. SEO improvements such as new service pages typically take weeks to months to show in search results."),

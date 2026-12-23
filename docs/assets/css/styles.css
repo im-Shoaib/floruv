@@ -182,6 +182,7 @@ a.chip:hover{border-color:var(--violet);color:var(--violet-700)}
 .price{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
 .price small{font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0}
 .price-card.metal .price small{color:#A1A1AA}
+.price-sub{font-weight:700;font-size:17px;margin-top:-.5rem}
 .price-card ul{list-style:none;display:grid;gap:10px;margin:.5rem 0 1rem}
 .price-card li{display:flex;gap:10px;font-size:15.5px;color:var(--body)}
 .price-card.metal li{color:#D4D4D8}

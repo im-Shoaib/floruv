@@ -114,7 +114,7 @@ Each guide: 1,500–2,500 words, one comparison table, cited numbers, 5–8 FAQs
 
 **Problem.** "Web design for local businesses" is one of the most crowded agency markets. Positioning research is consistent: a generalist is "just another web designer", while a specialist is the obvious choice for a defined buyer and can charge more (DreamHost, Liquid Web, Webflow, InMotion). But a niche must also be big enough and match real expertise (InMotion: "positioning without expertise is a short-term strategy").
 
-**Our real proof** (Fiverr, Dec 2026): 4.9 average from 80 reviews (72 five-star), Level 2, 120+ projects, clients in 16+ countries, ~1 hour reply time, strongest in PHP/Laravel, full-stack apps and bug fixes, plus real platforms (travel agency in Laravel, legal careers platform, parts-marketplace fitment).
+**Our real proof** (Fiverr, owner-confirmed 2026-12-23): 4.9 average from 327 reviews, 500+ projects, clients in 16+ countries, strongest in PHP/Laravel, full-stack apps and bug fixes, plus real platforms (travel agency in Laravel, legal careers platform, parts-marketplace fitment).
 
 **Market gaps found**
 - Small businesses use AI but few have it working: 76% use AI, only 14% have it in core operations, 73% want help (Goldman Sachs, Mar 2026).
@@ -129,3 +129,31 @@ Each guide: 1,500–2,500 words, one comparison table, cited numbers, 5–8 FAQs
 4. Marketing focus (recommended, not a site change): run outreach to **home-service businesses** (roofing, plumbing/HVAC, cleaning, landscaping) with the "website + AI assistant + missed-lead follow-up" bundle, and use **Laravel/React development for agencies and startups** as the second lane where the Fiverr proof is strongest.
 
 **Next content to write**: "AI chatbot for small business: cost and setup", "Missed-call text back explained", "n8n vs Zapier for small business", "Hire a Laravel developer: freelancer vs agency".
+
+
+---
+
+## 9. Positioning update (23 Dec 2026): Booked-Job System + white-label lane
+
+Owner-approved after 6-stream market research (PK/IN competitors selling abroad, foreign
+demand/gaps, AI-deliverability scoring, keyword/SEO/GEO/AEO, lead generation, pricing).
+
+**Decision implemented**
+1. Primary offer: **Booked-Job / Missed-Lead System** for high-ticket local service
+   businesses, first test US home services (HVAC/plumbing/roofing/electrical),
+   dental/med-spa second. Bundle: conversion website/landing + GBP foundation + review
+   requests + missed-call text-back/instant lead follow-up + quote follow-up + AI
+   assistant + monthly care/reporting. New page: `/services/booked-job-system/`.
+2. Pricing: Launch $995 setup + $149/mo, Growth $1,795 + $297/mo (founding setup
+   $1,295 for first 5 clients), Scale $2,995 + $497/mo. Retired headline anchors:
+   $199 website, $299 chatbot, $249 automation, $249 local SEO. AI chatbot/automation
+   are now system components, not standalone low-price offers.
+3. Secondary lane: **white-label Laravel/React/WordPress + landing/automation
+   fulfilment** for US/UK/EU agencies, NDA/no-contact, fixed-price paid pilot.
+   New page: `/services/white-label-development/`. Out-of-scope hourly: $45/hr.
+4. Lead magnet renamed **Free Lead Leak Audit** (URL `/free-website-audit/` kept).
+5. No ranking/lead guarantees. Keyword volumes unverified. Fiverr proof
+   (4.9 rating, 327 reviews, 500+ projects owner-confirmed 2026-12-23; 16+ countries still to confirm) must be
+   verified from the account before public use.
+6. Fastest first-client path is Fiverr relaunch + past-client reactivation + agency
+   partners + small compliant teardown outbound, not SEO alone.

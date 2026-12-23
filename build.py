@@ -15,16 +15,17 @@ CONFIG = {
     "name": "Floruv",
     "email": "floruvdigital@gmail.com",
     "founder": "Shoaib Ahmad",
-    "updated": "2026-12-10",
-    "prices": {                                  # starting prices shown on the site (USD)
-        "starter": "199",
-        "growth": "599",
-        "care": "79",
-        "seo": "249",
-        "chatbot": "299",        # AI chatbot setup, one-time
-        "automation": "249",     # per automation workflow
-        "webapp": "1499",        # custom web app projects from
-        "hourly": "25",          # Laravel / PHP development, per hour
+    "updated": "2026-12-23",
+    "prices": {                                  # Booked-Job System prices shown on the site (USD)
+        "starter": "995",        # Launch system setup (one-time)
+        "growth": "1,795",       # Growth system setup (one-time)
+        "founding": "1,295",     # Growth founding setup, first 5 clients
+        "scale": "2,995",        # Scale system setup (one-time)
+        "care": "149",           # Launch monthly: care, monitoring, reporting
+        "seo": "297",            # Growth monthly: local SEO, reviews, follow-up
+        "scale_monthly": "497",  # Scale monthly
+        "webapp": "1,499",       # custom web app projects from
+        "hourly": "45",          # out-of-scope Laravel / PHP work, per hour
     },
     "addons": {                                  # add-on prices used on Pricing + the cost calculator (USD)
         "extra_page": 49,        # each page above 10
@@ -33,7 +34,7 @@ CONFIG = {
         "booking": 99,           # booking / appointment integration
         "ordering": 99,          # menu + online ordering links
         "blog": 149,             # blog setup with 1 starter article
-        "multilingual": 249,     # second language
+        "multilingual": 349,     # second language
         "gbp_setup": 99,         # Google Business Profile setup (included in Growth)
     },
     "same_as": [],                               # add LinkedIn / Facebook URLs when ready
@@ -81,12 +82,16 @@ def icon(name, cls=""):
 
 # ---------------------------------------------------------------- SITE MAP
 SERVICES = [
+    ("services/booked-job-system/", "Booked-Job System", "phone",
+     "For HVAC, plumbing, roofing and electrical firms: website, Google profile, reviews, missed-call text-back and instant lead follow-up in one system."),
+    ("services/white-label-development/", "White-Label Development", "layers",
+     "For US, UK and EU agencies: Laravel, React, WordPress, landing pages and automation fulfilment under your brand, starting with a paid pilot."),
     ("services/custom-website-design/", "Custom Website Design", "monitor",
      "Mobile-first websites built from scratch to turn visitors into calls, bookings and quote requests."),
     ("services/ai-chatbots/", "AI Chatbots", "sparkle",
-     "An AI assistant trained on your business that answers questions, captures leads and books appointments 24/7."),
+     "The AI assistant inside the Booked-Job System: answers questions, captures leads and books appointments 24/7."),
     ("services/ai-automation/", "AI Automation", "bolt",
-     "Lead follow-up, quotes, reminders and reports that run on their own, so you get hours back every week."),
+     "The follow-up engine inside the Booked-Job System: missed calls, quotes, reviews and reminders handled automatically."),
     ("services/web-app-development/", "Web App Development", "layers",
      "Customer portals, dashboards and SaaS products built with React and Next.js, from prototype to launch."),
     ("services/laravel-php-development/", "Laravel & PHP Development", "code",
@@ -159,9 +164,9 @@ def breadcrumbs(ctx, trail):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": abs_url(p)} for i, (p, n) in enumerate(items)]}
     return html, schema
 
-def cta_band(ctx, title="Find out what your website is costing you.",
-             text="Get a free, honest audit of your current website: speed, mobile, Google visibility and conversions, with clear next steps.",
-             btn="Get my free audit"):
+def cta_band(ctx, title="Find out where your leads are leaking.",
+             text="Get a free Lead Leak Audit: we check your website, Google profile, reviews, missed calls and lead follow-up, then show you the fixes that matter most.",
+             btn="Get my free Lead Leak Audit"):
     return f'''<section class="section" aria-label="Get started"><div class="container">
 <div class="cta-band metal"><div><h2>{title}</h2><p>{text}</p></div>
 <div class="cta-actions"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">{btn} {icon('arrow')}</a>
@@ -183,7 +188,8 @@ def service_cards(ctx, exclude=None, variant=True):
     cls = "g-4" if len(out) == 4 else "g-3"
     return f'<div class="grid {cls} m-scroll">{"".join(out)}</div>'
 
-SVC_SHORT = {"services/ai-chatbots/": "Answer every lead, 24/7", "services/ai-automation/": "Hours of admin, automated",
+SVC_SHORT = {"services/booked-job-system/": "Never miss another job", "services/white-label-development/": "Fulfilment under your brand",
+             "services/ai-chatbots/": "Answer every lead, 24/7", "services/ai-automation/": "Hours of admin, automated",
              "services/web-app-development/": "React and Next.js apps", "services/laravel-php-development/": "Features, fixes and upgrades",
              "services/custom-website-design/": "New sites built from scratch", "services/website-redesign/": "Modernise without losing rankings",
              "services/local-seo/": "Get found in Google Maps", "services/website-maintenance/": "Updates, backups and edits"}
@@ -212,7 +218,7 @@ def page_hero(ctx, trail, eyebrow, h1, lead, ctas=True, photo=None):
     bc, bc_schema = breadcrumbs(ctx, trail)
     btns = ""
     if ctas:
-        btns = f'''<div class="btn-row"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get a free website audit {icon('arrow')}</a>
+        btns = f'''<div class="btn-row"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get a free Lead Leak Audit {icon('arrow')}</a>
 <a class="btn btn-ghost" href="{ctx.u('pricing/')}">See pricing</a></div>'''
     fig = photo_figure(ctx, photo, "photo hero-photo", eager=True) if photo else ""
     if fig:
@@ -284,11 +290,11 @@ def org_schema():
         "logo": abs_url("assets/img/floruv-logo-large.png"),
         "image": abs_url("assets/img/og-image.jpg"),
         "email": CONFIG["email"],
-        "description": "Floruv is a web design studio building fast, SEO-ready websites, local SEO and website care plans for small and local businesses in the United States and United Kingdom.",
+        "description": "Floruv builds the Booked-Job System for high-ticket local service businesses: conversion website, Google Business Profile, reviews, missed-call text-back, instant lead follow-up and monthly reporting. Floruv also provides white-label Laravel, React and WordPress development for agencies.",
         "founder": {"@type": "Person", "name": CONFIG["founder"]},
         "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "United Kingdom"}],
-        "knowsAbout": ["Web design", "Website redesign", "Local SEO", "Website maintenance", "Small business websites"],
-        "priceRange": "$$",
+        "knowsAbout": ["Missed-call text-back", "Lead follow-up automation", "AI chatbots", "Local SEO", "Web design", "Laravel development", "React development", "White-label development"],
+        "priceRange": "$$$",
         **({"sameAs": CONFIG["same_as"]} if CONFIG["same_as"] else {}),
     }
 
@@ -346,11 +352,11 @@ def header(ctx):
     for p, n in NAV:
         cur = ' aria-current="page"' if ctx.path.startswith(p) else ""
         links.append(f'<li><a href="{ctx.u(p)}"{cur}>{n}</a></li>')
-    links.append(f'<li class="mobile-cta"><a class="btn btn-primary" href="{ctx.u("free-website-audit/")}">Free website audit</a></li>')
+    links.append(f'<li class="mobile-cta"><a class="btn btn-primary" href="{ctx.u("free-website-audit/")}">Free Lead Leak Audit</a></li>')
     return f'''<header class="site-header" id="top"><div class="container nav">
 <a class="brand" href="{ctx.u('')}" aria-label="Floruv home"><img src="{ctx.a('img/floruv-logo.png')}" alt="Floruv" width="600" height="129"></a>
 <nav aria-label="Main"><ul class="nav-links" id="nav-links">{"".join(links)}</ul></nav>
-<div class="nav-cta"><a class="btn btn-dark btn-sm" href="{ctx.u('free-website-audit/')}">Free website audit</a>
+<div class="nav-cta"><a class="btn btn-dark btn-sm" href="{ctx.u('free-website-audit/')}">Free Lead Leak Audit</a>
 <button class="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">{icon('menu')}</button></div>
 </div></header>
 <main id="main">
@@ -363,20 +369,20 @@ def footer(ctx):
 <footer class="site-footer"><div class="container"><div class="footer-box metal">
 <div class="footer-grid">
 <div class="footer-brand"><a href="{ctx.u('')}" aria-label="Floruv home"><img src="{ctx.a('img/floruv-logo-white.png')}" alt="Floruv" width="600" height="129"></a>
-<p>Web design, local SEO and website care for small businesses in the US and UK.</p>
+<p>The Booked-Job System for home service businesses, plus white-label development for agencies in the US, UK and EU.</p>
 <p style="margin-top:1rem"><a href="mailto:{CONFIG['email']}" style="color:#fff">{CONFIG['email']}</a></p></div>
 <div class="footer-col"><h2>Services</h2><ul>{svc}</ul></div>
 <div class="footer-col"><h2>Industries</h2><ul>{ind}</ul></div>
 <div class="footer-col"><h2>Company</h2><ul>
 <li><a href="{ctx.u('work/')}">Our work</a></li><li><a href="{ctx.u('pricing/')}">Pricing</a></li>
 <li><a href="{ctx.u('website-cost-calculator/')}">Website cost calculator</a></li><li><a href="{ctx.u('blog/')}">Guides</a></li>
-<li><a href="{ctx.u('about/')}">About Floruv</a></li><li><a href="{ctx.u('free-website-audit/')}">Free website audit</a></li>
+<li><a href="{ctx.u('about/')}">About Floruv</a></li><li><a href="{ctx.u('free-website-audit/')}">Free Lead Leak Audit</a></li>
 <li><a href="{ctx.u('contact/')}">Contact</a></li></ul></div>
 </div>
 <div class="footer-bottom"><span>© 2026 Floruv. All rights reserved.</span>
 <span><a href="{ctx.u('privacy-policy/')}">Privacy policy</a> · <a href="{ctx.u('terms/')}">Terms</a></span></div>
 </div></div></footer>
-<div class="m-cta" aria-label="Quick actions"><a class="btn btn-dark" href="{ctx.u('contact/')}">Get a quote</a><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Free audit {icon('arrow')}</a></div>
+<div class="m-cta" aria-label="Quick actions"><a class="btn btn-dark" href="{ctx.u('contact/')}">Get a quote</a><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Free Lead Leak Audit {icon('arrow')}</a></div>
 <script>
 (function(){{var h=document.querySelector('.site-header'),b=document.querySelector('.menu-btn');
 if(b){{b.addEventListener('click',function(){{var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}});}}
@@ -395,11 +401,11 @@ try{{var est=new URLSearchParams(location.search).get('estimate');if(est){{var e
 '''
 
 def form_html(ctx, kind):
-    subject = "New free website audit request | Floruv" if kind == "audit" else "New enquiry | Floruv website"
+    subject = "New free Lead Leak Audit request | Floruv" if kind == "audit" else "New enquiry | Floruv website"
     url_req = " required" if kind == "audit" else ""
     msg_label = "Anything we should know? (optional)" if kind == "audit" else "How can we help?"
     msg_req = "" if kind == "audit" else " required"
-    btn = "Get my free audit" if kind == "audit" else "Send message"
+    btn = "Get my free Lead Leak Audit" if kind == "audit" else "Send message"
     return f'''<form class="form" action="{FORM_ACTION}" method="POST" data-next="{ctx.u('thank-you/')}">
 <input type="hidden" name="_subject" value="{subject}">
 <input type="hidden" name="_template" value="table">
@@ -430,10 +436,10 @@ def page(path, title, desc, priority="0.7", noindex=False):
 
 # ---------- HOME
 HOME_FAQ = [
-    ("How much does a small business website cost?",
-     f"Our website packages start at ${P('starter')} for a focused site of up to 5 pages, and ${P('growth')} for a larger site with local SEO set up. Every budget is different, so you get a written quote that fits yours before any work starts."),
-    ("Can you work with my budget?",
-     "Yes. Every business is different, so we start with what will bring you the most customers and suggest a plan that fits your budget. Many owners start with a smaller site and add pages, features or SEO later."),
+    ("How much does the Booked-Job System cost?",
+     f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth, our most popular plan, is ${P('growth')} setup plus ${P('seo')} a month, with a founding setup of ${P('founding')} for the first five clients. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month for larger or multi-location firms."),
+    ("What exactly is the Booked-Job System?",
+     "One system instead of four separate services: a conversion website or landing page, Google Business Profile foundation, review requests, missed-call text-back, instant lead and quote follow-up, an AI assistant trained on your services, and monthly care with plain-English reporting on calls, leads and bookings."),
     ("How long does it take to build a website?",
      "Most small business websites go live in 2 to 4 weeks, depending on the number of pages and how quickly content and approvals come in."),
     ("Do you work with businesses outside the US and UK?",
@@ -445,11 +451,11 @@ HOME_FAQ = [
     ("Can you redesign my current website?",
      "Yes. We rebuild slow or outdated websites on any platform (WordPress, Wix, Squarespace or custom code) and set up redirects so you keep the Google rankings you already have."),
     ("What happens after my website launches?",
-     f"You own your website, domain and content. We fix anything that breaks for 30 days after launch. If you want us to keep it updated, secure and backed up, our care plans start at ${P('care')} per month, or you can manage it yourself."),
+     f"You own your website, domain, content and accounts. Monthly plans start at ${P('care')} and cover care, monitoring and reporting, so the system keeps working without you chasing it."),
 ]
 
-@page("", "Small Business Web Design & Local SEO | Floruv",
-      "Floruv designs fast, modern websites for small and local businesses in the US & UK. Web design for every budget, local SEO and care plans. Free audit.",
+@page("", "Booked-Job System for Home Service Businesses | Floruv",
+      "Floruv helps HVAC, plumbing, roofing and electrical firms stop losing jobs to missed calls and slow follow-up: website, Google profile, reviews, text-back and AI follow-up in one system. Free Lead Leak Audit.",
       priority="1.0")
 def home(ctx):
     svc_links = "".join(f'<a class="explore-card" href="{ctx.u(p)}"><span class="icon-tile">{icon(ic)}</span><span><strong>{n}</strong><small>{SVC_SHORT[p]}</small></span>{icon("arrow")}</a>' for p, n, ic, d in SERVICES)
@@ -457,40 +463,40 @@ def home(ctx):
 <section class="hero hero-xl" aria-labelledby="hero-h">
 {hero_bg(ctx)}
 <div class="container hero-center"><div class="hero-copy">
-<p class="eyebrow eyebrow-glass"><span class="dot"></span>Websites, web apps &amp; AI<span class="eb-x">· for small businesses</span></p>
-<h1 id="hero-h">Websites and AI that win you <span class="hl">more customers.</span></h1>
-<p class="lead">Floruv designs fast websites, builds custom web apps in React, Next.js and Laravel, and sets up AI chatbots and automations that answer every lead, day or night.</p>
-<div class="btn-row"><a class="btn btn-primary btn-lg" href="{ctx.u('free-website-audit/')}">Get my free website audit {icon('arrow')}</a>
-<a class="btn btn-glass btn-lg" href="{ctx.u('work/')}">See our work</a></div>
-<ul class="trust"><li>{icon('check')}4.9★ from 80 client reviews</li><li>{icon('check')}120+ projects delivered</li><li>{icon('check')}Plans for every budget</li></ul>
+<p class="eyebrow eyebrow-glass"><span class="dot"></span>Booked-Job System<span class="eb-x">· for home service businesses</span></p>
+<h1 id="hero-h">Stop losing jobs to <span class="hl">missed calls.</span></h1>
+<p class="lead">The Booked-Job System for HVAC, plumbing, roofing and electrical firms: a website that converts, a Google profile that gets found, reviews that build trust, and missed-call text-back with instant follow-up, so every lead gets an answer in seconds, day or night.</p>
+<div class="btn-row"><a class="btn btn-primary btn-lg" href="{ctx.u('free-website-audit/')}">Get my free Lead Leak Audit {icon('arrow')}</a>
+<a class="btn btn-glass btn-lg" href="{ctx.u('services/booked-job-system/')}">See how it works</a></div>
+<ul class="trust"><li>{icon('check')}4.9★ from 327 client reviews</li><li>{icon('check')}500+ projects delivered</li><li>{icon('check')}Founding pricing for first 5 clients</li></ul>
 </div></div>
 <div class="toast hero-toast" aria-hidden="true"><span class="tick">{icon('check')}</span>New booking request received<small>Example</small></div>
 </section>
 
-<section class="marquee-sec" aria-label="Industries we build websites for"><p class="marquee-label">Websites built for local businesses in every trade</p>
+<section class="marquee-sec" aria-label="Industries we build websites for"><p class="marquee-label">Built first for home services, proven across local trades</p>
 {industry_marquee(ctx)}</section>
 {stats_band(ctx)}
 
 <section class="section" id="services"><div class="container">
-<div class="section-head"><h2>Web design, development and AI services</h2>
-<p>One team for your whole online presence: websites, custom web apps, AI that answers your leads, local SEO and ongoing care, with one point of contact.</p></div>
+<div class="section-head"><h2>One system to book more jobs</h2>
+<p>Start with the Booked-Job System. The services below are its components, plus a white-label development lane for agencies that need fulfilment under their own brand.</p></div>
 {service_cards(ctx)}
 </div></section>
 
 {ai_section(ctx)}
 <section class="section section-soft lose"><div class="container lose-grid">
-<div class="lose-panel metal"><p class="eyebrow eyebrow-dark"><span class="dot"></span>Free website audit</p>
-<h2>Is your website quietly losing you customers?</h2>
-<p>Most local business websites lose leads for the same four reasons. A free audit shows which ones apply to yours.</p>
+<div class="lose-panel metal"><p class="eyebrow eyebrow-dark"><span class="dot"></span>Free Lead Leak Audit</p>
+<h2>Where are your leads leaking?</h2>
+<p>Missed calls, slow replies, a weak Google profile and no review system quietly cost home service firms booked jobs every week. A free Lead Leak Audit shows which leaks apply to you.</p>
 <div class="score" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="score-bg"/><circle cx="60" cy="60" r="52" class="score-fg" pathLength="100"/></svg><div><strong>46</strong><span>/100</span></div></div>
-<p class="score-note">Example score for a typical outdated local business website</p>
+<p class="score-note">Example lead-leak score for a typical home service business</p>
 <a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Check my website free {icon('arrow')}</a></div>
 <ol class="lose-list"><li class="lose-item"><span class="lose-ic">{icon("bolt")}</span><div><h3>It’s slow on phones</h3><p>Most local searches happen on a phone. When a page takes too long, people go back and call a competitor.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> Lightweight, hand-coded pages that load fast on any connection.</span></p></div></li><li class="lose-item"><span class="lose-ic">{icon("search")}</span><div><h3>Nobody finds it on Google</h3><p>Without proper titles, service pages, schema and a Google Business Profile, you miss the “near me” searches.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> SEO-ready structure from day one, with a page for every service.</span></p></div></li><li class="lose-item"><span class="lose-ic">{icon("phone")}</span><div><h3>Visitors don’t know what to do</h3><p>No clear phone button, no quote form, no booking link, so interested visitors leave.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> Every page is designed around one action: call, book or request a quote.</span></p></div></li><li class="lose-item"><span class="lose-ic">{icon("sparkle")}</span><div><h3>It looks outdated</h3><p>An old design makes a great business look small and makes people doubt your prices.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> A modern, trustworthy design that helps you win better jobs.</span></p></div></li></ol>
 </div></section>
 
 <section class="section"><div class="container">
 <div class="section-head"><h2>From free audit to launch in four steps</h2><p>A simple, transparent process with weekly updates, so you always know where your project stands.</p></div>
-<ol class="steps steps-v2 m-scroll"><li><div class="step-top"><span class="n">01</span><span class="step-ic">{icon("search")}</span></div><h3>Free audit</h3><p>We review your current website and competitors and show you exactly what’s holding you back.</p></li><li><div class="step-top"><span class="n">02</span><span class="step-ic">{icon("check")}</span></div><h3>Plan &amp; quote</h3><p>You get a clear scope, timeline and a written quote that fits your budget. No hourly billing, no surprise invoices.</p></li><li><div class="step-top"><span class="n">03</span><span class="step-ic">{icon("monitor")}</span></div><h3>Design &amp; build</h3><p>We design, write and build your site, sharing progress every week. You approve each stage.</p></li><li><div class="step-top"><span class="n">04</span><span class="step-ic">{icon("bolt")}</span></div><h3>Launch &amp; grow</h3><p>We launch, connect Google tools, and keep improving your site with an optional care plan.</p></li></ol></div></section>
+<ol class="steps steps-v2 m-scroll"><li><div class="step-top"><span class="n">01</span><span class="step-ic">{icon("search")}</span></div><h3>Free Lead Leak Audit</h3><p>We check your website, Google profile, reviews and lead follow-up, and show you exactly where jobs are leaking.</p></li><li><div class="step-top"><span class="n">02</span><span class="step-ic">{icon("check")}</span></div><h3>Plan &amp; quote</h3><p>You get a clear scope, timeline and a written quote that fits your budget. No hourly billing, no surprise invoices.</p></li><li><div class="step-top"><span class="n">03</span><span class="step-ic">{icon("monitor")}</span></div><h3>Design &amp; build</h3><p>We design, write and build your site, sharing progress every week. You approve each stage.</p></li><li><div class="step-top"><span class="n">04</span><span class="step-ic">{icon("bolt")}</span></div><h3>Launch &amp; grow</h3><p>We launch, connect Google tools, and keep improving your site with an optional care plan.</p></li></ol></div></section>
 
 <section class="section section-soft"><div class="container">
 <div class="section-head"><h2>Recent work</h2><p>Real websites we’ve built for local businesses and companies around the world.</p></div>
@@ -503,7 +509,7 @@ def home(ctx):
 {reviews_html(ctx)}
 {team_html(ctx)}
 <section class="section"><div class="container">
-<div class="section-head"><h2>Pricing for every budget</h2><p>Start small or go all in, and know the full cost before we start. Every package includes mobile-first design, on-page SEO and a launch checklist.</p></div>
+<div class="section-head"><h2>Booked-Job System pricing</h2><p>One setup, one monthly plan, everything included. Founding Growth setup is $1,295 for the first five clients.</p></div>
 {pricing_cards(ctx, compact=True)}
 </div></section>
 
@@ -611,36 +617,33 @@ def work_cards(ctx, limit=None, keys=None, detailed=False):
 def pricing_cards(ctx, compact=False):
     def li(items):
         return "<ul>" + "".join(f"<li>{icon('check')}{t}</li>" for t in items) + "</ul>"
-    starter = ["Up to 5 pages", "Custom, mobile-first design", "Contact & quote forms", "On-page SEO setup", "Google Analytics & Search Console"]
-    growth = ["Up to 10 pages", "Everything in Starter", "Service & location pages", "Google Business Profile setup", "Schema markup & speed optimisation"]
-    care = ["Hosting & SSL management", "Updates, backups & security", "Uptime monitoring", "Up to 1 hour of edits per month", "Monthly report"]
-    seo = ["Google Business Profile management", "Local pages & citations", "Review strategy", "Rank tracking", "Monthly report"]
-    cards = f'''<article class="card price-card"><p class="plan">Starter website</p><p class="price">${P('starter')}<small> one-time</small></p>
-<p>For new businesses and simple sites that need to look professional fast.</p>{li(starter)}
-<a class="btn btn-ghost" href="{ctx.u('contact/')}">Get started</a></article>
-<article class="card price-card metal"><span class="badge">Most popular</span><p class="plan">Growth website</p><p class="price">${P('growth')}<small> one-time</small></p>
-<p>For established local businesses that want to rank and win more leads.</p>{li(growth)}
-<a class="btn btn-primary" href="{ctx.u('contact/')}">Get started</a></article>
-<article class="card price-card"><p class="plan">Website care plan</p><p class="price">${P('care')}<small> /month</small></p>
-<p>Keep your site fast, secure and up to date, without lifting a finger.</p>{li(care)}
-<a class="btn btn-ghost" href="{ctx.u('services/website-maintenance/')}">See care plans</a></article>'''
-    if not compact:
-        cards += f'''<article class="card price-card"><p class="plan">Local SEO</p><p class="price">${P('seo')}<small> /month</small></p>
-<p>Ongoing work to climb Google Maps and local search results.</p>{li(seo)}
-<a class="btn btn-ghost" href="{ctx.u('services/local-seo/')}">See Local SEO</a></article>'''
-    cls = "g-4" if not compact else "g-3"
-    return f'<div class="grid {cls}">{cards}</div><p class="form-note" style="margin-top:1.25rem">Prices in USD and shown as starting prices. Your exact quote depends on page count, features and content.</p>'
+    launch = ["Conversion website or landing page", "Google Business Profile foundation", "Missed-call text-back", "Instant lead follow-up", "Monthly care & reporting"]
+    growth = ["Everything in Launch", "Full website with service & area pages", "Review request system", "Quote follow-up sequence", "AI assistant trained on your services", "Local SEO & monthly lead report"]
+    scale = ["Everything in Growth", "Multi-location or larger service area", "Advanced follow-up & pipeline", "Priority support", "Monthly strategy review"]
+    cards = f'''<article class="card price-card"><p class="plan">Launch</p><p class="price">${P('starter')}<small> setup</small></p>
+<p class="price-sub">+ ${P('care')}/month</p>
+<p>For firms that need the essentials working fast: found, trusted and answering every lead.</p>{li(launch)}
+<a class="btn btn-ghost" href="{ctx.u('free-website-audit/')}">Start with a free audit</a></article>
+<article class="card price-card metal"><span class="badge">Most popular · Founding setup ${P('founding')} for first 5 clients</span><p class="plan">Growth</p><p class="price">${P('growth')}<small> setup</small></p>
+<p class="price-sub">+ ${P('seo')}/month</p>
+<p>The full Booked-Job System for home service firms that want more booked jobs every month.</p>{li(growth)}
+<a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Start with a free audit</a></article>
+<article class="card price-card"><p class="plan">Scale</p><p class="price">${P('scale')}<small> setup</small></p>
+<p class="price-sub">+ ${P('scale_monthly')}/month</p>
+<p>For larger teams and multi-location firms that need the system across every branch.</p>{li(scale)}
+<a class="btn btn-ghost" href="{ctx.u('contact/')}">Talk to us</a></article>'''
+    return f'<div class="grid g-3">{cards}</div><p class="form-note" style="margin-top:1.25rem">Prices in USD. Tool or usage fees (for example SMS or AI platform fees) are billed to you directly at cost and agreed before launch. No ranking or lead guarantees: we report calls, leads and bookings every month so you can judge the results yourself.</p>'
 
 # ---------- SERVICES HUB
-@page("services/", "Web Design, Development & AI Services | Floruv",
-      "Websites, React and Laravel web apps, AI chatbots and automation, local SEO and care plans for small businesses in the US and UK. Clear prices, one team.", priority="0.9")
+@page("services/", "Booked-Job System & White-Label Development | Floruv",
+      "The Booked-Job System for home service businesses, its website, AI and local SEO components, and white-label Laravel, React and WordPress development for agencies.", priority="0.9")
 def services_hub(ctx):
     hero, bc = page_hero(ctx, [("services/", "Services")], "Services",
-        "Web design, development and AI services",
-        "Everything a small business needs online, from one team: websites that convert, custom web apps, AI that answers your leads, visibility on Google and ongoing care.")
+        "One system to book more jobs",
+        "Start with the Booked-Job System: website, Google profile, reviews, missed-call text-back and instant follow-up in one plan. Agencies can use our white-label development lane under their own brand.")
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{service_cards(ctx)}</div></section>
-<section class="section section-soft"><div class="container"><div class="section-head"><h2>Built for local service businesses</h2>
-<p>We specialise in businesses that win customers locally, where a phone call or booking is the goal.</p></div>
+<section class="section section-soft"><div class="container"><div class="section-head"><h2>Built first for home services</h2>
+<p>HVAC, plumbing, roofing and electrical firms win or lose on speed of answer. The same system adapts to other high-ticket local services.</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:.6rem">{industry_chips(ctx)}</div></div></section>
 {cta_band(ctx)}'''
     return body, [bc]
@@ -655,7 +658,7 @@ def service_page(ctx, path, name, eyebrow, h1, lead, intro_html, included, who, 
 <section class="section" style="padding-top:1rem"><div class="container two-col">
 <div class="main prose">{intro_html}</div>
 <aside class="side"><div class="card metal"><span class="icon-tile">{icon('bolt')}</span><h3>{price_line[0]}</h3><p>{price_line[1]}</p>
-<p style="margin-top:1.25rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get a free audit</a></p></div></aside>
+<p style="margin-top:1.25rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get a free Lead Leak Audit</a></p></div></aside>
 </div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>What’s included</h2><p>Everything you need, nothing you don’t. Each item is included in your quoted price.</p></div>
 {checklist(included)}</div></section>
@@ -672,7 +675,7 @@ def service_page(ctx, path, name, eyebrow, h1, lead, intro_html, included, who, 
     return body, [bc, svc, faq_schema(faqs)]
 
 @page("services/custom-website-design/", "Custom Website Design for Small Businesses | Floruv",
-      f"Custom, mobile-first website design for small businesses, built from scratch to bring in calls and bookings. Prices from ${CONFIG['prices']['starter']}. Free audit.", priority="0.9")
+      f"Custom, mobile-first website design for home service and local businesses, built to bring in calls and bookings. Part of the Booked-Job System from ${CONFIG['prices']['starter']} setup.", priority="0.9")
 def svc_custom(ctx):
     p = "services/custom-website-design/"
     intro = f'''<h2>A website built around getting you customers</h2>
@@ -695,7 +698,7 @@ def svc_custom(ctx):
     who = [("New businesses", "Launch with a website that looks established from day one."),
            ("Local service pros", "Contractors, clinics and salons who need calls and bookings."),
            ("Growing companies", "Businesses ready to replace a DIY site with something professional.")]
-    faqs = [("How much does a custom website cost?", f"Our custom website packages start at ${P('starter')} for up to 5 pages and ${P('growth')} for up to 10 pages with local SEO setup. You get a written quote after a free consultation."),
+    faqs = [("How much does a custom website cost?", f"A conversion website is included in the Booked-Job System: Launch from ${P('starter')} setup plus ${P('care')}/month, Growth from ${P('growth')} setup plus ${P('seo')}/month. Standalone website projects are quoted in writing after a free Lead Leak Audit."),
             ("How long does a custom website take?", "Most small business websites launch in 2 to 4 weeks. Larger sites with more pages or features can take longer."),
             ("Do I own my website?", "Yes. Once the project is paid, the website, design and content are yours. We never lock you into a contract."),
             ("Can you write the content for my website?", "Yes. We help write clear, search-friendly copy for your services. You review and approve everything before launch."),
@@ -704,12 +707,12 @@ def svc_custom(ctx):
         "Custom website design for small businesses",
         "Fast, mobile-first websites designed from scratch to turn local searches into calls, bookings and quote requests.",
         intro, included, who, faqs,
-        (f"From ${P('starter')}", "Price agreed in writing before we start. Most sites launch in 2-4 weeks."),
+        (f"From ${P('starter')} setup", "As part of the Booked-Job System. Price agreed in writing before we start."),
         [("services/website-redesign/", "Website Redesign"), ("services/local-seo/", "Local SEO"), ("services/website-maintenance/", "Website Care Plans"), ("pricing/", "Pricing")],
         "Web design")
 
 @page("services/website-redesign/", "Website Redesign Services for Small Businesses | Floruv",
-      "Website redesign services that turn outdated, slow small business websites into fast, modern sites, while protecting your Google rankings. Free website audit.", priority="0.9")
+      "Website redesign services that turn outdated, slow small business websites into fast, modern sites, while protecting your Google rankings. Free Lead Leak Audit.", priority="0.9")
 def svc_redesign(ctx):
     p = "services/website-redesign/"
     intro = f'''<h2>When is it time to redesign your website?</h2>
@@ -719,7 +722,7 @@ def svc_redesign(ctx):
 <li>It no longer reflects the quality of your work or your prices.</li></ul>
 <h2>Redesign without losing your Google rankings</h2>
 <p>A careless redesign can wipe out years of search visibility. We start with an audit of your existing pages, keep the URLs and content that already rank, set up 301 redirects for anything that moves, and resubmit your sitemap to Google Search Console at launch.</p>
-<p>We’ve rebuilt sites across platforms, for example, moving a slow WordPress travel website to a faster custom Laravel build. See more in <a href="{ctx.u('work/')}">our work</a>, or start with a <a href="{ctx.u('free-website-audit/')}">free website audit</a>.</p>'''
+<p>We’ve rebuilt sites across platforms, for example, moving a slow WordPress travel website to a faster custom Laravel build. See more in <a href="{ctx.u('work/')}">our work</a>, or start with a <a href="{ctx.u('free-website-audit/')}">free Lead Leak Audit</a>.</p>'''
     included = [("Full website audit", "Speed, mobile, SEO and conversion review before we start."),
                 ("SEO-safe migration", "URL mapping, 301 redirects and sitemap resubmission."),
                 ("Modern new design", "A fresh look that builds trust and matches your brand."),
@@ -732,7 +735,7 @@ def svc_redesign(ctx):
            ("Slow WordPress sites", "Sites weighed down by heavy themes and too many plugins."),
            ("DIY builder sites", "Owners who outgrew Wix or Squarespace and want more leads.")]
     faqs = [("Will a redesign hurt my Google rankings?", "Not when it’s done properly. We keep pages that rank, redirect anything that changes, and monitor Search Console after launch."),
-            ("How much does a website redesign cost?", f"Redesigns are quoted up front based on page count and features. Most fit within our ${P('starter')} and ${P('growth')} packages."),
+            ("How much does a website redesign cost?", f"Redesigns are quoted up front based on page count and features. Most home service firms fold the redesign into a Launch (${P('starter')} setup) or Growth (${P('growth')} setup) Booked-Job System plan."),
             ("Can you keep my existing content?", "Yes. We keep what works, improve what doesn’t, and rewrite pages that aren’t converting."),
             ("Can you move my site off WordPress or Wix?", "Yes. We can rebuild your site on a faster setup and move your content, images and domain across."),
             ("How long does a redesign take?", "Typically 2 to 5 weeks, depending on the size of the current site.")]
@@ -741,11 +744,11 @@ def svc_redesign(ctx):
         "Turn an outdated, slow website into a fast, modern one that earns trust in seconds, without losing the Google rankings you’ve built.",
         intro, included, who, faqs,
         ("Clear, agreed quotes", "Clear scope, SEO-safe migration and weekly updates."),
-        [("services/custom-website-design/", "Custom Website Design"), ("services/local-seo/", "Local SEO"), ("services/website-maintenance/", "Website Care Plans"), ("free-website-audit/", "Free Website Audit")],
+        [("services/custom-website-design/", "Custom Website Design"), ("services/local-seo/", "Local SEO"), ("services/website-maintenance/", "Website Care Plans"), ("free-website-audit/", "Free Lead Leak Audit")],
         "Website redesign")
 
 @page("services/local-seo/", "Local SEO Services for Small Businesses | Floruv",
-      f"Local SEO services for small businesses: Google Business Profile optimisation, local pages, citations and reviews to rank in Google Maps. From ${CONFIG['prices']['seo']}/month.", priority="0.9")
+      f"Local SEO for home service businesses: Google Business Profile, local pages, citations and reviews. Included in Growth and Scale Booked-Job System plans from ${CONFIG['prices']['seo']}/month.", priority="0.9")
 def svc_seo(ctx):
     p = "services/local-seo/"
     intro = f'''<h2>Show up when nearby customers search</h2>
@@ -769,7 +772,7 @@ def svc_seo(ctx):
            ("Clinics & practices", "Dentists, physios and clinics competing in the map pack."),
            ("Restaurants & shops", "Venues that need to appear for “near me” searches.")]
     faqs = [("How long does local SEO take to work?", "Most businesses see movement in 2 to 3 months, with stronger results building over 6 months or more. It depends on your competition and starting point."),
-            ("How much do local SEO services cost?", f"Our local SEO plans start at ${P('seo')} per month. We’ll recommend a plan after reviewing your market for free."),
+            ("How much do local SEO services cost?", f"Local SEO is included in the Growth plan at ${P('seo')} per month and Scale at ${P('scale_monthly')} per month, together with reviews, follow-up and reporting. We’ll recommend a plan after a free Lead Leak Audit."),
             ("Do I need a physical address for local SEO?", "No. Service-area businesses can rank without showing an address, as long as the Google Business Profile is set up correctly."),
             ("Can you guarantee first place on Google?", "No honest agency can guarantee rankings. We focus on the work that reliably improves visibility and report results every month."),
             ("Is there a long-term contract?", "No. Our local SEO plans run month to month.")]
@@ -777,12 +780,12 @@ def svc_seo(ctx):
         "Local SEO services for small businesses",
         "Rank higher in Google Maps and local search with an optimised Google Business Profile, local pages, citations and a steady flow of reviews.",
         intro, included, who, faqs,
-        (f"From ${P('seo')}/month", "Month-to-month. No long contracts, clear monthly reports."),
+        (f"Included from ${P('seo')}/month", "In Growth and Scale plans. Month-to-month, clear monthly reports."),
         [("services/custom-website-design/", "Custom Website Design"), ("services/website-redesign/", "Website Redesign"), ("services/website-maintenance/", "Website Care Plans"), ("industries/contractor-website-design/", "Contractor Websites")],
         "Local search engine optimization")
 
 @page("services/website-maintenance/", "Website Maintenance & Care Plans for Small Business | Floruv",
-      f"Website maintenance services for small businesses: hosting, updates, backups, security, uptime monitoring and monthly edits. Care plans from ${CONFIG['prices']['care']}/month.", priority="0.9")
+      f"Website maintenance and system care for local businesses: hosting, updates, backups, security, monitoring and monthly reporting from ${CONFIG['prices']['care']}/month.", priority="0.9")
 def svc_care(ctx):
     p = "services/website-maintenance/"
     intro = f'''<h2>Your website, looked after every month</h2>
@@ -792,7 +795,7 @@ def svc_care(ctx):
 <li><strong>Peace of mind.</strong> Daily backups and uptime monitoring mean problems are caught and fixed quickly.</li>
 <li><strong>Fresh content.</strong> Send us new photos, prices or opening hours and we update them for you.</li>
 <li><strong>Predictable cost.</strong> One flat monthly price instead of surprise repair invoices.</li></ul>
-<p>Care plans are available for sites we build and for existing websites. Not sure what shape your site is in? Start with a <a href="{ctx.u('free-website-audit/')}">free website audit</a>.</p>'''
+<p>Care plans are available for sites we build and for existing websites. Not sure what shape your site is in? Start with a <a href="{ctx.u('free-website-audit/')}">free Lead Leak Audit</a>.</p>'''
     included = [("Hosting & SSL", "Fast, secure hosting with HTTPS managed for you."),
                 ("Software updates", "Core, theme and plugin updates tested safely."),
                 ("Daily backups", "Restore points kept off-site, ready if needed."),
@@ -804,7 +807,7 @@ def svc_care(ctx):
     who = [("Busy owners", "People who want their website handled so they can focus on customers."),
            ("WordPress sites", "Sites that need regular updates to stay secure."),
            ("New Floruv clients", "Keep your new site fast and current after launch.")]
-    faqs = [("How much does website maintenance cost?", f"Our care plans start at ${P('care')} per month, including hosting management, updates, backups, security monitoring and small edits."),
+    faqs = [("How much does website maintenance cost?", f"Monthly care starts at ${P('care')} per month in the Launch plan, including hosting management, updates, backups, security monitoring, small edits and reporting."),
             ("Can you maintain a website you didn’t build?", "Yes. We review your site first, fix any urgent issues, then take over ongoing care."),
             ("What counts as a small edit?", "Text, image, price, opening-hour or menu changes and similar updates, up to one hour of work each month."),
             ("Can I cancel anytime?", "Yes. Care plans are month to month, and you keep full ownership of your site."),
@@ -858,9 +861,9 @@ def industry_page(ctx, d):
     searches = "".join(f'<span class="chip chip-search">{icon("search")}{s}</span>' for s in x["searches"])
     body = hero + f'''
 <section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">{fill(ctx, d["intro"])}</div>
-<aside class="side"><div class="card metal"><span class="icon-tile">{icon('chart')}</span><h3>Free website audit</h3>
+<aside class="side"><div class="card metal"><span class="icon-tile">{icon('chart')}</span><h3>Free Lead Leak Audit</h3>
 <p>See how your current site compares to the top competitors in your area, free, with clear next steps.</p>
-<p style="margin-top:1.25rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free audit</a></p>
+<p style="margin-top:1.25rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free Lead Leak Audit</a></p>
 <p style="margin-top:.75rem"><a href="{ctx.u('website-cost-calculator/')}" style="color:#fff">Or estimate your website cost →</a></p></div></aside></div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>What customers check before they call</h2>
 <p>Your website should answer these four questions in seconds. We build every page around them.</p></div>
@@ -906,7 +909,7 @@ def work(ctx):
 </div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>Want results like these for your business?</h2>
 <p>Start with a free audit of your current website. We’ll show you exactly what we would improve.</p></div>
-<div class="btn-row"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free audit {icon('arrow')}</a><a class="btn btn-ghost" href="{ctx.u('website-cost-calculator/')}">Estimate my website cost</a></div></div></section>
+<div class="btn-row"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free Lead Leak Audit {icon('arrow')}</a><a class="btn btn-ghost" href="{ctx.u('website-cost-calculator/')}">Estimate my website cost</a></div></div></section>
 {cta_band(ctx)}
 <script>(function(){{var b=document.querySelectorAll('.work-filter .chip'),c=document.querySelectorAll('#work-grid .work-card');
 b.forEach(function(x){{x.addEventListener('click',function(){{var f=x.getAttribute('data-filter');b.forEach(function(y){{y.classList.toggle('is-on',y===x);y.setAttribute('aria-pressed',y===x);}});
@@ -918,21 +921,21 @@ c.forEach(function(k){{k.hidden=!(f==='all'||k.getAttribute('data-cat')===f);}})
 
 # ---------- PRICING
 PRICING_FAQ = [
-    ("How much does a website cost for a small business?",
-     f"With Floruv, small business websites start at ${P('starter')} for up to 5 pages and ${P('growth')} for up to 10 pages with local SEO setup. Ongoing care plans start at ${P('care')} per month."),
+    ("How much does the Booked-Job System cost?",
+     f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth is ${P('growth')} setup plus ${P('seo')} a month, with founding setup at ${P('founding')} for the first five clients. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month."),
     ("Are there any hidden costs?", "No. You get a written quote before we start. The only other costs are your domain name and, if you don’t take a care plan, your own hosting."),
     ("Do you require a deposit?", "Yes. We usually take 50% to begin and 50% before launch. Care plans and SEO are billed monthly."),
     ("What payment methods do you accept?", "We accept international payments by invoice. We’ll confirm the options that work best for you when we send your quote."),
     ("Do I have to sign a long-term contract?", "No. Website projects are one-time payments, and monthly plans can be cancelled anytime."),
 ]
 
-@page("pricing/", "Website Pricing for Small Businesses | Floruv",
-      f"Clear website pricing for every budget: websites from ${CONFIG['prices']['starter']}, care plans from ${CONFIG['prices']['care']}/month and local SEO from ${CONFIG['prices']['seo']}/month. No hidden costs.", priority="0.9")
+@page("pricing/", "Booked-Job System Pricing | Floruv",
+      f"Booked-Job System pricing for home service businesses: Launch ${CONFIG['prices']['starter']} setup + ${CONFIG['prices']['care']}/month, Growth ${CONFIG['prices']['growth']} + ${CONFIG['prices']['seo']}/month, Scale ${CONFIG['prices']['scale']} + ${CONFIG['prices']['scale_monthly']}/month.", priority="0.9")
 def pricing(ctx):
-    hero, bc = page_hero(ctx, [("pricing/", "Pricing")], "Pricing", "Website pricing for every budget",
-        "No hourly billing and no surprise invoices. Choose a starting package, and we’ll confirm your price in writing after a free consultation.", ctas=False)
+    hero, bc = page_hero(ctx, [("pricing/", "Pricing")], "Pricing", "Booked-Job System pricing",
+        "One setup, one monthly plan, everything included: website, Google profile, reviews, missed-call text-back, instant follow-up and monthly reporting. Founding Growth setup is $1,295 for the first five clients.", ctas=False)
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{pricing_cards(ctx)}
-<p style="margin-top:1.5rem"><a class="btn btn-ghost" href="{ctx.u('website-cost-calculator/')}">Estimate your exact price with the calculator {icon('arrow')}</a></p></div></section>
+<p style="margin-top:1.5rem"><a class="btn btn-ghost" href="{ctx.u('services/booked-job-system/')}">See what the system includes {icon('arrow')}</a></p></div></section>
 {addons_html(ctx)}
 {compare_html(ctx)}
 {promises_html(ctx)}
@@ -943,25 +946,28 @@ def pricing(ctx):
 <li><strong>Features</strong>: booking, online ordering links, galleries, multilingual content.</li>
 <li><strong>Content</strong>: whether you supply text and photos or want help writing them.</li>
 <li><strong>Integrations</strong>: CRMs, booking software or third-party tools.</li></ul>
-<p>Not sure which package fits? Request a <a href="{ctx.u('free-website-audit/')}">free website audit</a> and we’ll recommend the right option for your goals.</p>
+<p>Not sure which package fits? Request a <a href="{ctx.u('free-website-audit/')}">free Lead Leak Audit</a> and we’ll recommend the right option for your goals.</p>
 </div><aside class="side"><div class="card"><h3>Need something custom?</h3><p>Web apps, portals, dashboards and complex platforms are quoted individually.</p>
 <p style="margin-top:1.25rem"><a class="btn btn-dark" href="{ctx.u('contact/')}">Request a quote</a></p></div></aside></div></section>
 <section class="section"><div class="container"><div class="section-head center"><h2>Pricing questions</h2></div>{faq_html(PRICING_FAQ)}</div></section>
 {cta_band(ctx)}'''
-    offers = {"@type": "OfferCatalog", "name": "Floruv website packages", "itemListElement": [
-        {"@type": "Offer", "name": "Starter website", "price": P("starter"), "priceCurrency": "USD"},
-        {"@type": "Offer", "name": "Growth website", "price": P("growth"), "priceCurrency": "USD"},
-        {"@type": "Offer", "name": "Website care plan", "price": P("care"), "priceCurrency": "USD",
+    offers = {"@type": "OfferCatalog", "name": "Floruv Booked-Job System plans", "itemListElement": [
+        {"@type": "Offer", "name": "Launch Booked-Job System setup", "price": P("starter").replace(",", ""), "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "Growth Booked-Job System setup", "price": P("growth").replace(",", ""), "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "Scale Booked-Job System setup", "price": P("scale").replace(",", ""), "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "Launch monthly plan", "price": P("care"), "priceCurrency": "USD",
          "priceSpecification": {"@type": "UnitPriceSpecification", "price": P("care"), "priceCurrency": "USD", "unitCode": "MON"}},
-        {"@type": "Offer", "name": "Local SEO", "price": P("seo"), "priceCurrency": "USD",
-         "priceSpecification": {"@type": "UnitPriceSpecification", "price": P("seo"), "priceCurrency": "USD", "unitCode": "MON"}}]}
+        {"@type": "Offer", "name": "Growth monthly plan", "price": P("seo"), "priceCurrency": "USD",
+         "priceSpecification": {"@type": "UnitPriceSpecification", "price": P("seo"), "priceCurrency": "USD", "unitCode": "MON"}},
+        {"@type": "Offer", "name": "Scale monthly plan", "price": P("scale_monthly"), "priceCurrency": "USD",
+         "priceSpecification": {"@type": "UnitPriceSpecification", "price": P("scale_monthly"), "priceCurrency": "USD", "unitCode": "MON"}}]}
     return body, [bc, faq_schema(PRICING_FAQ), offers]
 
 # ---------- ABOUT
 
 # ---------- NEW SERVICES: AI + DEVELOPMENT
 @page("services/ai-chatbots/", "AI Chatbots for Small Business Websites | Floruv",
-      f"Custom AI chatbots trained on your business that answer questions, capture leads and book appointments 24/7. Setup from ${CONFIG['prices']['chatbot']}.", priority="0.9")
+      "AI assistant for home service businesses, trained on your services to answer questions, capture leads and book appointments 24/7. Part of the Booked-Job System.", priority="0.9")
 def svc_chatbots(ctx):
     p = "services/ai-chatbots/"
     intro = f"""<h2>Stop losing customers in the gap between asking and answering</h2>
@@ -988,7 +994,7 @@ def svc_chatbots(ctx):
     who = [("Local service businesses", "Contractors, cleaners and trades who can’t answer while on a job."),
            ("Clinics, salons and studios", "Answer booking questions and fill your calendar after hours."),
            ("Online businesses", "Shops, SaaS and agencies with the same questions every day.")]
-    faqs = [("How much does an AI chatbot cost?", f"Setup starts at ${P('chatbot')} for a website chatbot trained on your content. The AI platform or usage fees are separate and paid directly by you, usually about $20 to $100 a month for a small business, depending on how many chats you get."),
+    faqs = [("How much does an AI chatbot cost?", "The AI assistant is included in Growth and Scale Booked-Job System plans (Growth ${P('growth')} setup plus {P('seo')} a month). AI platform or usage fees are separate and paid directly by you, usually about $20 to $100 a month depending on chat volume."),
             ("Will the chatbot make things up?", "We instruct it to answer only from the content you approve and to hand over to you when it isn’t sure. We test it with real questions before launch and review conversations afterwards."),
             ("Can it book appointments?", "Yes. It can connect to tools like Calendly, Google Calendar, Square Appointments or your own booking system."),
             ("Does it work on my current website?", "Yes. It works on WordPress, Wix, Squarespace, Shopify, Webflow and custom sites. Adding it is usually one small code snippet."),
@@ -997,12 +1003,12 @@ def svc_chatbots(ctx):
         "AI chatbots that answer your customers 24/7",
         "An AI assistant trained on your services, prices and FAQs. It replies in seconds, captures leads and books appointments, even when you’re on a job.",
         intro, included, who, faqs,
-        (f"From ${P('chatbot')} setup", "One-time setup. AI platform fees are billed to you directly, usually about $20-$100 a month."),
+        ("Part of the Booked-Job System", "Included in Growth and Scale plans. AI platform fees are billed to you directly at cost."),
         [("services/ai-automation/", "AI Automation"), ("services/web-app-development/", "Web App Development"), ("services/custom-website-design/", "Custom Website Design"), ("pricing/", "Pricing")],
         "AI chatbot development")
 
 @page("services/ai-automation/", "AI Automation Services for Small Businesses | Floruv",
-      f"We automate repetitive work with AI and tools like n8n, Zapier and Make: lead follow-up, quotes, reminders, reviews and reports. From ${CONFIG['prices']['automation']} per workflow.", priority="0.9")
+      "Missed-call text-back, instant lead follow-up, quote follow-up, review requests and reminders for home service businesses. The follow-up engine inside the Booked-Job System.", priority="0.9")
 def svc_automation(ctx):
     p = "services/ai-automation/"
     intro = f"""<h2>Most small businesses use AI. Few have it doing real work.</h2>
@@ -1029,7 +1035,7 @@ def svc_automation(ctx):
     who = [("Owners doing admin at night", "Get evenings back by automating follow-ups, quotes and reminders."),
            ("Teams living in spreadsheets", "Connect forms, sheets and inboxes so data moves by itself."),
            ("Service firms and agencies", "Standardise onboarding, reporting and client updates.")]
-    faqs = [("How much does AI automation cost?", f"A single workflow starts at ${P('automation')}. Larger multi-step systems are quoted after a short call. Tool fees (for example Zapier, Make or n8n) are separate, from free to around $100 a month for most small businesses."),
+    faqs = [("How much does AI automation cost?", "Follow-up automation is built into every Booked-Job System plan, from Launch at {P('starter')} setup plus {P('care')} a month. Tool fees (for example SMS, Zapier, Make or n8n) are separate and agreed before launch."),
             ("Which tools do you use?", "n8n, Zapier and Make for workflows, and OpenAI or Anthropic models for AI steps. We choose the simplest reliable option for your budget."),
             ("Do I need to change the software I use?", "Usually not. We connect the tools you already have. If a better option would save you money, we’ll suggest it and explain why."),
             ("What happens if an automation breaks?", "Every workflow sends an alert when a step fails. We fix issues free for 30 days, and a care plan can cover ongoing monitoring."),
@@ -1038,7 +1044,7 @@ def svc_automation(ctx):
         "AI automation for small businesses",
         "Get hours back every week. We connect your forms, inbox, CRM, calendar and spreadsheets so follow-ups, reminders and reports happen on their own.",
         intro, included, who, faqs,
-        (f"From ${P('automation')} per workflow", "Quoted in writing before we start. Tool fees are billed to you directly."),
+        ("Part of the Booked-Job System", "Missed-call, lead, quote and review follow-up included in every plan. Tool fees billed to you directly at cost."),
         [("services/ai-chatbots/", "AI Chatbots"), ("services/web-app-development/", "Web App Development"), ("services/laravel-php-development/", "Laravel & PHP Development"), ("pricing/", "Pricing")],
         "Business process automation")
 
@@ -1087,7 +1093,7 @@ def svc_laravel(ctx):
     p = "services/laravel-php-development/"
     intro = f"""<h2>Experienced PHP developers, without the agency overhead</h2>
 <p>PHP still powers a huge share of the web, from WordPress and WooCommerce to custom business systems. When yours needs a new feature, an integration or an urgent fix, you need someone who reads existing code quickly and leaves it cleaner than they found it.</p>
-<p>Our founder has completed <strong>120+ projects with a 4.9-star average from 80 client reviews</strong> on Fiverr, many of them PHP, Laravel and bug-fix work for clients in the US, UK and Europe.</p>
+<p>Our founder has completed <strong>500+ projects with a 4.9-star average from 327 client reviews</strong> on Fiverr, many of them PHP, Laravel and bug-fix work for clients in the US, UK and Europe.</p>
 <h2>What we do in Laravel and PHP</h2>
 <ul><li><strong>New Laravel applications</strong> with Livewire, Filament admin panels, queues and APIs.</li>
 <li><strong>Custom features</strong> for existing PHP sites, including marketplaces, portals and dashboards.</li>
@@ -1112,7 +1118,7 @@ def svc_laravel(ctx):
             ("Do you charge hourly or per project?", f"Both. Small tasks can be hourly from ${P('hourly')} an hour; larger work gets a written project quote before we start."),
             ("Do you work with WordPress and WooCommerce?", "Yes, including custom plugins, theme fixes and WooCommerce changes. For brand-new business websites, see our custom website design service."),
             ("What access do you need?", "Usually a staging site or a copy of the code and database. We never need more access than the task requires, and we never store passwords in shared documents."),
-            ("How quickly can you start?", "Small fixes often start the same or next business day. We reply to new messages within about an hour during our working day.")]
+            ("How quickly can you start?", "Small fixes often start the same or next business day. We reply to new messages within one business day.")]
     return service_page(ctx, p, "Laravel & PHP Development", "Laravel & PHP development",
         "Laravel and PHP development",
         "New Laravel apps, custom features for existing PHP sites, API integrations, bug fixes and upgrades, done cleanly and explained in plain English.",
@@ -1121,11 +1127,93 @@ def svc_laravel(ctx):
         [("services/web-app-development/", "Web App Development"), ("services/ai-automation/", "AI Automation"), ("services/website-redesign/", "Website Redesign"), ("work/", "Our work")],
         "PHP web development")
 
-@page("about/", "About Floruv | Web Design Studio for Local Businesses",
-      "Floruv is a remote web design studio building fast websites, local SEO and care plans for small businesses in the US and UK. Meet the studio and how we work.", priority="0.6")
+
+# ---------- PRIMARY OFFER + WHITE-LABEL LANE
+@page("services/booked-job-system/", "Booked-Job System for HVAC, Plumbing, Roofing & Electrical Firms | Floruv",
+      "Stop losing jobs to missed calls and slow follow-up. Website, Google profile, reviews, missed-call text-back, instant lead follow-up and AI assistant in one system, from $995 setup.", priority="1.0")
+def svc_booked_job(ctx):
+    p = "services/booked-job-system/"
+    intro = f"""<h2>You don’t need more marketing. You need to stop leaking the leads you already get.</h2>
+<p>Home service firms lose booked jobs in predictable places: the call nobody answered while the team was on a job, the quote nobody followed up, the Google profile with too few reviews, and the website that makes booking harder than calling a competitor. Across 70 million business calls, <strong>44% went unanswered</strong> (<a href="https://justcall.io/blog/missed-call-statistics.html" rel="noopener" target="_blank">Invoca data, via JustCall</a>), and only <strong>3% of businesses reply to a new lead within five minutes</strong> (<a href="https://neilpatel.com/marketing-stats/response-time-new-leads/" rel="noopener" target="_blank">NP Digital</a>).</p>
+<p>The <strong>Booked-Job System</strong> fixes the whole chain in one setup and one monthly plan, instead of selling you a website, a chatbot and local SEO as separate projects that never quite join up.</p>
+<h2>How it works</h2>
+<ul><li><strong>Found.</strong> Google Business Profile foundation and local pages so nearby customers find you in Maps and search.</li>
+<li><strong>Trusted.</strong> A review request system after every completed job, plus a website that shows your work, areas and prices clearly.</li>
+<li><strong>Answered.</strong> Missed-call text-back and instant form follow-up, so every lead gets a reply in seconds, even after hours.</li>
+<li><strong>Followed up.</strong> Quote follow-up sequences and an AI assistant trained on your approved services, areas and FAQs, with human handover.</li>
+<li><strong>Measured.</strong> Monthly care, monitoring and a plain-English report on calls, leads and bookings. No ranking or lead guarantees, just numbers you can judge.</li></ul>
+<p>Not sure where your leaks are? Start with a <a href="{ctx.u('free-website-audit/')}">free Lead Leak Audit</a>. We check your website, Google profile, reviews, missed calls and follow-up by hand and show you the fixes that matter most.</p>"""
+    included = [("Conversion website or landing page", "Mobile-first, click-to-call, built around quote and booking requests."),
+                ("Google Business Profile foundation", "Categories, services, areas, photos and posts set up properly."),
+                ("Review request system", "Automatic, polite review asks after completed jobs."),
+                ("Missed-call text-back", "Anyone you can’t answer gets an instant text with a booking link."),
+                ("Instant lead follow-up", "Form and chat leads answered in seconds and sent to your inbox or CRM."),
+                ("Quote follow-up", "Friendly sequences that chase open estimates so you don’t have to."),
+                ("AI assistant (Growth & Scale)", "Trained only on content you approve, with human handover."),
+                ("Monthly care & reporting", "Updates, monitoring and a report on calls, leads and bookings.")]
+    who = [("HVAC, plumbing & electrical", "Emergency and scheduled work where the fastest answer wins the job."),
+           ("Roofing & contractors", "High-value estimates that need fast, consistent quote follow-up."),
+           ("Dental, med-spa & clinics", "Appointment businesses where reviews and instant replies fill the calendar.")]
+    faqs = [("How much does the Booked-Job System cost?", f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth is ${P('growth')} setup plus ${P('seo')} a month, with founding setup at ${P('founding')} for the first five clients. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month for larger or multi-location firms. Tool or SMS usage fees are billed to you directly at cost and agreed before launch."),
+            ("Do you guarantee more jobs or rankings?", "No, and you should be careful with anyone who does. We guarantee the system is built, tested and monitored, and we report calls, leads and bookings every month so you can see exactly what it produces."),
+            ("Do I need a new website?", "Not always. If your current site converts well, Launch can start with your Google profile, reviews and follow-up. The free Lead Leak Audit tells you honestly which parts you need."),
+            ("How does missed-call text-back work with consent rules?", "We set messaging up in your accounts with the consent and registration steps your country and carrier require, and only message people who contacted you first. We confirm the exact setup for your market before launch."),
+            ("Who owns the website, data and accounts?", "You do. Website, domain, Google profile, leads and tool accounts are set up in your name. Monthly plans are month to month.")]
+    return service_page(ctx, p, "Booked-Job System", "Booked-Job System",
+        "Stop losing jobs to missed calls",
+        "For HVAC, plumbing, roofing and electrical firms: website, Google profile, reviews, missed-call text-back and instant follow-up in one system, from $995 setup.",
+        intro, included, who, faqs,
+        (f"Growth founding setup ${P('founding')}", f"For the first five clients, then ${P('growth')} setup. Plus ${P('seo')}/month. Start with a free Lead Leak Audit."),
+        [("free-website-audit/", "Free Lead Leak Audit"), ("pricing/", "Pricing"), ("services/local-seo/", "Local SEO"), ("services/ai-automation/", "AI Automation")],
+        "Lead capture and follow-up system")
+
+@page("services/white-label-development/", "White-Label Laravel, React & WordPress Development for Agencies | Floruv",
+      "White-label fulfilment for US, UK and EU agencies: Laravel, React, WordPress, landing pages and automation under your brand, NDA-friendly, starting with a fixed-price paid pilot.", priority="0.9")
+def svc_white_label(ctx):
+    p = "services/white-label-development/"
+    intro = f"""<h2>Your agency sells it. We build it. Your client never knows.</h2>
+<p>Agencies lose deals when delivery capacity runs out, and lose margin when they hire ahead of demand. Floruv is a <strong>white-label fulfilment partner</strong> for agencies in the US, UK and EU: you keep the client, the brand and the margin, we deliver the build under your name.</p>
+<h2>What we fulfil</h2>
+<ul><li><strong>Laravel & PHP:</strong> new apps, custom features, API integrations, bug fixes and upgrades.</li>
+<li><strong>React & Next.js:</strong> web apps, dashboards, portals and marketing sites.</li>
+<li><strong>WordPress:</strong> builds, redesigns, speed and security fixes, WooCommerce changes.</li>
+<li><strong>Landing pages:</strong> conversion pages for your clients’ campaigns, built fast.</li>
+<li><strong>Automation & AI:</strong> lead follow-up, missed-call text-back, review requests and AI assistants for your local-business clients.</li></ul>
+<h2>How the partnership works</h2>
+<ul><li><strong>Paid pilot first.</strong> One fixed-price pilot sprint with written scope, so you can judge quality and communication before committing.</li>
+<li><strong>NDA and no-contact.</strong> We sign your NDA, never contact your clients, and deliver unbranded updates you can forward as your own.</li>
+<li><strong>Your tools, your repo.</strong> Work happens in your GitHub, staging and project tools wherever possible.</li>
+<li><strong>Timezone overlap.</strong> Core team in Pakistan (GMT+5), so progress is usually ready when your working day starts, with same-day replies in your morning.</li></ul>
+<p>See the kind of platforms we build on our <a href="{ctx.u('work/')}">work page</a>, or read about <a href="{ctx.u('services/laravel-php-development/')}">Laravel and PHP development</a>.</p>"""
+    included = [("Fixed-price paid pilot", "One sprint, written scope and price before we start."),
+                ("NDA & non-circumvention", "Your clients stay yours. No direct contact, ever."),
+                ("Unbranded delivery", "Updates, docs and handover notes under your brand."),
+                ("Laravel & PHP", "Apps, features, integrations, fixes and upgrades."),
+                ("React & Next.js", "Web apps, dashboards and fast marketing sites."),
+                ("WordPress & landing pages", "Builds, redesigns and campaign pages."),
+                ("Automation packs", "Follow-up, reviews and AI assistants for your clients."),
+                ("Backups & rollback", "Staging-first changes that can be undone.")]
+    who = [("Web & marketing agencies", "Overflow delivery without hiring ahead of demand."),
+           ("Local SEO & GHL agencies", "Websites and follow-up systems for your local-business clients."),
+           ("Product & SaaS teams", "Extra Laravel/React capacity for roadmap features.")]
+    faqs = [("How does the paid pilot work?", "We agree one small, real piece of work with a fixed price and deadline. You review the code, communication and handover before any ongoing arrangement."),
+            ("Will you contact our clients?", "No. We work under your brand, sign your NDA, and never approach your clients directly."),
+            ("What do you charge?", "Pilot and project work is quoted fixed-price in writing. Out-of-scope tasks can be hourly from $" + P('hourly') + " an hour with a minimum block, agreed before we start."),
+            ("Whose accounts and repositories do you use?", "Yours wherever possible: your GitHub, staging, hosting and project tools. Code and documentation are handed over in full."),
+            ("How fast can you start?", "Pilots usually start within a few business days of scope agreement. Small fixes for existing partners often start the same or next business day.")]
+    return service_page(ctx, p, "White-Label Development", "For agencies",
+        "White-label development for agencies",
+        "Laravel, React, WordPress, landing pages and automation fulfilment under your brand. NDA-friendly, no client contact, starting with a fixed-price paid pilot.",
+        intro, included, who, faqs,
+        ("Start with a paid pilot", "Fixed scope, fixed price, judged on real work before any ongoing commitment."),
+        [("services/laravel-php-development/", "Laravel & PHP Development"), ("services/web-app-development/", "Web App Development"), ("work/", "Our work"), ("contact/", "Contact")],
+        "White-label web development")
+
+@page("about/", "About Floruv | Booked-Job System for Home Services",
+      "Floruv builds the Booked-Job System for high-ticket local service businesses and provides white-label development for agencies in the US, UK and EU.", priority="0.6")
 def about(ctx):
     hero, bc = page_hero(ctx, [("about/", "About")], "About Floruv", "Flow + revolution for local businesses",
-        "Floruv combines two ideas: flow, meaning websites that feel effortless to use, and revolution, meaning a better way for local businesses to win customers online.", ctas=False)
+        "Floruv combines two ideas: flow, meaning every lead moves smoothly from first call to booked job, and revolution, meaning a better way for local service businesses to win customers.", ctas=False)
     if has_photo("about"):
         ctx.og = "about"
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">{photo_figure(ctx, "about", "photo about-photo")}
@@ -1149,39 +1237,39 @@ def about(ctx):
 
 # ---------- FREE AUDIT
 AUDIT_FAQ = [
-    ("Is the website audit really free?", "Yes. There’s no cost and no obligation. We review your site and send you clear, practical recommendations."),
-    ("What does the audit check?", "Page speed, mobile experience, on-page SEO, Google Business Profile basics, calls to action and how you compare to local competitors."),
+    ("Is the Lead Leak Audit really free?", "Yes. There’s no cost and no obligation. We review your website, Google profile, reviews and lead follow-up, then send clear, practical recommendations."),
+    ("What does the audit check?", "Missed-call and follow-up gaps, page speed, mobile experience, Google Business Profile, reviews, calls to action and how you compare to local competitors."),
     ("How long does it take?", "You’ll usually receive your audit by email within two business days."),
 ]
 
-@page("free-website-audit/", "Free Website Audit for Small Businesses | Floruv",
-      "Get a free website audit for your small business: speed, mobile, SEO and conversion checks with clear, practical next steps. No cost, no obligation.", priority="0.9")
+@page("free-website-audit/", "Free Lead Leak Audit for Home Service Businesses | Floruv",
+      "Free Lead Leak Audit for HVAC, plumbing, roofing and electrical firms: website, Google profile, reviews, missed calls and lead follow-up checked by hand, with clear next steps.", priority="0.9")
 def audit(ctx):
-    bc_html, bc = breadcrumbs(ctx, [("free-website-audit/", "Free Website Audit")])
+    bc_html, bc = breadcrumbs(ctx, [("free-website-audit/", "Free Lead Leak Audit")])
     body = f'''<section class="page-hero"><div class="container">{bc_html}
 <div class="hero-grid" style="margin-top:1.5rem">
 <div class="hero-copy"><p class="eyebrow"><span class="dot"></span>Free · No obligation</p>
-<h1 style="font-size:clamp(38px,5vw,66px);line-height:1.04;letter-spacing:-.045em;margin:1.25rem 0">Get a free website audit</h1>
-<p class="lead">Find out what your website is costing you. We’ll check your site by hand and send a short, honest report with the fixes that will make the biggest difference.</p>
+<h1 style="font-size:clamp(38px,5vw,66px);line-height:1.04;letter-spacing:-.045em;margin:1.25rem 0">Get a free Lead Leak Audit</h1>
+<p class="lead">Find out where booked jobs are leaking. We’ll check your website, Google profile, reviews, missed calls and lead follow-up by hand, then send a short, honest report with the fixes that matter most.</p>
 <ul class="contact-points">
 <li>{icon('bolt')}<div><strong>Speed &amp; mobile</strong><br><span style="color:var(--body)">How fast your site loads and how it works on phones.</span></div></li>
 <li>{icon('search')}<div><strong>Google visibility</strong><br><span style="color:var(--body)">Titles, structure, local signals and indexing.</span></div></li>
-<li>{icon('phone')}<div><strong>Conversions</strong><br><span style="color:var(--body)">How easy it is for visitors to call, book or ask for a quote.</span></div></li>
+<li>{icon('phone')}<div><strong>Missed leads</strong><br><span style="color:var(--body)">Missed calls, slow replies, quote follow-up and how easy it is to book.</span></div></li>
 </ul></div>
-<div class="form-card metal" style="flex:1 1 440px;min-width:0"><h2 style="font-size:26px;margin-bottom:1.25rem">Request your free audit</h2>{form_html(ctx, 'audit')}</div>
+<div class="form-card metal" style="flex:1 1 440px;min-width:0"><h2 style="font-size:26px;margin-bottom:1.25rem">Request your free Lead Leak Audit</h2>{form_html(ctx, 'audit')}</div>
 </div></div></section>
 <section class="section section-soft"><div class="container"><div class="section-head center"><h2>Audit questions</h2></div>{faq_html(AUDIT_FAQ)}</div></section>'''
     return body, [bc, faq_schema(AUDIT_FAQ)]
 
 # ---------- CONTACT
-@page("contact/", "Contact Floruv | Web Design for Small Businesses",
-      "Contact Floruv about a new website, redesign, local SEO or care plan. Tell us about your business and we’ll reply within one business day.", priority="0.7")
+@page("contact/", "Contact Floruv | Booked-Job System & White-Label Development",
+      "Contact Floruv about the Booked-Job System for your home service business, or white-label development for your agency. We reply within one business day.", priority="0.7")
 def contact(ctx):
     bc_html, bc = breadcrumbs(ctx, [("contact/", "Contact")])
     body = f'''<section class="page-hero"><div class="container">{bc_html}
 <div class="hero-grid" style="margin-top:1.5rem;align-items:flex-start">
 <div class="hero-copy"><p class="eyebrow"><span class="dot"></span>Contact</p>
-<h1 style="font-size:clamp(38px,5vw,66px);line-height:1.04;letter-spacing:-.045em;margin:1.25rem 0">Let’s talk about your website</h1>
+<h1 style="font-size:clamp(38px,5vw,66px);line-height:1.04;letter-spacing:-.045em;margin:1.25rem 0">Let’s talk about booking more jobs</h1>
 <p class="lead">Tell us a little about your business and what you need. We’ll reply with honest advice and, if it’s a fit, a clear written quote.</p>
 <ul class="contact-points">
 <li>{icon('mail')}<div><strong>Email</strong><br><a href="mailto:{CONFIG['email']}">{CONFIG['email']}</a></div></li>
@@ -1286,8 +1374,8 @@ var bar=d.querySelector('.read-progress'),post=d.querySelector('.post-layout');i
 
 # ---------------------------------------------------------------- TRUST (real numbers from the Fiverr profile, Dec 2026)
 FIVERR_URL = "https://www.fiverr.com/s/P44E56L"
-STATS = [("4.9", "/5", "average rating from 80 client reviews"), ("120", "+", "projects delivered"),
-         ("16", "+", "countries served"), ("4.5", "+ yrs", "building websites and web apps"), ("1", " hr", "average reply time")]
+STATS = [("4.9", "/5", "average rating from 327 client reviews"), ("500", "+", "projects delivered"),
+         ("16", "+", "countries served"), ("4.5", "+ yrs", "building websites and web apps")]
 
 # Verbatim client reviews from Fiverr (trimmed only where Fiverr cuts the text). Clients shown by country to keep their privacy.
 REVIEWS = [
@@ -1337,7 +1425,7 @@ def stats_band(ctx):
     items = "".join(f'<li><strong><span>{a}</span><em>{b}</em></strong><small>{c}</small></li>' for a, b, c in STATS)
     return f'''<section class="stats-band" aria-label="Floruv in numbers"><div class="container">
 <ul class="stats-list">{items}</ul>
-<p class="stats-src">{icon('check')}Ratings and project count from our <a href="{FIVERR_URL}" rel="noopener" target="_blank">verified Fiverr profile</a> (Level 2 seller).</p>
+<p class="stats-src">{icon('check')}Ratings and project count from our <a href="{FIVERR_URL}" rel="noopener" target="_blank">verified Fiverr profile</a>.</p>
 </div></section>'''
 
 def reviews_html(ctx, limit=9):
@@ -1348,8 +1436,8 @@ def reviews_html(ctx, limit=9):
 <figcaption><span class="review-av" aria-hidden="true">{COUNTRY_CODES.get(rv['c'], rv['c'][:2].upper())}</span><span><strong>Client from {rv['c']}</strong><small>{rv['gig']} · Verified Fiverr review</small></span></figcaption></figure>''')
     return f'''<section class="section reviews-sec" id="reviews"><div class="container">
 <div class="section-head"><h2>What clients say</h2><p>Real, unedited reviews from clients we’ve worked with. Names are hidden for privacy; every review can be checked on our Fiverr profile.</p></div>
-<div class="rating-strip"><span class="big">4.9</span><span><span class="review-stars">★★★★★</span><small>72 of 80 reviews are 5 stars · 4.9 for communication, quality and value</small></span>
-<a class="btn btn-ghost" href="{FIVERR_URL}" rel="noopener" target="_blank">Read all 80 reviews {icon('arrow')}</a></div>
+<div class="rating-strip"><span class="big">4.9</span><span><span class="review-stars">★★★★★</span><small>4.9 average from 327 client reviews on Fiverr</small></span>
+<a class="btn btn-ghost" href="{FIVERR_URL}" rel="noopener" target="_blank">Read all 327 reviews {icon('arrow')}</a></div>
 <div class="review-grid m-scroll">{"".join(cards)}</div>
 </div></section>'''
 
@@ -1368,7 +1456,7 @@ def team_html(ctx, heading="The people behind Floruv", sub="A small team of deve
         return f'''<section class="section"><div class="container"><div class="founder metal">
 <div class="team-av big">{'<span>' + m["initials"] + '</span>'}</div>
 <div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Founder-led</p><h2>Hi, I’m {m["name"].split()[0]}.</h2>
-<p>I founded Floruv after 4.5+ years and 120+ projects as a full-stack developer for clients in 16+ countries. I still lead every project personally, so you get senior attention from the first call to launch day.</p>
+<p>I founded Floruv after 4.5+ years and 500+ projects as a full-stack developer for clients in 16+ countries. I still lead every project personally, so you get senior attention from the first call to launch day.</p>
 <ul class="team-tags dark">{"".join(f"<li>{t}</li>" for t in m["skills"])}</ul>
 <p style="margin-top:1.5rem"><a class="btn btn-primary" href="{ctx.u('about/')}">More about Floruv {icon('arrow')}</a></p></div></div></div></section>'''
     return f'''<section class="section" id="team"><div class="container"><div class="section-head"><h2>{heading}</h2><p>{sub}</p></div>
@@ -1380,9 +1468,9 @@ def ai_section(ctx):
              ("14%", "of small businesses have AI built into their core operations, though 76% use it", "Goldman Sachs 10,000 Small Businesses (2026)", "https://www.goldmansachs.com/community-impact/10000-small-businesses-voices/insights/ai-presents-a-major-opportunity-for-small-businesses")]
     cards = "".join(f'<li><strong>{a}</strong><p>{b}</p><a href="{u}" rel="noopener" target="_blank">{c}</a></li>' for a, b, c, u in facts)
     return f'''<section class="section ai-sec"><div class="container ai-grid">
-<div><p class="eyebrow"><span class="dot"></span>Websites + AI</p><h2>Your website should work while you’re busy</h2>
+<div><p class="eyebrow"><span class="dot"></span>The missed-lead problem</p><h2>Every unanswered lead is a job for a competitor</h2>
 <p class="lead">Most small businesses lose leads in the gap between “someone asked” and “someone answered”. We close that gap with an AI assistant on your site and automations that follow up in seconds.</p>
-<div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="{ctx.u('services/ai-chatbots/')}">See AI chatbots {icon('arrow')}</a><a class="btn btn-ghost" href="{ctx.u('services/ai-automation/')}">AI automation</a></div></div>
+<div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="{ctx.u('services/booked-job-system/')}">See the Booked-Job System {icon('arrow')}</a><a class="btn btn-ghost" href="{ctx.u('free-website-audit/')}">Free Lead Leak Audit</a></div></div>
 <ul class="ai-facts">{cards}</ul>
 </div></section>'''
 
@@ -1542,7 +1630,7 @@ def blog_post(ctx, b):
     toc = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in b["toc"])
     sources = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in b["sources"])
     rel_names = {"pricing/": "Pricing", "website-cost-calculator/": "Website cost calculator", "services/custom-website-design/": "Custom website design",
-                 "services/local-seo/": "Local SEO", "free-website-audit/": "Free website audit", "services/website-redesign/": "Website redesign"}
+                 "services/local-seo/": "Local SEO", "free-website-audit/": "Free Lead Leak Audit", "services/website-redesign/": "Website redesign"}
     rel = related(ctx, [(p, rel_names[p]) for p in b["related"]], "Related")
     date_h = "10 December 2026" if b["date"] == "2026-12-10" else b["date"]
     body = f'''<div class="read-progress" aria-hidden="true"></div><article class="post"><header class="page-hero post-hero"><div class="container">{bc_html}
@@ -1554,8 +1642,8 @@ def blog_post(ctx, b):
 <h2 id="sources">Sources</h2><ol class="sources">{sources}</ol>
 {author_box(ctx)}{rel}</div>
 <aside class="side"><nav class="card toc" aria-label="On this page"><h2>On this page</h2><ol>{toc}<li><a href="#faq">FAQs</a></li></ol></nav>
-<div class="card metal" style="margin-top:1rem"><h3>Free website audit</h3><p>Get a prioritised fix list for your own website.</p>
-<p style="margin-top:1rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free audit</a></p></div></aside></div></article>
+<div class="card metal" style="margin-top:1rem"><h3>Free Lead Leak Audit</h3><p>Get a prioritised fix list for your own website.</p>
+<p style="margin-top:1rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free Lead Leak Audit</a></p></div></aside></div></article>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>More guides</h2></div>{blog_cards(ctx, exclude=b["slug"])}</div></section>
 {cta_band(ctx)}'''
     if has_photo(b["slug"]):
@@ -1592,8 +1680,8 @@ CALC_JS = r"""
   function calc(){
     var pages = parseInt(f.pages.value, 10); out.pages.textContent = pages;
     var lines = [], base, pkg;
-    if(pages <= 5){ base = C.starter; pkg = 'Starter website'; }
-    else if(pages <= 10){ base = C.growth; pkg = 'Growth website'; }
+    if(pages <= 5){ base = C.starter; pkg = 'Launch system'; }
+    else if(pages <= 10){ base = C.growth; pkg = 'Growth system'; }
     else { base = C.growth + (pages - 10) * C.extra_page; pkg = 'Growth website + ' + (pages - 10) + ' extra pages'; }
     lines.push([pkg + ' (' + pages + ' pages)', base]);
     var total = base;
@@ -1606,8 +1694,8 @@ CALC_JS = r"""
     add(f.multi.checked, 'Second language', C.multilingual);
     if(f.gbp.checked){ if(pages > 5){ lines.push(['Google Business Profile setup', 0]); } else { add(true, 'Google Business Profile setup', C.gbp_setup); } }
     var monthly = 0, mlines = [];
-    if(f.care.checked){ monthly += C.care; mlines.push('Care plan ' + money(C.care) + '/mo'); }
-    if(f.seo.checked){ monthly += C.seo; mlines.push('Local SEO ' + money(C.seo) + '/mo'); }
+    if(f.care.checked){ monthly += C.care; mlines.push('Monthly system plan ' + money(C.care) + '/mo'); }
+    if(f.seo && f.seo.checked){ monthly += C.seo; mlines.push('Local SEO ' + money(C.seo) + '/mo'); }
     var high = Math.ceil(total * 1.15 / 10) * 10;
     tween(out.price, total);
     out.range.textContent = 'Typical quote: ' + money(total) + ' to ' + money(high) + ' one-time';
@@ -1629,7 +1717,7 @@ def calculator(ctx):
     hero, bc = page_hero(ctx, [("website-cost-calculator/", "Website Cost Calculator")], "Free tool",
         "Website cost calculator",
         "Get an instant estimate for your small business website, based on our real, published prices. No email required.", ctas=False)
-    cfg = {"starter": int(P("starter")), "growth": int(P("growth")), "care": int(P("care")), "seo": int(P("seo")), **CONFIG["addons"]}
+    cfg = {"starter": int(P("starter").replace(",", "")), "growth": int(P("growth").replace(",", "")), "care": int(P("care")), "seo": int(P("seo")), **CONFIG["addons"]}
     js = CALC_JS.replace("__CFG__", json.dumps(cfg))
     def chk(name, label, hint, checked=False):
         return f'<label class="c-opt"><input type="checkbox" name="{name}"{" checked" if checked else ""}><span><strong>{label}</strong><small>{hint}</small></span></label>'
@@ -1649,8 +1737,7 @@ def calculator(ctx):
 {chk("multi", "Second language", f"Full site in two languages: ${A('multilingual')}")}
 {chk("gbp", "Google Business Profile setup", f"Free with 6+ pages, otherwise ${A('gbp_setup')}", True)}</fieldset>
 <fieldset><legend>4. After launch (monthly, optional)</legend>
-{chk("care", "Website care plan", f"Hosting, updates, backups, edits: ${P('care')}/month", True)}
-{chk("seo", "Local SEO", f"Rank higher in Google Maps: ${P('seo')}/month")}</fieldset>
+{chk("care", "Monthly system plan", f"Care, monitoring, follow-up and reporting: from ${P('care')}/month", True)}</fieldset>
 </form>
 <aside class="calc-result metal" aria-live="polite"><p class="c-label">Your estimate</p><p class="c-price" id="c-price">$0</p>
 <p class="c-range-text" id="c-range"></p><p class="c-monthly" id="c-monthly"></p>
@@ -1661,9 +1748,9 @@ def calculator(ctx):
 <section class="section section-soft"><div class="container two-col"><div class="main prose">
 <h2>How we estimate website costs</h2>
 <p>Most of the price of a small business website comes from three things: <strong>how many pages</strong> you need, <strong>who writes the content</strong>, and <strong>which features</strong> you add. This calculator uses the same package and add-on prices we publish on our <a href="{ctx.u('pricing/')}">pricing page</a>, so the number you see is close to the quote you’ll get.</p>
-<h3>Pages</h3><p>Up to 5 pages fits our Starter package; 6-10 pages fits Growth, which also includes Google Business Profile setup and local SEO structure. Beyond 10, each extra page is ${A('extra_page')}.</p>
+<h3>Pages</h3><p>Up to 5 pages fits the Launch system; 6-10 pages fits Growth, which also includes review requests, quote follow-up, an AI assistant and local SEO. Beyond 10, each extra page is ${A('extra_page')}.</p>
 <h3>Content</h3><p>If you supply your own text and photos, there’s no extra charge. If you’d like us to write clear, search-friendly copy, it’s ${A('copy_page')} per page.</p>
-<h3>Monthly costs</h3><p>Optional. A care plan keeps your site fast and secure; local SEO helps you climb the map results. Both are month to month.</p>
+<h3>Monthly costs</h3><p>Monthly plans cover care, monitoring, follow-up and reporting: Launch $149/month, Growth $297/month, Scale $497/month. Month to month, no long contracts.</p>
 <p>Comparing quotes from other designers? Read <a href="{ctx.u('blog/small-business-website-cost/')}">how much a small business website really costs</a>.</p></div>
 <aside class="side"><div class="card"><h3>Prefer to talk it through?</h3><p>Tell us about your business and we’ll recommend the right setup, no pressure.</p><p style="margin-top:1rem"><a class="btn btn-dark" href="{ctx.u('contact/')}">Contact us</a></p></div></aside></div></section>
 <section class="section"><div class="container"><div class="section-head center"><h2>Calculator questions</h2></div>{faq_html(CALC_FAQ)}</div></section>
