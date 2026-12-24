@@ -57,7 +57,7 @@
 <label class="c-opt"><input type="checkbox" name="multi"><span><strong>Second language</strong><small>Full site in two languages: $349</small></span></label>
 <label class="c-opt"><input type="checkbox" name="gbp" checked><span><strong>Google Business Profile setup</strong><small>Free with 6+ pages, otherwise $99</small></span></label></fieldset>
 <fieldset><legend>4. After launch (monthly, optional)</legend>
-<label class="c-opt"><input type="checkbox" name="care" checked><span><strong>Monthly system plan</strong><small>Care, monitoring, follow-up and reporting: from $149/month</small></span></label></fieldset>
+<label class="c-opt"><input type="checkbox" name="care" checked><span><strong>Monthly system plan</strong><small>Care, monitoring, follow-up and reporting: Launch $149/month, Growth $297/month</small></span></label></fieldset>
 </form>
 <aside class="calc-result metal" aria-live="polite"><p class="c-label">Your estimate</p><p class="c-price" id="c-price">$0</p>
 <p class="c-range-text" id="c-range"></p><p class="c-monthly" id="c-monthly"></p>
@@ -108,7 +108,7 @@
     add(f.multi.checked, 'Second language', C.multilingual);
     if(f.gbp.checked){ if(pages > 5){ lines.push(['Google Business Profile setup', 0]); } else { add(true, 'Google Business Profile setup', C.gbp_setup); } }
     var monthly = 0, mlines = [];
-    if(f.care.checked){ monthly += C.care; mlines.push('Monthly system plan ' + money(C.care) + '/mo'); }
+    if(f.care.checked){ var mrate = pages <= 5 ? C.care : C.seo; monthly += mrate; mlines.push('Monthly system plan ' + money(mrate) + '/mo'); }
     if(f.seo && f.seo.checked){ monthly += C.seo; mlines.push('Local SEO ' + money(C.seo) + '/mo'); }
     var high = Math.ceil(total * 1.15 / 10) * 10;
     tween(out.price, total);

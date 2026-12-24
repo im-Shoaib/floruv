@@ -351,7 +351,7 @@ BLOG_POSTS = [
 
 <h2 id="found">Problems that stop people finding you</h2>
 <h3>1. One “Services” page for everything</h3>
-<p>Google ranks pages, not businesses. A single page listing ten services can’t rank well for any of them. Give each main service its own page with its own title, headline and details, like “bathroom remodel in [city]” and “kitchen remodel in [city]” are different searches with different buyers.</p>
+<p>Google ranks pages, not businesses. A single page listing ten services can’t rank well for any of them. Give each main service its own page with its own title, headline and details, like “bathroom remodel in your city” and “kitchen remodel in your city” are different searches with different buyers.</p>
 <h3>2. No pages for the areas you serve</h3>
 <p>If you cover several towns, a page for each (with genuinely local detail like nearby projects and reviews, not copy-pasted text) helps you show up beyond your own postcode.</p>
 <h3>3. Missing SEO basics</h3>

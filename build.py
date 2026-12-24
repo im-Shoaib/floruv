@@ -15,7 +15,7 @@ CONFIG = {
     "name": "Floruv",
     "email": "floruvdigital@gmail.com",
     "founder": "Shoaib Ahmad",
-    "updated": "2026-12-23",
+    "updated": "2026-12-24",
     "prices": {                                  # Booked-Job System prices shown on the site (USD)
         "starter": "995",        # Launch system setup (one-time)
         "growth": "1,295",       # Growth system setup (one-time)
@@ -24,7 +24,7 @@ CONFIG = {
         "seo": "297",            # Growth monthly: local SEO, reviews, follow-up
         "scale_monthly": "497",  # Scale monthly
         "webapp": "1,499",       # custom web app projects from
-        "hourly": "45",          # out-of-scope Laravel / PHP work, per hour
+        "hourly": "75",          # out-of-scope Laravel / PHP work, per hour
     },
     "addons": {                                  # add-on prices used on Pricing + the cost calculator (USD)
         "extra_page": 49,        # each page above 10
@@ -441,7 +441,7 @@ def page(path, title, desc, priority="0.7", noindex=False):
 # ---------- HOME
 HOME_FAQ = [
     ("How much does the Booked-Job System cost?",
-     f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth, our most popular plan, is ${P('growth')} setup plus ${P('seo')} a month. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month for larger or multi-location firms."),
+     f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth is ${P('growth')} setup plus ${P('seo')} a month. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month for larger or multi-location firms."),
     ("What exactly is the Booked-Job System?",
      "One system instead of four separate services: a conversion website or landing page, Google Business Profile foundation, review requests, missed-call text-back, instant lead and quote follow-up, an AI assistant trained on your services, and monthly care with plain-English reporting on calls, leads and bookings."),
     ("How long does it take to build a website?",
@@ -627,7 +627,7 @@ def pricing_cards(ctx, compact=False):
 <p class="price-sub">+ ${P('care')}/month</p>
 <p>For firms that need the essentials working fast: found, trusted and answering every lead.</p>{li(launch)}
 <a class="btn btn-ghost" href="{ctx.u('free-website-audit/')}">Start with a free audit</a></article>
-<article class="card price-card metal"><span class="badge">Most popular</span><p class="plan">Growth</p><p class="price">${P('growth')}<small> setup</small></p>
+<article class="card price-card metal"><span class="badge">Complete system</span><p class="plan">Growth</p><p class="price">${P('growth')}<small> setup</small></p>
 <p class="price-sub">+ ${P('seo')}/month</p>
 <p>The full Booked-Job System for home service firms that want more booked jobs every month.</p>{li(growth)}
 <a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Start with a free audit</a></article>
@@ -1000,7 +1000,7 @@ def svc_chatbots(ctx):
     who = [("Local service businesses", "Contractors, cleaners and trades who can’t answer while on a job."),
            ("Clinics, salons and studios", "Answer booking questions and fill your calendar after hours."),
            ("Online businesses", "Shops, SaaS and agencies with the same questions every day.")]
-    faqs = [("How much does an AI chatbot cost?", "The AI assistant is included in Growth and Scale Booked-Job System plans (Growth ${P('growth')} setup plus {P('seo')} a month). AI platform or usage fees are separate and paid directly by you, usually about $20 to $100 a month depending on chat volume."),
+    faqs = [("How much does an AI chatbot cost?", f"The AI assistant is included in Growth and Scale Booked-Job System plans (Growth ${P('growth')} setup plus ${P('seo')} a month). AI platform or usage fees are separate and paid directly by you, usually about $20 to $100 a month depending on chat volume."),
             ("Will the chatbot make things up?", "We instruct it to answer only from the content you approve and to hand over to you when it isn’t sure. We test it with real questions before launch and review conversations afterwards."),
             ("Can it book appointments?", "Yes. It can connect to tools like Calendly, Google Calendar, Square Appointments or your own booking system."),
             ("Does it work on my current website?", "Yes. It works on WordPress, Wix, Squarespace, Shopify, Webflow and custom sites. Adding it is usually one small code snippet."),
@@ -1041,7 +1041,7 @@ def svc_automation(ctx):
     who = [("Owners doing admin at night", "Get evenings back by automating follow-ups, quotes and reminders."),
            ("Teams living in spreadsheets", "Connect forms, sheets and inboxes so data moves by itself."),
            ("Service firms and agencies", "Standardise onboarding, reporting and client updates.")]
-    faqs = [("How much does AI automation cost?", "Follow-up automation is built into every Booked-Job System plan, from Launch at {P('starter')} setup plus {P('care')} a month. Tool fees (for example SMS, Zapier, Make or n8n) are separate and agreed before launch."),
+    faqs = [("How much does AI automation cost?", f"Follow-up automation is built into every Booked-Job System plan, from Launch at ${P('starter')} setup plus ${P('care')} a month. Tool fees (for example SMS, Zapier, Make or n8n) are separate and agreed before launch."),
             ("Which tools do you use?", "n8n, Zapier and Make for workflows, and OpenAI or Anthropic models for AI steps. We choose the simplest reliable option for your budget."),
             ("Do I need to change the software I use?", "Usually not. We connect the tools you already have. If a better option would save you money, we’ll suggest it and explain why."),
             ("What happens if an automation breaks?", "Every workflow sends an alert when a step fails. We fix issues free for 30 days, and a care plan can cover ongoing monitoring."),
@@ -1224,7 +1224,7 @@ def about(ctx):
         ctx.og = "about"
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">{photo_figure(ctx, "about", "photo about-photo")}
 <h2>Who we are</h2>
-<p>Floruv is a remote-first web design studio founded by <strong>{CONFIG['founder']}</strong>, a full-stack web developer with extensive hands-on experience of experience building custom websites and web platforms for clients around the world, from a legal careers platform in Morocco to a travel agency in Uruguay.</p>
+<p>Floruv is a remote-first web design studio founded by <strong>{CONFIG['founder']}</strong>, a full-stack web developer with extensive hands-on experience building custom websites and web platforms for clients around the world, from a legal careers platform in Morocco to a travel agency in Uruguay.</p>
 <p>Floruv brings together developers, designers, AI automation and SEO specialists under one roof, so small businesses get the expertise of an agency with the attention of a dedicated partner.</p>
 <h2>What we believe</h2>
 <ul><li><strong>Results over decoration.</strong> A beautiful website that doesn’t bring in customers isn’t doing its job.</li>
@@ -1626,7 +1626,7 @@ def blog_hub(ctx):
 def author_box(ctx):
     return f'''<aside class="author-box" aria-label="About the author"><span class="author-mark">{icon('globe')}</span><div>
 <p class="author-name">Written by {CONFIG['founder']}</p>
-<p>Founder of Floruv and a full-stack web developer with extensive hands-on experience of experience building custom websites and web platforms for clients around the world.</p>
+<p>Founder of Floruv and a full-stack web developer with extensive hands-on experience building custom websites and web platforms for clients around the world.</p>
 <p><a href="{ctx.u('about/')}">About Floruv →</a></p></div></aside>'''
 
 def blog_post(ctx, b):
@@ -1645,7 +1645,7 @@ def blog_post(ctx, b):
 <p class="eyebrow" style="margin-top:1.5rem"><span class="dot"></span>{b["category"]}</p>
 <h1>{b["title"]}</h1><p class="lead">{b["desc"]}</p>
 <p class="post-meta">By <a href="{ctx.u('about/')}">{CONFIG['founder']}</a> · Updated <time datetime="{b["date"]}">{date_h}</time> · {b["read_min"]} min read</p></div></header>
-{photo_figure(ctx, b["slug"], "photo post-photo container", eager=True, sizes="(max-width: 1100px) 100vw, 1100px")}<div class="container two-col post-layout"><div class="main prose">{fill(ctx, b["body"])}
+{photo_figure(ctx, {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design"}.get(b["slug"], b["slug"]), "photo post-photo container", eager=True, sizes="(max-width: 1100px) 100vw, 1100px")}<div class="container two-col post-layout"><div class="main prose">{fill(ctx, b["body"])}
 <h2 id="faq">Frequently asked questions</h2><div class="faq faq-left">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faqs)}</div>
 {f'<h2 id="sources">Sources</h2><ol class="sources">{sources}</ol>' if sources else ""}
 {author_box(ctx)}{rel}</div>
@@ -1659,7 +1659,7 @@ def blog_post(ctx, b):
     posting = {"@type": "BlogPosting", "headline": b["title"], "description": b["desc"], "datePublished": b["date"], "dateModified": b["date"],
                "author": {"@type": "Person", "name": CONFIG["founder"], "url": abs_url("about/")},
                "publisher": {"@id": CONFIG["site_url"] + "/#organization"}, "mainEntityOfPage": abs_url(path),
-               "image": abs_url(("assets/img/photos/" + b["slug"] + ".webp") if has_photo(b["slug"]) else "assets/img/og-image.jpg"), "articleSection": b["category"], "inLanguage": "en"}
+               "image": abs_url("assets/img/photos/" + {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design"}.get(b["slug"], b["slug"]) + ".webp") if (has_photo(b["slug"]) or b["slug"] in ("speed-to-lead-missed-call-text-back-contractors", "missed-lead-problem-home-service-companies")) else abs_url("assets/img/og-image.jpg"), "articleSection": b["category"], "inLanguage": "en"}
     return body, [bc, posting, faq_schema(faqs)]
 
 for _b in BLOG_POSTS:
@@ -1702,7 +1702,7 @@ CALC_JS = r"""
     add(f.multi.checked, 'Second language', C.multilingual);
     if(f.gbp.checked){ if(pages > 5){ lines.push(['Google Business Profile setup', 0]); } else { add(true, 'Google Business Profile setup', C.gbp_setup); } }
     var monthly = 0, mlines = [];
-    if(f.care.checked){ monthly += C.care; mlines.push('Monthly system plan ' + money(C.care) + '/mo'); }
+    if(f.care.checked){ var mrate = pages <= 5 ? C.care : C.seo; monthly += mrate; mlines.push('Monthly system plan ' + money(mrate) + '/mo'); }
     if(f.seo && f.seo.checked){ monthly += C.seo; mlines.push('Local SEO ' + money(C.seo) + '/mo'); }
     var high = Math.ceil(total * 1.15 / 10) * 10;
     tween(out.price, total);
@@ -1745,7 +1745,7 @@ def calculator(ctx):
 {chk("multi", "Second language", f"Full site in two languages: ${A('multilingual')}")}
 {chk("gbp", "Google Business Profile setup", f"Free with 6+ pages, otherwise ${A('gbp_setup')}", True)}</fieldset>
 <fieldset><legend>4. After launch (monthly, optional)</legend>
-{chk("care", "Monthly system plan", f"Care, monitoring, follow-up and reporting: from ${P('care')}/month", True)}</fieldset>
+{chk("care", "Monthly system plan", f"Care, monitoring, follow-up and reporting: Launch ${P('care')}/month, Growth ${P('seo')}/month", True)}</fieldset>
 </form>
 <aside class="calc-result metal" aria-live="polite"><p class="c-label">Your estimate</p><p class="c-price" id="c-price">$0</p>
 <p class="c-range-text" id="c-range"></p><p class="c-monthly" id="c-monthly"></p>
