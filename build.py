@@ -180,11 +180,7 @@ def service_cards(ctx, exclude=None, variant=True):
         if path == exclude:
             continue
         key = path.split("/")[1]
-        work_img = {"booked-job-system": ("work/roofing", "Roofing contractor website built by Floruv"), "white-label-development": ("work/tech-company", "Software company website built by Floruv")}.get(key)
-        if work_img:
-            img = f'<figure class="thumb svc-img"><img src="{ctx.a("img/" + work_img[0] + ".webp")}" srcset="{ctx.a("img/" + work_img[0] + "-800.webp")} 800w, {ctx.a("img/" + work_img[0] + ".webp")} 1600w" sizes="(max-width: 700px) 85vw, 25vw" alt="{work_img[1]}" width="1536" height="1024" loading="lazy" decoding="async"></figure>'
-        else:
-            img = photo_figure(ctx, key, "thumb svc-img", sizes="(max-width: 700px) 85vw, 25vw")
+        img = photo_figure(ctx, key, "thumb svc-img", sizes="(max-width: 700px) 85vw, 25vw")
         out.append(f'''<article class="card service-card svc{" svc-has-img" if img else ""}">{img}<span class="svc-num">0{i + 1}</span><div><span class="icon-tile">{icon(ic)}</span>
 <h3><a href="{ctx.u(path)}" style="color:inherit;text-decoration:none">{name}</a></h3><p>{desc}</p></div>
 <a class="card-link" href="{ctx.u(path)}" aria-label="Learn more about {name}">Learn more {icon('arrow')}</a></article>''')
@@ -656,8 +652,7 @@ def service_page(ctx, path, name, eyebrow, h1, lead, intro_html, included, who, 
     ex = SERVICE_EXTRA.get(path, {})
     faqs = faqs + ex.get("faqs", [])
     extra_html = ex["html"](ctx) if "html" in ex else ""
-    photo_map = {"booked-job-system": "plumber-hvac-website-design", "white-label-development": "laravel-php-development"}
-    hero, bc = page_hero(ctx, [("services/", "Services"), (path, name)], eyebrow, h1, lead, photo=photo_map.get(path.split("/")[1], path.split("/")[1]))
+    hero, bc = page_hero(ctx, [("services/", "Services"), (path, name)], eyebrow, h1, lead, photo=path.split("/")[1])
     body = hero + f'''
 <section class="section" style="padding-top:1rem"><div class="container two-col">
 <div class="main prose">{intro_html}</div>
@@ -1358,7 +1353,7 @@ var m=tn.nodeValue.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;var to=pa
 function fmt(v){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})}
 tn.nodeValue=m[1]+fmt(0)+m[3];function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);tn.nodeValue=m[1]+fmt(to*e)+m[3];if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
 if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){countUp(x.target);co.unobserve(x.target);}})},{threshold:.6});
-d.querySelectorAll('.work-stats strong,.price-card .price').forEach(function(e){co.observe(e)});}
+d.querySelectorAll('.work-stats strong').forEach(function(e){co.observe(e)});}
 /* rotating headline word */
 var hl=d.querySelector('.hero h1 .hl');if(hl){var words=['more customers.','more calls.','more bookings.','more reviews.'],wi=0;hl.setAttribute('aria-live','off');var h1=hl.parentElement,fit=function(){h1.style.minHeight='';var cur=hl.textContent,mx=0;words.forEach(function(w){hl.textContent=w;mx=Math.max(mx,h1.offsetHeight);});hl.textContent=cur;h1.style.minHeight=mx+'px';};fit();addEventListener('resize',fit);
 setInterval(function(){hl.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;hl.textContent=words[wi];hl.classList.remove('out');},380);},3200);}
