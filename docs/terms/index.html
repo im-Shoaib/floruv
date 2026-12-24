@@ -97,10 +97,6 @@ d.querySelectorAll('.work-stats strong,.price-card .price').forEach(function(e){
 /* rotating headline word */
 var hl=d.querySelector('.hero h1 .hl');if(hl){var words=['more customers.','more calls.','more bookings.','more reviews.'],wi=0;hl.setAttribute('aria-live','off');var h1=hl.parentElement,fit=function(){h1.style.minHeight='';var cur=hl.textContent,mx=0;words.forEach(function(w){hl.textContent=w;mx=Math.max(mx,h1.offsetHeight);});hl.textContent=cur;h1.style.minHeight=mx+'px';};fit();addEventListener('resize',fit);
 setInterval(function(){hl.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;hl.textContent=words[wi];hl.classList.remove('out');},380);},3200);}
-/* hero notification cycling */
-var toast=d.querySelector('.hero .toast');if(toast){var msgs=['New booking request received','New quote request: roof repair','New 5-star Google review','Call from your Google profile'],ti=0,tt=toast.childNodes;
-var txt=null;for(var i=0;i<tt.length;i++){if(tt[i].nodeType===3&&tt[i].nodeValue.trim()){txt=tt[i];break;}}
-if(txt)setInterval(function(){toast.classList.remove('pop');void toast.offsetWidth;ti=(ti+1)%msgs.length;txt.nodeValue=msgs[ti];toast.classList.add('pop');},3600);}
 /* pointer effects (desktop only) */
 if(fine&&!reduce){d.querySelectorAll('.card,.work-card,.price-card,.promises li,.steps li,.calc-result').forEach(function(c){c.classList.add('spot');
 c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});

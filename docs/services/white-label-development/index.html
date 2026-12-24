@@ -13,10 +13,10 @@
 <meta property="og:title" content="White-Label Laravel, React & WordPress Development for Agencies | Floruv">
 <meta property="og:description" content="White-label fulfilment for US, UK and EU agencies: Laravel, React, WordPress, landing pages and automation under your brand, NDA-friendly, starting with a fixed-price paid pilot.">
 <meta property="og:url" content="https://floruv.com/services/white-label-development/">
-<meta property="og:image" content="https://floruv.com/assets/img/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Floruv: websites that win you more customers">
+<meta property="og:image" content="https://floruv.com/assets/img/photos/laravel-php-development.webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1067">
+<meta property="og:image:alt" content="MacBook with lines of code on a developer’s desk">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="White-Label Laravel, React & WordPress Development for Agencies | Floruv">
@@ -40,10 +40,10 @@
 <button class="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
 <main id="main">
-<section class="page-hero"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../services/">Services</a></li><li aria-current="page">White-Label Development</li></ol></nav>
+<section class="page-hero has-photo"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../services/">Services</a></li><li aria-current="page">White-Label Development</li></ol></nav><div class="hero-split"><div class="hero-split-copy">
 <p class="eyebrow" style="margin-top:1.5rem"><span class="dot"></span>For agencies</p>
 <h1>White-label development for agencies</h1><p class="lead">Laravel, React, WordPress, landing pages and automation fulfilment under your brand. NDA-friendly, no client contact, starting with a fixed-price paid pilot.</p><div class="btn-row"><a class="btn btn-primary" href="../../free-website-audit/">Get a free Lead Leak Audit <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="btn btn-ghost" href="../../pricing/">See pricing</a></div></div></section>
+<a class="btn btn-ghost" href="../../pricing/">See pricing</a></div></div><figure class="photo hero-photo"><img src="../../assets/img/photos/laravel-php-development.webp" srcset="../../assets/img/photos/laravel-php-development-800.webp 800w, ../../assets/img/photos/laravel-php-development.webp 1600w" sizes="(max-width: 700px) 100vw, 50vw" alt="MacBook with lines of code on a developer’s desk" width="1536" height="1024" decoding="async" fetchpriority="high"></figure></div></div></section>
 <section class="section" style="padding-top:1rem"><div class="container two-col">
 <div class="main prose"><h2>Your agency sells it. We build it. Your client never knows.</h2>
 <p>Agencies lose deals when delivery capacity runs out, and lose margin when they hire ahead of demand. Floruv is a <strong>white-label fulfilment partner</strong> for agencies in the US, UK and EU: you keep the client, the brand and the margin, we deliver the build under your name.</p>
@@ -124,10 +124,6 @@ d.querySelectorAll('.work-stats strong,.price-card .price').forEach(function(e){
 /* rotating headline word */
 var hl=d.querySelector('.hero h1 .hl');if(hl){var words=['more customers.','more calls.','more bookings.','more reviews.'],wi=0;hl.setAttribute('aria-live','off');var h1=hl.parentElement,fit=function(){h1.style.minHeight='';var cur=hl.textContent,mx=0;words.forEach(function(w){hl.textContent=w;mx=Math.max(mx,h1.offsetHeight);});hl.textContent=cur;h1.style.minHeight=mx+'px';};fit();addEventListener('resize',fit);
 setInterval(function(){hl.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;hl.textContent=words[wi];hl.classList.remove('out');},380);},3200);}
-/* hero notification cycling */
-var toast=d.querySelector('.hero .toast');if(toast){var msgs=['New booking request received','New quote request: roof repair','New 5-star Google review','Call from your Google profile'],ti=0,tt=toast.childNodes;
-var txt=null;for(var i=0;i<tt.length;i++){if(tt[i].nodeType===3&&tt[i].nodeValue.trim()){txt=tt[i];break;}}
-if(txt)setInterval(function(){toast.classList.remove('pop');void toast.offsetWidth;ti=(ti+1)%msgs.length;txt.nodeValue=msgs[ti];toast.classList.add('pop');},3600);}
 /* pointer effects (desktop only) */
 if(fine&&!reduce){d.querySelectorAll('.card,.work-card,.price-card,.promises li,.steps li,.calc-result').forEach(function(c){c.classList.add('spot');
 c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});

@@ -18,8 +18,7 @@ CONFIG = {
     "updated": "2026-12-23",
     "prices": {                                  # Booked-Job System prices shown on the site (USD)
         "starter": "995",        # Launch system setup (one-time)
-        "growth": "1,795",       # Growth system setup (one-time)
-        "founding": "1,295",     # Growth founding setup, first 5 clients
+        "growth": "1,295",       # Growth system setup (one-time)
         "scale": "2,995",        # Scale system setup (one-time)
         "care": "149",           # Launch monthly: care, monitoring, reporting
         "seo": "297",            # Growth monthly: local SEO, reviews, follow-up
@@ -181,7 +180,11 @@ def service_cards(ctx, exclude=None, variant=True):
         if path == exclude:
             continue
         key = path.split("/")[1]
-        img = photo_figure(ctx, key, "thumb svc-img", sizes="(max-width: 700px) 85vw, 25vw")
+        work_img = {"booked-job-system": ("work/roofing", "Roofing contractor website built by Floruv"), "white-label-development": ("work/tech-company", "Software company website built by Floruv")}.get(key)
+        if work_img:
+            img = f'<figure class="thumb svc-img"><img src="{ctx.a("img/" + work_img[0] + ".webp")}" srcset="{ctx.a("img/" + work_img[0] + "-800.webp")} 800w, {ctx.a("img/" + work_img[0] + ".webp")} 1600w" sizes="(max-width: 700px) 85vw, 25vw" alt="{work_img[1]}" width="1536" height="1024" loading="lazy" decoding="async"></figure>'
+        else:
+            img = photo_figure(ctx, key, "thumb svc-img", sizes="(max-width: 700px) 85vw, 25vw")
         out.append(f'''<article class="card service-card svc{" svc-has-img" if img else ""}">{img}<span class="svc-num">0{i + 1}</span><div><span class="icon-tile">{icon(ic)}</span>
 <h3><a href="{ctx.u(path)}" style="color:inherit;text-decoration:none">{name}</a></h3><p>{desc}</p></div>
 <a class="card-link" href="{ctx.u(path)}" aria-label="Learn more about {name}">Learn more {icon('arrow')}</a></article>''')
@@ -266,7 +269,7 @@ def hero_bg(ctx):
     return f'<div class="hero-bg" aria-hidden="true"><div class="hero-mosaic">{"".join(html)}</div></div>'
 
 def home_visual(ctx):
-    toast = f'<div class="toast"><span class="tick">{icon("check")}</span>New booking request received<small>Example</small></div>'
+    toast = ''
     if has_photo("home-hero"):
         ctx.og = "home-hero"
         return f'<div class="hero-visual hero-photo-wrap">{photo_figure(ctx, "home-hero", "photo", eager=True, sizes="(max-width: 700px) 100vw, 40vw")}{toast}</div>'
@@ -274,7 +277,6 @@ def home_visual(ctx):
 <div class="mock"><div class="mock-top"><span>Bright Smile Dental</span><span class="mock-pill">Book now</span></div>
 <div class="mock-hero">Gentle dental care for the whole family.</div>
 <div class="mock-row"><span></span><span></span><span></span></div></div>
-<div class="toast"><span class="tick">{icon("check")}</span>New booking request received<small>Example</small></div>
 </div>'''
 
 def related(ctx, links, title="Related services"):
@@ -439,7 +441,7 @@ def page(path, title, desc, priority="0.7", noindex=False):
 # ---------- HOME
 HOME_FAQ = [
     ("How much does the Booked-Job System cost?",
-     f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth, our most popular plan, is ${P('growth')} setup plus ${P('seo')} a month, with a founding setup of ${P('founding')} for the first five clients. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month for larger or multi-location firms."),
+     f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth, our most popular plan, is ${P('growth')} setup plus ${P('seo')} a month. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month for larger or multi-location firms."),
     ("What exactly is the Booked-Job System?",
      "One system instead of four separate services: a conversion website or landing page, Google Business Profile foundation, review requests, missed-call text-back, instant lead and quote follow-up, an AI assistant trained on your services, and monthly care with plain-English reporting on calls, leads and bookings."),
     ("How long does it take to build a website?",
@@ -470,9 +472,8 @@ def home(ctx):
 <p class="lead">The Booked-Job System for HVAC, plumbing, roofing and electrical firms: a website that converts, a Google profile that gets found, reviews that build trust, and missed-call text-back with instant follow-up, so every lead gets an answer in seconds, day or night.</p>
 <div class="btn-row"><a class="btn btn-primary btn-lg" href="{ctx.u('free-website-audit/')}">Get my free Lead Leak Audit {icon('arrow')}</a>
 <a class="btn btn-glass btn-lg" href="{ctx.u('services/booked-job-system/')}">See how it works</a></div>
-<ul class="trust"><li>{icon('check')}4.9★ client rating on Fiverr</li><li>{icon('check')}500+ projects delivered</li><li>{icon('check')}Founding pricing for first 5 clients</li></ul>
+<ul class="trust"><li>{icon('check')}4.9★ average client rating</li><li>{icon('check')}500+ projects delivered</li><li>{icon('check')}Fixed-price setup, no hourly billing</li></ul>
 </div></div>
-<div class="toast hero-toast" aria-hidden="true"><span class="tick">{icon('check')}</span>New booking request received<small>Example</small></div>
 </section>
 
 <section class="marquee-sec" aria-label="Industries we build websites for"><p class="marquee-label">Built first for home services, proven across local trades</p>
@@ -491,7 +492,7 @@ def home(ctx):
 <h2>Where are your leads leaking?</h2>
 <p>Missed calls, slow replies, a weak Google profile and no review system quietly cost home service firms booked jobs every week. A free Lead Leak Audit shows which leaks apply to you.</p>
 <div class="score" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="score-bg"/><circle cx="60" cy="60" r="52" class="score-fg" pathLength="100"/></svg><div><strong>46</strong><span>/100</span></div></div>
-<p class="score-note">Example lead-leak score for a typical home service business</p>
+<p class="score-note">Your audit scores calls, reviews, follow-up and your Google profile</p>
 <a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Check my website free {icon('arrow')}</a></div>
 <ol class="lose-list"><li class="lose-item"><span class="lose-ic">{icon("bolt")}</span><div><h3>It’s slow on phones</h3><p>Most local searches happen on a phone. When a page takes too long, people go back and call a competitor.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> Lightweight, hand-coded pages that load fast on any connection.</span></p></div></li><li class="lose-item"><span class="lose-ic">{icon("search")}</span><div><h3>Nobody finds it on Google</h3><p>Without proper titles, service pages, schema and a Google Business Profile, you miss the “near me” searches.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> SEO-ready structure from day one, with a page for every service.</span></p></div></li><li class="lose-item"><span class="lose-ic">{icon("phone")}</span><div><h3>Visitors don’t know what to do</h3><p>No clear phone button, no quote form, no booking link, so interested visitors leave.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> Every page is designed around one action: call, book or request a quote.</span></p></div></li><li class="lose-item"><span class="lose-ic">{icon("sparkle")}</span><div><h3>It looks outdated</h3><p>An old design makes a great business look small and makes people doubt your prices.</p><p class="lose-fix">{icon("check")}<span><strong>Our fix:</strong> A modern, trustworthy design that helps you win better jobs.</span></p></div></li></ol>
 </div></section>
@@ -511,7 +512,7 @@ def home(ctx):
 {reviews_html(ctx)}
 {team_html(ctx)}
 <section class="section"><div class="container">
-<div class="section-head"><h2>Booked-Job System pricing</h2><p>One setup, one monthly plan, everything included. Founding Growth setup is $1,295 for the first five clients.</p></div>
+<div class="section-head"><h2>Booked-Job System pricing</h2><p>One setup, one monthly plan, everything included.</p></div>
 {pricing_cards(ctx, compact=True)}
 </div></section>
 
@@ -626,7 +627,7 @@ def pricing_cards(ctx, compact=False):
 <p class="price-sub">+ ${P('care')}/month</p>
 <p>For firms that need the essentials working fast: found, trusted and answering every lead.</p>{li(launch)}
 <a class="btn btn-ghost" href="{ctx.u('free-website-audit/')}">Start with a free audit</a></article>
-<article class="card price-card metal"><span class="badge">Most popular · Founding setup ${P('founding')} for first 5 clients</span><p class="plan">Growth</p><p class="price">${P('growth')}<small> setup</small></p>
+<article class="card price-card metal"><span class="badge">Most popular</span><p class="plan">Growth</p><p class="price">${P('growth')}<small> setup</small></p>
 <p class="price-sub">+ ${P('seo')}/month</p>
 <p>The full Booked-Job System for home service firms that want more booked jobs every month.</p>{li(growth)}
 <a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Start with a free audit</a></article>
@@ -655,7 +656,8 @@ def service_page(ctx, path, name, eyebrow, h1, lead, intro_html, included, who, 
     ex = SERVICE_EXTRA.get(path, {})
     faqs = faqs + ex.get("faqs", [])
     extra_html = ex["html"](ctx) if "html" in ex else ""
-    hero, bc = page_hero(ctx, [("services/", "Services"), (path, name)], eyebrow, h1, lead, photo=path.split("/")[1])
+    photo_map = {"booked-job-system": "plumber-hvac-website-design", "white-label-development": "laravel-php-development"}
+    hero, bc = page_hero(ctx, [("services/", "Services"), (path, name)], eyebrow, h1, lead, photo=photo_map.get(path.split("/")[1], path.split("/")[1]))
     body = hero + f'''
 <section class="section" style="padding-top:1rem"><div class="container two-col">
 <div class="main prose">{intro_html}</div>
@@ -903,7 +905,7 @@ def work(ctx):
         "Websites and web platforms built for clients in Australia, Europe, Japan, South America and North Africa. We keep client names private, so each project is shown by industry.", ctas=False)
     tabs = '<button type="button" class="chip is-on" data-filter="all">All projects</button>' + "".join(
         f'<button type="button" class="chip" data-filter="{k}">{v}</button>' for k, v in WORK_CATS)
-    stats = [(str(len([w for w in WORK if w["cat"] != "product"])), "client projects shown"), ("7+", "countries"), ("4.5+", "years building websites"), ("100%", "hand-coded")]
+    stats = [(str(len([w for w in WORK if w["cat"] != "product"])), "client projects shown"), ("7+", "countries"), ("500+", "projects delivered"), ("100%", "hand-coded")]
     st = "".join(f"<li><strong>{a}</strong><span>{b}</span></li>" for a, b in stats)
     body = hero + f'''<section class="section" style="padding-top:.5rem"><div class="container">
 <ul class="work-stats">{st}</ul>
@@ -926,7 +928,7 @@ c.forEach(function(k){{k.hidden=!(f==='all'||k.getAttribute('data-cat')===f);}})
 # ---------- PRICING
 PRICING_FAQ = [
     ("How much does the Booked-Job System cost?",
-     f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth is ${P('growth')} setup plus ${P('seo')} a month, with founding setup at ${P('founding')} for the first five clients. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month."),
+     f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth is ${P('growth')} setup plus ${P('seo')} a month. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month."),
     ("Are there any hidden costs?", "No. You get a written quote before we start. The only other costs are your domain name and, if you don’t take a care plan, your own hosting."),
     ("Do you require a deposit?", "Yes. We usually take 50% to begin and 50% before launch. Care plans and SEO are billed monthly."),
     ("What payment methods do you accept?", "We accept international payments by invoice. We’ll confirm the options that work best for you when we send your quote."),
@@ -937,7 +939,7 @@ PRICING_FAQ = [
       f"Booked-Job System pricing for home service businesses: Launch ${CONFIG['prices']['starter']} setup + ${CONFIG['prices']['care']}/month, Growth ${CONFIG['prices']['growth']} + ${CONFIG['prices']['seo']}/month, Scale ${CONFIG['prices']['scale']} + ${CONFIG['prices']['scale_monthly']}/month.", priority="0.9")
 def pricing(ctx):
     hero, bc = page_hero(ctx, [("pricing/", "Pricing")], "Pricing", "Booked-Job System pricing",
-        "One setup, one monthly plan, everything included: website, Google profile, reviews, missed-call text-back, instant follow-up and monthly reporting. Founding Growth setup is $1,295 for the first five clients.", ctas=False)
+        "One setup, one monthly plan, everything included: website, Google profile, reviews, missed-call text-back, instant follow-up and monthly reporting.", ctas=False)
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{pricing_cards(ctx)}
 <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="{ctx.u('services/booked-job-system/')}">See what the system includes {icon('arrow')}</a></p></div></section>
 {addons_html(ctx)}
@@ -1097,7 +1099,7 @@ def svc_laravel(ctx):
     p = "services/laravel-php-development/"
     intro = f"""<h2>Experienced PHP developers, without the agency overhead</h2>
 <p>PHP still powers a huge share of the web, from WordPress and WooCommerce to custom business systems. When yours needs a new feature, an integration or an urgent fix, you need someone who reads existing code quickly and leaves it cleaner than they found it.</p>
-<p>Our founder has completed <strong>500+ projects with a 4.9-star average from client reviews</strong> on Fiverr, many of them PHP, Laravel and bug-fix work for clients in the US, UK and Europe.</p>
+<p>Our founder has completed <strong>500+ projects with a 4.9-star average from client reviews</strong> across freelance and direct engagements, many of them PHP, Laravel and bug-fix work for clients in the US, UK and Europe.</p>
 <h2>What we do in Laravel and PHP</h2>
 <ul><li><strong>New Laravel applications</strong> with Livewire, Filament admin panels, queues and APIs.</li>
 <li><strong>Custom features</strong> for existing PHP sites, including marketplaces, portals and dashboards.</li>
@@ -1158,7 +1160,7 @@ def svc_booked_job(ctx):
     who = [("HVAC, plumbing & electrical", "Emergency and scheduled work where the fastest answer wins the job."),
            ("Roofing & contractors", "High-value estimates that need fast, consistent quote follow-up."),
            ("Dental, med-spa & clinics", "Appointment businesses where reviews and instant replies fill the calendar.")]
-    faqs = [("How much does the Booked-Job System cost?", f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth is ${P('growth')} setup plus ${P('seo')} a month, with founding setup at ${P('founding')} for the first five clients. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month for larger or multi-location firms. Tool or SMS usage fees are billed to you directly at cost and agreed before launch."),
+    faqs = [("How much does the Booked-Job System cost?", f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth is ${P('growth')} setup plus ${P('seo')} a month. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month for larger or multi-location firms. Tool or SMS usage fees are billed to you directly at cost and agreed before launch."),
             ("Do you guarantee more jobs or rankings?", "No, and you should be careful with anyone who does. We guarantee the system is built, tested and monitored, and we report calls, leads and bookings every month so you can see exactly what it produces."),
             ("Do I need a new website?", "Not always. If your current site converts well, Launch can start with your Google profile, reviews and follow-up. The free Lead Leak Audit tells you honestly which parts you need."),
             ("How does missed-call text-back work with consent rules?", "We set messaging up in your accounts with the consent and registration steps your country and carrier require, and only message people who contacted you first. We confirm the exact setup for your market before launch."),
@@ -1167,7 +1169,7 @@ def svc_booked_job(ctx):
         "Stop losing jobs to missed calls",
         "For HVAC, plumbing, roofing and electrical firms: website, Google profile, reviews, missed-call text-back and instant follow-up in one system, from $995 setup.",
         intro, included, who, faqs,
-        (f"Growth founding setup ${P('founding')}", f"For the first five clients, then ${P('growth')} setup. Plus ${P('seo')}/month. Start with a free Lead Leak Audit."),
+        (f"Growth setup ${P('growth')}", f"Plus ${P('seo')}/month. Start with a free Lead Leak Audit."),
         [("free-website-audit/", "Free Lead Leak Audit"), ("pricing/", "Pricing"), ("services/local-seo/", "Local SEO"), ("services/ai-automation/", "AI Automation")],
         "Lead capture and follow-up system")
 
@@ -1222,7 +1224,7 @@ def about(ctx):
         ctx.og = "about"
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">{photo_figure(ctx, "about", "photo about-photo")}
 <h2>Who we are</h2>
-<p>Floruv is a remote-first web design studio founded by <strong>{CONFIG['founder']}</strong>, a full-stack web developer with more than four and a half years of experience building custom websites and web platforms for clients around the world, from a legal careers platform in Morocco to a travel agency in Uruguay.</p>
+<p>Floruv is a remote-first web design studio founded by <strong>{CONFIG['founder']}</strong>, a full-stack web developer with extensive hands-on experience of experience building custom websites and web platforms for clients around the world, from a legal careers platform in Morocco to a travel agency in Uruguay.</p>
 <p>Floruv brings together developers, designers, AI automation and SEO specialists under one roof, so small businesses get the expertise of an agency with the attention of a dedicated partner.</p>
 <h2>What we believe</h2>
 <ul><li><strong>Results over decoration.</strong> A beautiful website that doesn’t bring in customers isn’t doing its job.</li>
@@ -1360,10 +1362,6 @@ d.querySelectorAll('.work-stats strong,.price-card .price').forEach(function(e){
 /* rotating headline word */
 var hl=d.querySelector('.hero h1 .hl');if(hl){var words=['more customers.','more calls.','more bookings.','more reviews.'],wi=0;hl.setAttribute('aria-live','off');var h1=hl.parentElement,fit=function(){h1.style.minHeight='';var cur=hl.textContent,mx=0;words.forEach(function(w){hl.textContent=w;mx=Math.max(mx,h1.offsetHeight);});hl.textContent=cur;h1.style.minHeight=mx+'px';};fit();addEventListener('resize',fit);
 setInterval(function(){hl.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;hl.textContent=words[wi];hl.classList.remove('out');},380);},3200);}
-/* hero notification cycling */
-var toast=d.querySelector('.hero .toast');if(toast){var msgs=['New booking request received','New quote request: roof repair','New 5-star Google review','Call from your Google profile'],ti=0,tt=toast.childNodes;
-var txt=null;for(var i=0;i<tt.length;i++){if(tt[i].nodeType===3&&tt[i].nodeValue.trim()){txt=tt[i];break;}}
-if(txt)setInterval(function(){toast.classList.remove('pop');void toast.offsetWidth;ti=(ti+1)%msgs.length;txt.nodeValue=msgs[ti];toast.classList.add('pop');},3600);}
 /* pointer effects (desktop only) */
 if(fine&&!reduce){d.querySelectorAll('.card,.work-card,.price-card,.promises li,.steps li,.calc-result').forEach(function(c){c.classList.add('spot');
 c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
@@ -1379,7 +1377,7 @@ var bar=d.querySelector('.read-progress'),post=d.querySelector('.post-layout');i
 # ---------------------------------------------------------------- TRUST (real numbers from the Fiverr profile, Dec 2026)
 FIVERR_URL = "https://www.fiverr.com/s/P44E56L"
 STATS = [("4.9", "/5", "average rating from client reviews"), ("500", "+", "projects delivered"),
-         ("16", "+", "countries served"), ("4.5", "+ yrs", "building websites and web apps")]
+         ("24/7", "", "lead capture and follow-up"), ("1", "", "system for calls, reviews and bookings")]
 
 # Verbatim client reviews from Fiverr (trimmed only where Fiverr cuts the text). Clients shown by country to keep their privacy.
 REVIEWS = [
@@ -1407,7 +1405,7 @@ REVIEWS = [
 # so nobody invented is ever presented to clients. To publish a member: replace name/role/bio/photo, set live=True.
 TEAM = [
     dict(name="Shoaib Ahmad", role="Founder & Lead Developer", initials="SA", live=True, photo=None,
-         bio="Full-stack developer with 4.5+ years building custom websites, web apps and platforms for clients in 16+ countries. Leads every project personally.",
+         bio="Full-stack developer building custom websites, web apps and platforms for freelance and direct clients. Leads every project personally.",
          skills=["Laravel", "React", "Next.js", "AI integrations"]),
     dict(name="Ayesha Malik", role="UI/UX Designer", initials="AM", live=False, photo=None,
          bio="Designs clean, conversion-focused layouts and brand systems for websites and apps.", skills=["Figma", "UI design", "Branding"]),
@@ -1429,7 +1427,7 @@ def stats_band(ctx):
     items = "".join(f'<li><strong><span>{a}</span><em>{b}</em></strong><small>{c}</small></li>' for a, b, c in STATS)
     return f'''<section class="stats-band" aria-label="Floruv in numbers"><div class="container">
 <ul class="stats-list">{items}</ul>
-<p class="stats-src">{icon('check')}Ratings and project count from our <a href="{FIVERR_URL}" rel="noopener" target="_blank">verified Fiverr profile</a>.</p>
+<p class="stats-src">{icon('check')}Client rating from published client reviews. Project count covers freelance and direct client work.</p>
 </div></section>'''
 
 def reviews_html(ctx, limit=9):
@@ -1437,11 +1435,10 @@ def reviews_html(ctx, limit=9):
     for rv in REVIEWS[:limit]:
         cards.append(f'''<figure class="review"><div class="review-top"><span class="review-stars" aria-label="{rv['r']} out of 5 stars">{stars(rv['r'])}</span><span class="review-score">{rv['r']}</span></div>
 <blockquote><p>“{rv['t']}”</p></blockquote>
-<figcaption><span class="review-av" aria-hidden="true">{COUNTRY_CODES.get(rv['c'], rv['c'][:2].upper())}</span><span><strong>Client from {rv['c']}</strong><small>{rv['gig']} · Verified Fiverr review</small></span></figcaption></figure>''')
+<figcaption><span class="review-av" aria-hidden="true">“</span><span><strong>Client from {rv['c']}</strong><small>{rv['gig']}</small></span></figcaption></figure>''')
     return f'''<section class="section reviews-sec" id="reviews"><div class="container">
-<div class="section-head"><h2>What clients say</h2><p>Real, unedited reviews from clients we’ve worked with. Names are hidden for privacy; every review can be checked on our Fiverr profile.</p></div>
-<div class="rating-strip"><span class="big">4.9</span><span><span class="review-stars">★★★★★</span><small>4.9 average rating from client reviews on Fiverr</small></span>
-<a class="btn btn-ghost" href="{FIVERR_URL}" rel="noopener" target="_blank">Read client reviews on Fiverr {icon('arrow')}</a></div>
+<div class="section-head"><h2>What clients say</h2><p>Real words from clients we have worked with, shown by country to protect their privacy.</p></div>
+<div class="rating-strip"><span class="big">4.9</span><span><span class="review-stars">★★★★★</span><small>4.9 average rating from client reviews</small></span></div>
 <div class="review-grid m-scroll">{"".join(cards)}</div>
 </div></section>'''
 
@@ -1460,7 +1457,7 @@ def team_html(ctx, heading="The people behind Floruv", sub="A small team of deve
         return f'''<section class="section"><div class="container"><div class="founder metal">
 <div class="team-av big">{'<span>' + m["initials"] + '</span>'}</div>
 <div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Founder-led</p><h2>Hi, I’m {m["name"].split()[0]}.</h2>
-<p>I founded Floruv after 4.5+ years and 500+ projects as a full-stack developer for clients in 16+ countries. I still lead every project personally, so you get senior attention from the first call to launch day.</p>
+<p>I founded Floruv after 500+ projects as a full-stack developer for clients across freelance and direct engagements. I still lead every project personally, so you get senior attention from the first call to launch day.</p>
 <ul class="team-tags dark">{"".join(f"<li>{t}</li>" for t in m["skills"])}</ul>
 <p style="margin-top:1.5rem"><a class="btn btn-primary" href="{ctx.u('about/')}">More about Floruv {icon('arrow')}</a></p></div></div></div></section>'''
     return f'''<section class="section" id="team"><div class="container"><div class="section-head"><h2>{heading}</h2><p>{sub}</p></div>
@@ -1533,6 +1530,9 @@ BLOG_COVER = {"small-business-website-cost": ("chart", "Cost guide", "2026 price
               "missed-lead-problem-home-service-companies": ("phone", "The missed-lead", "problem, explained")}
 
 def blog_cover(ctx, slug):
+    cover_map = {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design"}
+    if slug in cover_map:
+        return photo_figure(ctx, cover_map[slug], "thumb", sizes="(max-width: 700px) 90vw, 33vw")
     if has_photo(slug):
         return photo_figure(ctx, slug, "thumb", sizes="(max-width: 700px) 90vw, 33vw")
     ic, a, b = BLOG_COVER.get(slug, ("layers", "Guide", ""))
@@ -1626,7 +1626,7 @@ def blog_hub(ctx):
 def author_box(ctx):
     return f'''<aside class="author-box" aria-label="About the author"><span class="author-mark">{icon('globe')}</span><div>
 <p class="author-name">Written by {CONFIG['founder']}</p>
-<p>Founder of Floruv and a full-stack web developer with more than four and a half years of experience building custom websites and web platforms for clients around the world.</p>
+<p>Founder of Floruv and a full-stack web developer with extensive hands-on experience of experience building custom websites and web platforms for clients around the world.</p>
 <p><a href="{ctx.u('about/')}">About Floruv →</a></p></div></aside>'''
 
 def blog_post(ctx, b):

@@ -70,12 +70,12 @@ BLOG_POSTS = [
 <thead><tr><th scope="col">Plan</th><th scope="col">Setup</th><th scope="col">Monthly</th><th scope="col">Best for</th></tr></thead>
 <tbody>
 <tr><td><strong>Launch</strong></td><td>$995</td><td>$149/mo</td><td>Fixing the biggest leak first: follow-up basics on an existing presence</td></tr>
-<tr><td><strong>Growth</strong></td><td>$1,795 (founding setup $1,295 for the first 5 Growth clients)</td><td>$297/mo</td><td>The full 5-part system for a growing company</td></tr>
+<tr><td><strong>Growth</strong></td><td>$1,295</td><td>$297/mo</td><td>The full 5-part system for a growing company</td></tr>
 <tr><td><strong>Scale</strong></td><td>$2,995</td><td>$497/mo</td><td>Larger operations, more locations, trades or volume</td></tr>
 </tbody></table></div>
 <p>Full inclusions for each plan are on our <a href="{PRICING}">pricing page</a>. A few cost notes that apply whoever you hire: business texting in the US involves A2P 10DLC brand and campaign registration through your messaging provider, with small registration and carrier fees passed through by that provider; third-party tool subscriptions, where needed, should be transparent and ideally on your own accounts; and ad spend, if you run ads, is separate from any follow-up system.</p>
 <p>For agencies reading this: the same build capacity is available under your brand through our <a href="{WHITE}">white-label development service</a> — Laravel, React, WordPress, landing pages and automation, under NDA, with no direct contact with your clients.</p>
-<p>Our track record: a 4.9 rating and 500+ completed projects on Fiverr.</p>
+<p>Our track record: a 4.9 client rating and 500+ completed projects across freelance and direct client work.</p>
 
 <h2 id="cannot-do">What a system like this cannot do</h2>
 <p>Honesty about limits matters more than a sales pitch, so here they are plainly.</p>
@@ -100,14 +100,14 @@ BLOG_POSTS = [
 <p>Score each area honestly, then fix the worst leak first — it is usually cheaper and faster than buying more leads. If you’d rather have us run this check for you, our <a href="{AUDIT}">Free Lead Leak Audit</a> covers call handling, form response, Google presence, reviews and website conversion, and shows the top fixes in priority order. If your follow-up is already tight, we’ll tell you.</p>
 
 <h2 id="start-audit">Start with the audit</h2>
-<p>Before buying anything — from us or anyone — find out where your leads actually leak. Get the <a href="{AUDIT}">Free Lead Leak Audit</a>, see the <a href="{BOOKED}">Booked-Job System</a> in detail, or compare plans on the <a href="{PRICING}">pricing page</a>. Floruv: 4.9 rating, 500+ projects completed on Fiverr.</p>
+<p>Before buying anything — from us or anyone — find out where your leads actually leak. Get the <a href="{AUDIT}">Free Lead Leak Audit</a>, see the <a href="{BOOKED}">Booked-Job System</a> in detail, or compare plans on the <a href="{PRICING}">pricing page</a>. Floruv: 4.9 client rating, 500+ projects completed.</p>
 """,
         faqs=[("What is missed-call text-back?", "Missed-call text-back automatically sends a text message to a caller whose call you missed, so the conversation can continue by text instead of ending at voicemail. In the US it requires documented consent handling, a working opt-out on every message, and A2P 10DLC registration for business messaging so carriers deliver your texts reliably."),
               ("How fast should a contractor respond to a new lead?", "As fast as operationally possible: an automated acknowledgement immediately, and a human response within your stated business hours. The goal is minutes, not hours — in the Harvard Business Review study cited above, firms contacting a web lead within an hour were nearly seven times as likely to qualify it as firms that waited an hour longer, though that 2011 cross-industry finding is directional evidence, not a guarantee for any one business."),
               ("Do I need a new website to fix missed leads?", "Not necessarily. Missed-call text-back, instant alerts and follow-up sequences can be added to many existing websites. A new or rebuilt site helps when the pages themselves aren’t turning visitors into calls and enquiries. An audit tells you which problem you actually have, so you don’t pay to fix the wrong one."),
               ("Can an AI assistant book jobs for my company?", "It can capture job details, ask qualification questions you have approved, and book a visit or request a callback according to rules you set — with honest disclosure that it is an assistant and a fast handoff to a human for emergencies or anything outside those rules. It should support your team, not replace their judgement."),
               ("Will a follow-up system guarantee more booked jobs?", "No — and be cautious of anyone who guarantees that. A follow-up system is designed to remove response-time leaks so more of the enquiries you already receive turn into conversations. Demand, pricing, capacity and closing remain your business’s strengths to bring."),
-              ("What does the Booked-Job System cost?", "Launch is $995 setup + $149/mo, Growth is $1,795 setup + $297/mo (founding setup $1,295 for the first five Growth clients), and Scale is $2,995 setup + $497/mo. See our <a href=\"{PRICING}\">pricing page</a> for what each plan includes.")],
+              ("What does the Booked-Job System cost?", "Launch is $995 setup + $149/mo, Growth is $1,295 setup + $297/mo, and Scale is $2,995 setup + $497/mo. See our <a href=\"{PRICING}\">pricing page</a> for what each plan includes.")],
         sources=[("CallRail — “From conversations to conversions: How small businesses can market smarter” (January 2025), via Business Wire", "https://business.theeveningleader.com/theeveningleader/article/bizwire-2025-1-15-callrail-releases-report-benchmarking-marketing-efforts-for-small-businesses"),
                  ("Oldroyd, McElheran & Elkington — “The Short Life of Online Sales Leads,” Harvard Business Review (March 2011)", "https://hbr.org/2011/03/the-short-life-of-online-sales-leads"),
                  ("A2P 10DLC registration and SMS consent overview for service businesses (general information, not legal advice)", "https://lumenmarketing.co/blog/sms-marketing-for-service-businesses")],
@@ -168,8 +168,8 @@ BLOG_POSTS = [
 
 <h2 id="diy">DIY or done-for-you?</h2>
 <p>You can assemble this yourself from individual tools: a texting platform, form notifications, a CRM, review software. The tools are the easy part. The work is in the setup — consent and A2P registration, message templates, qualification rules, calendar and CRM connections, testing every path so nothing silently fails, and maintaining it as your services and seasons change.</p>
-<p>That’s the gap Floruv fills. Our Booked-Job / Missed-Lead System combines a conversion-focused website, Google Business Profile and review flow, missed-call text-back, instant follow-up, quote follow-up and an AI assistant for after-hours enquiries — set up for a fixed price and managed monthly. Launch is $995 setup + $149/mo, Growth is $1,795 + $297/mo (founding setup $1,295 for our first five Growth clients), and Scale is $2,995 + $497/mo. Full details are on our <a href="{PRICING}">pricing page</a>.</p>
-<p>Our background: a 4.9 client rating and 500+ completed projects on Fiverr. We’re a Pakistan-based team serving clients in the US, UK and EU, and we’d rather show you exactly where your leads leak than ask you to take our word for it.</p>
+<p>That’s the gap Floruv fills. Our Booked-Job / Missed-Lead System combines a conversion-focused website, Google Business Profile and review flow, missed-call text-back, instant follow-up, quote follow-up and an AI assistant for after-hours enquiries — set up for a fixed price and managed monthly. Launch is $995 setup + $149/mo, Growth is $1,295 + $297/mo, and Scale is $2,995 + $497/mo. Full details are on our <a href="{PRICING}">pricing page</a>.</p>
+<p>Our background: a 4.9 client rating and 500+ completed projects across freelance and direct client work. We’re a Pakistan-based team serving clients in the US, UK and EU, and we’d rather show you exactly where your leads leak than ask you to take our word for it.</p>
 
 <h2 id="audit">Start with the audit</h2>
 <p>Before buying anything — from us or anyone — find out where your leads actually leak. Our <a href="{AUDIT}">Free Lead Leak Audit</a> checks your call handling, form response, Google presence, reviews and website conversion, and shows you the top fixes in priority order. If your follow-up is already tight, we’ll tell you. If it isn’t, you’ll know exactly what to fix first.</p>
@@ -179,7 +179,7 @@ BLOG_POSTS = [
               ("Do I need a new website to fix missed leads?", "Not necessarily. Text-back, instant alerts and follow-up sequences can be added to many existing websites. A new or rebuilt site helps when the pages themselves aren’t converting visitors into calls and enquiries — an audit will tell you which problem you actually have."),
               ("Can an AI assistant book jobs for my company?", "It can capture job details, ask qualification questions you’ve approved, and book a visit or request a callback according to rules you set — with honest disclosure that it’s an assistant and a handoff to a human for anything outside those rules, including emergencies."),
               ("Will a follow-up system guarantee more booked jobs?", "No — and be cautious of anyone who guarantees that. A follow-up system removes response-time leaks so more of the enquiries you already receive turn into conversations. Demand, pricing and closing remain your business’s strengths to bring."),
-              ("What does the Booked-Job System cost?", "Launch is $995 setup + $149/mo, Growth is $1,795 setup + $297/mo (founding setup $1,295 for the first five Growth clients), and Scale is $2,995 setup + $497/mo. See our <a href=\"{PRICING}\">pricing page</a> for what’s included in each plan.")],
+              ("What does the Booked-Job System cost?", "Launch is $995 setup + $149/mo, Growth is $1,295 setup + $297/mo, and Scale is $2,995 setup + $497/mo. See our <a href=\"{PRICING}\">pricing page</a> for what’s included in each plan.")],
         sources=[],
         related=["services/booked-job-system/", "pricing/", "free-website-audit/"],
     ),
