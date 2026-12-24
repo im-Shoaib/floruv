@@ -1404,7 +1404,7 @@ REVIEWS = [
 # Team. Only members with live=True appear on the live site (docs/). Drafts show in the local preview only,
 # so nobody invented is ever presented to clients. To publish a member: replace name/role/bio/photo, set live=True.
 TEAM = [
-    dict(name="Shoaib Ahmad", role="Founder & Lead Developer", initials="SA", live=True, photo=None,
+    dict(name="Shoaib Ahmad", role="Founder & Lead Developer", initials="SA", live=True, photo="shoaib.webp",
          bio="Full-stack developer building custom websites, web apps and platforms for freelance and direct clients. Leads every project personally.",
          skills=["Laravel", "React", "Next.js", "AI integrations"]),
     dict(name="Ayesha Malik", role="UI/UX Designer", initials="AM", live=False, photo=None,
@@ -1455,7 +1455,7 @@ def team_html(ctx, heading="The people behind Floruv", sub="A small team of deve
     if len(members) == 1:
         m = members[0]
         return f'''<section class="section"><div class="container"><div class="founder metal">
-<div class="team-av big">{'<span>' + m["initials"] + '</span>'}</div>
+<div class="team-av big">{f'<img src="{ctx.a("img/team/" + m["photo"])}" alt="{m["name"]}, founder of Floruv" width="640" height="640" loading="lazy">' if m.get("photo") else '<span>' + m["initials"] + '</span>'}</div>
 <div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Founder-led</p><h2>Hi, I’m {m["name"].split()[0]}.</h2>
 <p>I founded Floruv after 500+ projects as a full-stack developer for clients across freelance and direct engagements. I still lead every project personally, so you get senior attention from the first call to launch day.</p>
 <ul class="team-tags dark">{"".join(f"<li>{t}</li>" for t in m["skills"])}</ul>
@@ -1624,7 +1624,7 @@ def blog_hub(ctx):
     return body, [bc, {"@type": "Blog", "name": "Floruv Guides", "url": abs_url("blog/"), "publisher": {"@id": CONFIG["site_url"] + "/#organization"}}]
 
 def author_box(ctx):
-    return f'''<aside class="author-box" aria-label="About the author"><span class="author-mark">{icon('globe')}</span><div>
+    return f'''<aside class="author-box" aria-label="About the author"><span class="author-mark"><img src="{ctx.a('img/team/shoaib.webp')}" alt="{CONFIG['founder']}" width="640" height="640" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></span><div>
 <p class="author-name">Written by {CONFIG['founder']}</p>
 <p>Founder of Floruv and a full-stack web developer with extensive hands-on experience building custom websites and web platforms for clients around the world.</p>
 <p><a href="{ctx.u('about/')}">About Floruv →</a></p></div></aside>'''
