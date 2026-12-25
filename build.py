@@ -181,7 +181,7 @@ def service_cards(ctx, exclude=None, variant=True):
             continue
         key = path.split("/")[1]
         img = photo_figure(ctx, key, "thumb svc-img", sizes="(max-width: 700px) 85vw, 25vw")
-        out.append(f'''<article class="card service-card svc{" svc-has-img" if img else ""}">{img}<span class="svc-num">0{i + 1}</span><div><span class="icon-tile">{icon(ic)}</span>
+        out.append(f'''<article class="card service-card svc{" svc-has-img" if img else ""}">{img}<span class="svc-num">{i + 1:02d}</span><div><span class="icon-tile">{icon(ic)}</span>
 <h3><a href="{ctx.u(path)}" style="color:inherit;text-decoration:none">{name}</a></h3><p>{desc}</p></div>
 <a class="card-link" href="{ctx.u(path)}" aria-label="Learn more about {name}">Learn more {icon('arrow')}</a></article>''')
         i += 1
