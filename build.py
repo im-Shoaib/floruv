@@ -1231,7 +1231,7 @@ def about(ctx):
 </div><aside class="side"><div class="card metal"><span class="icon-tile">{icon('globe')}</span><h3>Work with Floruv</h3><p>Tell us about your business and we’ll suggest the best next step, no pressure.</p>
 <p style="margin-top:1.25rem"><a class="btn btn-primary" href="{ctx.u('contact/')}">Contact us</a></p></div></aside></div></section>
 {stats_band(ctx)}
-{team_html(ctx, "Meet the team")}
+{team_html(ctx, "Meet the team", show_more=False)}
 {reviews_html(ctx, 6)}
 {cta_band(ctx)}'''
     return body, [bc, {"@type": "AboutPage", "name": "About Floruv", "url": abs_url("about/")}]
@@ -1347,13 +1347,6 @@ if(narrow)[].push.apply(els,d.querySelectorAll('.m-scroll'));
 var seen=new Map();els.forEach(function(e){var p=e.parentElement,i=seen.get(p)||0;seen.set(p,i+1);e.style.setProperty('--rd',Math.min(i,6)*70+'ms');e.classList.add('rv');});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('rv','in');t.style.removeProperty('--rd');},900+(parseInt(t.style.getPropertyValue('--rd'))||0));}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
 els.forEach(function(e){io.observe(e)});}else{els.forEach(function(e){e.classList.add('in')})}
-/* count up numbers */
-function countUp(el){var tn=null,w=d.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode()){if(/\d/.test(w.currentNode.nodeValue)){tn=w.currentNode;break;}}if(!tn)return;
-var m=tn.nodeValue.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;var to=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,t0=null,dur=1100;
-function fmt(v){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})}
-tn.nodeValue=m[1]+fmt(0)+m[3];function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);tn.nodeValue=m[1]+fmt(to*e)+m[3];if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
-if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){countUp(x.target);co.unobserve(x.target);}})},{threshold:.6});
-d.querySelectorAll('.work-stats strong').forEach(function(e){co.observe(e)});}
 /* rotating headline word */
 var hl=d.querySelector('.hero h1 .hl');if(hl){var words=['more customers.','more calls.','more bookings.','more reviews.'],wi=0;hl.setAttribute('aria-live','off');var h1=hl.parentElement,fit=function(){h1.style.minHeight='';var cur=hl.textContent,mx=0;words.forEach(function(w){hl.textContent=w;mx=Math.max(mx,h1.offsetHeight);});hl.textContent=cur;h1.style.minHeight=mx+'px';};fit();addEventListener('resize',fit);
 setInterval(function(){hl.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;hl.textContent=words[wi];hl.classList.remove('out');},380);},3200);}
@@ -1440,7 +1433,7 @@ def reviews_html(ctx, limit=9):
 def team_members(ctx):
     return [m for m in TEAM if m["live"] or ctx.preview]
 
-def team_html(ctx, heading="The people behind Floruv", sub="A small team of developers, designers and specialists. You always talk to the people doing the work."):
+def team_html(ctx, heading="The people behind Floruv", sub="A small team of developers, designers and specialists. You always talk to the people doing the work.", show_more=True):
     members = team_members(ctx)
     def card(m):
         av = f'<img src="{ctx.a("img/team/" + m["photo"])}" alt="{m["name"]}" width="160" height="160" loading="lazy">' if m.get("photo") else f'<span>{m["initials"]}</span>'
@@ -1449,12 +1442,13 @@ def team_html(ctx, heading="The people behind Floruv", sub="A small team of deve
         return f'''<article class="team-card{" draft" if not m["live"] else ""}">{draft}<div class="team-av">{av}</div><h3>{m["name"]}</h3><p class="team-role">{m["role"]}</p><p>{m["bio"]}</p><ul class="team-tags">{tags}</ul></article>'''
     if len(members) == 1:
         m = members[0]
+        more_btn = f'<p style="margin-top:1.5rem"><a class="btn btn-primary" href="{ctx.u("about/")}">More about Floruv {icon("arrow")}</a></p>' if show_more else ''
         return f'''<section class="section"><div class="container"><div class="founder metal">
 <div class="team-av big">{f'<img src="{ctx.a("img/team/" + m["photo"])}" alt="{m["name"]}, founder of Floruv" width="640" height="640" loading="lazy">' if m.get("photo") else '<span>' + m["initials"] + '</span>'}</div>
 <div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Founder-led</p><h2>Hi, I’m {m["name"].split()[0]}.</h2>
 <p>I founded Floruv after 500+ projects as a full-stack developer for clients across freelance and direct engagements. I still lead every project personally, so you get senior attention from the first call to launch day.</p>
 <ul class="team-tags dark">{"".join(f"<li>{t}</li>" for t in m["skills"])}</ul>
-<p style="margin-top:1.5rem"><a class="btn btn-primary" href="{ctx.u('about/')}">More about Floruv {icon('arrow')}</a></p></div></div></div></section>'''
+{more_btn}</div></div></div></section>'''
     return f'''<section class="section" id="team"><div class="container"><div class="section-head"><h2>{heading}</h2><p>{sub}</p></div>
 <div class="team-grid m-scroll">{"".join(card(m) for m in members)}</div></div></section>'''
 
