@@ -510,6 +510,7 @@ def home(ctx):
 <section class="section"><div class="container">
 <div class="section-head"><h2>Booked-Job System pricing</h2><p>One setup, one monthly plan, everything included.</p></div>
 {pricing_cards(ctx, compact=True)}
+<p style="margin-top:1.5rem"><a class="btn btn-ghost" href="{ctx.u('pricing/')}">See full pricing {icon('arrow')}</a></p>
 </div></section>
 
 {promises_html(ctx)}
@@ -664,7 +665,7 @@ def service_page(ctx, path, name, eyebrow, h1, lead, intro_html, included, who, 
 <section class="section"><div class="container"><div class="section-head"><h2>Who it’s for</h2></div>
 <div class="grid g-3">{"".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in who)}</div>
 {related(ctx, related_links)}
-{guide_links(ctx, ex.get("guides", ["small-business-website-cost", "website-not-getting-leads"]))}</div></section>
+{guide_links(ctx, ex.get("guides", ["missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors"]))}</div></section>
 {extra_html}
 <section class="section section-soft"><div class="container"><div class="section-head center"><h2>{name}: frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
 {cta_band(ctx)}'''
@@ -854,7 +855,8 @@ def industry_page(ctx, d):
     x = INDUSTRY_EXTRA[d["slug"]]
     faqs = [(q, fill(ctx, a)) for q, a in d["faqs"] + x["faqs"]]
     hero, bc = page_hero(ctx, [("industries/", "Industries"), (path, d["label"])], "Industry websites", d["h1"], d["lead"], photo=d["slug"])
-    others = [o for o in INDUSTRY_DATA if o["slug"] != d["slug"]][:6]
+    _idx = [o["slug"] for o in INDUSTRY_DATA].index(d["slug"])
+    others = [INDUSTRY_DATA[(_idx + k) % len(INDUSTRY_DATA)] for k in range(1, 7)]
     short = d["h1"].replace(" website design", "").replace(" design", "")
     asks = "".join(f'<li><span class="num">{i + 1:02d}</span><p>{a}</p></li>' for i, a in enumerate(x["asks"]))
     pages_list = "".join(f'<li>{icon("check")}<span>{p}</span></li>' for p in x["pages"])
@@ -880,7 +882,7 @@ def industry_page(ctx, d):
 <div class="grid g-3 m-scroll">{mistakes}</div></div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>Our services for {d["label"].lower()}</h2></div>{service_cards(ctx)}
 {related(ctx, [("industries/" + o["slug"] + "/", o["label"]) for o in others] + [("industries/", "All industries")], "Other industries we build for")}
-{guide_links(ctx, ["small-business-website-cost", "website-not-getting-leads", "website-vs-google-business-profile"])}</div></section>
+{guide_links(ctx, ["missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors", "website-not-getting-leads"])}</div></section>
 <section class="section"><div class="container"><div class="section-head center"><h2>{d["h1"]}: frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
 {cta_band(ctx)}'''
     svc = {"@type": "Service", "name": d["h1"], "serviceType": "Web design", "provider": {"@id": CONFIG["site_url"] + "/#organization"},
@@ -1589,17 +1591,17 @@ SERVICE_EXTRA = {
         ("How do I know if I need a redesign or just fixes?", "If the site is reasonably modern and fast, targeted fixes may be enough. If it’s slow, hard to update or more than five or six years old, a redesign is usually more cost-effective. A free audit will tell you."),
         ("Will my website be offline during the redesign?", "No. We build the new site on a private staging link and switch over in minutes once you approve it."),
         ("Can you redesign a website someone else built?", "Yes. Most of our redesigns are sites built by someone else, on WordPress, Wix, Squarespace or custom code.")],
-        guides=["website-not-getting-leads", "small-business-website-cost"]),
+        guides=["missed-lead-problem-home-service-companies", "small-business-website-cost"]),
     "services/local-seo/": dict(html=_seo_extra, faqs=[
         ("Does local SEO help with ChatGPT and Google AI results?", "Yes. AI tools rely on the same signals: accurate business details, reviews and clear service pages. So good local SEO improves your chances there too."),
         ("Do I need a website for local SEO?", "You can rank in Google Maps with a profile alone, but a website with service and area pages lets you compete for far more searches. See our guide: website vs Google Business Profile."),
         ("What reports will I get?", "A plain-English monthly report: what we did, where you rank for your main keywords, and calls, clicks and direction requests from your Google profile.")],
-        guides=["website-vs-google-business-profile", "website-not-getting-leads"]),
+        guides=["website-vs-google-business-profile", "missed-lead-problem-home-service-companies"]),
     "services/website-maintenance/": dict(html=_care_extra, faqs=[
         ("What happens if my website gets hacked?", "With a care plan, we clean it up and restore a working backup. Regular updates and monitoring make it much less likely in the first place."),
         ("Do unused edit hours roll over?", "Small edit time is per month and doesn’t roll over, which keeps the plan price low. Bigger changes are quoted separately up front."),
         ("Can I upgrade or downgrade my plan?", "Yes, anytime. Plans are month to month.")],
-        guides=["small-business-website-cost", "website-not-getting-leads"]),
+        guides=["small-business-website-cost", "missed-lead-problem-home-service-companies"]),
 }
 
 # ---------- BLOG
