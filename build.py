@@ -236,7 +236,7 @@ def page_hero(ctx, trail, eyebrow, h1, lead, ctas=True, photo=None):
     return html, bc_schema
 
 PHOTO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "assets", "img", "photos")
-PHOTO_ALIAS = {"conversion-landing-pages": "small-business-website-cost"}  # temporary: owner-supplied card image pending
+PHOTO_ALIAS = {}
 
 def has_photo(key):
     key = PHOTO_ALIAS.get(key, key)
