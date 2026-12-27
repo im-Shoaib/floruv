@@ -15,7 +15,7 @@ CONFIG = {
     "name": "Floruv",
     "email": "floruvdigital@gmail.com",
     "founder": "Shoaib Ahmad",
-    "updated": "2026-12-24",
+    "updated": "2026-12-27",
     "prices": {                                  # Booked-Job System prices shown on the site (USD)
         "starter": "995",        # Launch system setup (one-time)
         "growth": "1,295",       # Growth system setup (one-time)
@@ -843,7 +843,7 @@ def industries_hub(ctx):
     hero, bc = page_hero(ctx, [("industries/", "Industries")], "Industries",
         "Website design for local businesses in every industry",
         "Every industry wins customers differently. We build websites around the searches, questions and decisions that matter in yours.")
-    cards = "".join(f'''<article class="card service-card{" has-thumb" if has_photo(d["slug"]) else ""}">{photo_figure(ctx, d["slug"], "thumb", sizes="(max-width: 700px) 90vw, 25vw")}<div><span class="icon-tile">{icon(d["icon"])}</span><h3><a href="{ctx.u("industries/" + d["slug"] + "/")}" style="color:inherit;text-decoration:none">{d["label"]}</a></h3>
+    cards = "".join(f'''<article class="card service-card{" has-thumb" if has_photo(INDUSTRY_PHOTO.get(d["slug"], d["slug"])) else ""}">{photo_figure(ctx, INDUSTRY_PHOTO.get(d["slug"], d["slug"]), "thumb", sizes="(max-width: 700px) 90vw, 25vw")}<div><span class="icon-tile">{icon(d["icon"])}</span><h3><a href="{ctx.u("industries/" + d["slug"] + "/")}" style="color:inherit;text-decoration:none">{d["label"]}</a></h3>
 <p>{d["card"]}</p></div><a class="card-link" href="{ctx.u("industries/" + d["slug"] + "/")}" aria-label="Website design for {d["label"]}">Learn more {icon('arrow')}</a></article>'''
         for d in INDUSTRY_DATA)
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container"><div class="grid g-4">{cards}</div>
@@ -854,7 +854,7 @@ def industry_page(ctx, d):
     path = "industries/" + d["slug"] + "/"
     x = INDUSTRY_EXTRA[d["slug"]]
     faqs = [(q, fill(ctx, a)) for q, a in d["faqs"] + x["faqs"]]
-    hero, bc = page_hero(ctx, [("industries/", "Industries"), (path, d["label"])], "Industry websites", d["h1"], d["lead"], photo=d["slug"])
+    hero, bc = page_hero(ctx, [("industries/", "Industries"), (path, d["label"])], "Industry websites", d["h1"], d["lead"], photo=INDUSTRY_PHOTO.get(d["slug"], d["slug"]))
     _idx = [o["slug"] for o in INDUSTRY_DATA].index(d["slug"])
     others = [INDUSTRY_DATA[(_idx + k) % len(INDUSTRY_DATA)] for k in range(1, 7)]
     short = d["h1"].replace(" website design", "").replace(" design", "")
@@ -1518,10 +1518,15 @@ BLOG_COVER = {"small-business-website-cost": ("chart", "Cost guide", "2026 price
               "website-vs-google-business-profile": ("pin", "Website vs", "Google profile"),
               "website-not-getting-leads": ("bolt", "12 fixes", "for more leads"),
               "speed-to-lead-missed-call-text-back-contractors": ("bolt", "Speed to lead", "missed-call text-back"),
-              "missed-lead-problem-home-service-companies": ("phone", "The missed-lead", "problem, explained")}
+              "missed-lead-problem-home-service-companies": ("phone", "The missed-lead", "problem, explained"),
+              "white-label-web-development-for-agencies": ("layers", "White-label", "development guide"),
+              "missed-call-text-back-cost-home-service": ("chart", "Text-back cost", "guide")}
+
+BLOG_PHOTO = {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design", "white-label-web-development-for-agencies": "white-label-development", "missed-call-text-back-cost-home-service": "ai-automation"}
+INDUSTRY_PHOTO = {"hvac-website-design": "booked-job-system", "plumbing-website-design": "plumber-hvac-website-design"}
 
 def blog_cover(ctx, slug):
-    cover_map = {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design"}
+    cover_map = BLOG_PHOTO
     if slug in cover_map:
         return photo_figure(ctx, cover_map[slug], "thumb", sizes="(max-width: 700px) 90vw, 33vw")
     if has_photo(slug):
@@ -1583,6 +1588,8 @@ def _care_extra(ctx):
 </tbody></table></div></div></section>'''
 
 SERVICE_EXTRA = {
+    "services/white-label-development/": dict(guides=["white-label-web-development-for-agencies", "small-business-website-cost"]),
+    "services/booked-job-system/": dict(guides=["missed-lead-problem-home-service-companies", "missed-call-text-back-cost-home-service"]),
     "services/custom-website-design/": dict(html=_custom_extra, faqs=[
         ("What platform do you build on?", "We hand-code lightweight websites, or build on WordPress when you need to edit lots of content yourself. We recommend what fits your business, not what’s easiest for us."),
         ("Can you build my website if I don’t have a logo?", f"Yes. We can design a simple, professional logo as an add-on (${A('logo')}), or work with the one you have."),
@@ -1628,7 +1635,8 @@ def blog_post(ctx, b):
     sources = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in b["sources"])
     rel_names = {"pricing/": "Pricing", "website-cost-calculator/": "Website cost calculator", "services/custom-website-design/": "Custom website design",
                  "services/local-seo/": "Local SEO", "free-website-audit/": "Free Lead Leak Audit", "services/website-redesign/": "Website redesign",
-                 "services/booked-job-system/": "Booked-Job System", "services/white-label-development/": "White-Label Development"}
+                 "services/booked-job-system/": "Booked-Job System", "services/white-label-development/": "White-Label Development",
+                 "services/laravel-php-development/": "Laravel & PHP Development", "services/web-app-development/": "Web App Development", "contact/": "Contact"}
     rel = related(ctx, [(p, rel_names[p]) for p in b["related"]], "Related")
     _y, _m, _d = b["date"].split("-")
     date_h = f"{int(_d)} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(_m)-1]} {_y}"
@@ -1636,7 +1644,7 @@ def blog_post(ctx, b):
 <p class="eyebrow" style="margin-top:1.5rem"><span class="dot"></span>{b["category"]}</p>
 <h1>{b["title"]}</h1><p class="lead">{b["desc"]}</p>
 <p class="post-meta">By <a href="{ctx.u('about/')}">{CONFIG['founder']}</a> · Updated <time datetime="{b["date"]}">{date_h}</time> · {b["read_min"]} min read</p></div></header>
-{photo_figure(ctx, {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design"}.get(b["slug"], b["slug"]), "photo post-photo container", eager=True, sizes="(max-width: 1100px) 100vw, 1100px")}<div class="container two-col post-layout"><div class="main prose">{fill(ctx, b["body"])}
+{photo_figure(ctx, BLOG_PHOTO.get(b["slug"], b["slug"]), "photo post-photo container", eager=True, sizes="(max-width: 1100px) 100vw, 1100px")}<div class="container two-col post-layout"><div class="main prose">{fill(ctx, b["body"])}
 <h2 id="faq">Frequently asked questions</h2><div class="faq faq-left">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faqs)}</div>
 {f'<h2 id="sources">Sources</h2><ol class="sources">{sources}</ol>' if sources else ""}
 {author_box(ctx)}{rel}</div>
@@ -1650,7 +1658,7 @@ def blog_post(ctx, b):
     posting = {"@type": "BlogPosting", "headline": b["title"], "description": b["desc"], "datePublished": b["date"], "dateModified": b["date"],
                "author": {"@type": "Person", "name": CONFIG["founder"], "url": abs_url("about/")},
                "publisher": {"@id": CONFIG["site_url"] + "/#organization"}, "mainEntityOfPage": abs_url(path),
-               "image": abs_url("assets/img/photos/" + {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design"}.get(b["slug"], b["slug"]) + ".webp") if (has_photo(b["slug"]) or b["slug"] in ("speed-to-lead-missed-call-text-back-contractors", "missed-lead-problem-home-service-companies")) else abs_url("assets/img/og-image.jpg"), "articleSection": b["category"], "inLanguage": "en"}
+               "image": abs_url("assets/img/photos/" + BLOG_PHOTO.get(b["slug"], b["slug"]) + ".webp") if (has_photo(b["slug"]) or b["slug"] in BLOG_PHOTO) else abs_url("assets/img/og-image.jpg"), "articleSection": b["category"], "inLanguage": "en"}
     return body, [bc, posting, faq_schema(faqs)]
 
 for _b in BLOG_POSTS:
@@ -1777,6 +1785,15 @@ def build(out_dir, preview):
         os.makedirs(os.path.dirname(fp), exist_ok=True)
         with open(fp, "w", encoding="utf-8") as f:
             f.write(html)
+    # redirects for retired URLs (static meta-refresh; GitHub Pages has no server redirects)
+    for old, new in [("industries/plumber-hvac-website-design/", "industries/plumbing-website-design/")]:
+        fp = os.path.join(out_dir, old, "index.html")
+        os.makedirs(os.path.dirname(fp), exist_ok=True)
+        open(fp, "w", encoding="utf-8").write(
+            '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+            f'<title>Plumbing Website Design | Floruv</title><link rel="canonical" href="{abs_url(new)}">'
+            f'<meta http-equiv="refresh" content="0; url={abs_url(new)}"><meta name="robots" content="noindex">'
+            f'</head><body><p>This page has moved to <a href="{abs_url(new)}">plumbing website design</a>.</p></body></html>')
     # sitemap
     urls = [pg for pg in PAGES if not pg["noindex"]]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

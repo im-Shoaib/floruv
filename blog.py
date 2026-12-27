@@ -8,6 +8,145 @@ Every statistic links to its source in the post's `sources` list.
 """
 
 BLOG_POSTS = [
+    dict(
+        slug="missed-call-text-back-cost-home-service",
+        title="How Much Does a Missed-Call Text-Back and Follow-Up System Cost?",
+        seo_title="Missed-Call Text-Back Cost for Home-Service Companies | Floruv",
+        desc="What a missed-call text-back and lead follow-up system really costs an HVAC, plumbing, roofing or electrical company — setup, monthly, hidden fees, and how to judge payback.",
+        date="2026-12-27", read_min=6, category="Home Services Growth",
+        excerpt="Setup, monthly, hidden fees and payback: what a missed-call text-back and lead follow-up system really costs a home-service company, with our prices in the open.",
+        toc=[("short-answer", "The short answer"), ("three-ways", "The three ways to buy it"), ("price-drivers", "What drives the price up or down?"), ("floruv-pricing", "Floruv pricing, in the open"), ("hidden-costs", "Hidden costs to budget for"), ("payback", "How to judge payback without fake maths"), ("wrong-choice", "Which plan is the wrong choice?"), ("start-audit", "Start with the audit")],
+        body="""
+<h2 id="short-answer">The short answer</h2>
+<p>For a home-service company, a done-for-you missed-call text-back and lead follow-up system is usually priced as a one-time setup plus a monthly plan. At Floruv, that starts at <strong>$995 setup + $149/month</strong> (Launch), with the complete system at <strong>$1,295 setup + $297/month</strong> (Growth) and multi-location cover at <strong>$2,995 setup + $497/month</strong> (Scale). Tool and usage fees — for example SMS or AI platform fees — are billed to you directly at cost and agreed before launch, so there is no markup hiding in the monthly price.</p>
+<p>Below is what actually drives that cost, what the cheaper routes really involve, and how to judge whether it pays back for your company without fake maths.</p>
+
+<h2 id="three-ways">The three ways to buy it</h2>
+<p><strong>1. DIY tools.</strong> You subscribe to a texting platform, connect it to your phone system and website forms, write the message templates, and maintain it yourself. The subscription looks cheap; the real cost is your time — setup, testing every path so nothing silently fails, and fixing it when a service, season or staff member changes. In the US, business texting also requires documented consent handling and A2P 10DLC registration; skip that and your messages can be filtered or blocked.</p>
+<p><strong>2. A freelancer build.</strong> One person wires up text-back and follow-up sequences for a one-off fee. This can work, but ask who maintains it in month six, who tests it after your website changes, and whether consent, opt-outs and A2P registration are actually in scope — those are the parts most often left out of a cheap quote.</p>
+<p><strong>3. A done-for-you system.</strong> Setup and monthly management together: missed-call text-back, instant lead acknowledgement, quote follow-up, review requests, and — in the fuller plans — a conversion website, Google Business Profile foundation, local SEO and an AI assistant for after-hours enquiries. You pay more than a bare tool subscription because someone is accountable for it working every month, and reports calls, leads and bookings so you can judge the results yourself.</p>
+
+<h2 id="price-drivers">What drives the price up or down?</h2>
+<ul>
+<li><strong>Channels covered.</strong> Text-back alone is the smallest scope. Adding form and chat follow-up, quote sequences and review requests is more setup and more to maintain.</li>
+<li><strong>Website work.</strong> Follow-up can be added to many existing websites. If your pages themselves are not converting visitors into calls, a rebuild or new service pages become part of the cost.</li>
+<li><strong>Locations and trades.</strong> One location and one trade is simpler than multi-location routing, separate service areas and different emergency rules per branch.</li>
+<li><strong>Integrations.</strong> Connecting to your CRM, calendar or dispatch tool takes testing. Simple email/SMS alerts are cheaper than two-way sync.</li>
+<li><strong>Message volume.</strong> SMS and AI usage fees scale with volume; at Floruv these are passed through at cost and agreed before launch, not bundled opaquely.</li>
+</ul>
+
+<h2 id="floruv-pricing">Floruv pricing, in the open</h2>
+<div class="table-wrap"><table class="compare-table">
+<thead><tr><th scope="col">Plan</th><th scope="col">Setup</th><th scope="col">Monthly</th><th scope="col">What it covers</th></tr></thead>
+<tbody>
+<tr><td><strong>Launch</strong></td><td>$995</td><td>$149/mo</td><td>Conversion website or landing page, Google Business Profile foundation, missed-call text-back, instant lead follow-up, monthly care and reporting</td></tr>
+<tr><td><strong>Growth</strong></td><td>$1,295</td><td>$297/mo</td><td>Everything in Launch, plus full website with service and area pages, review request system, quote follow-up sequence, AI assistant trained on your services, local SEO and monthly lead report</td></tr>
+<tr><td><strong>Scale</strong></td><td>$2,995</td><td>$497/mo</td><td>Everything in Growth, plus multi-location or larger service area, advanced follow-up and pipeline, priority support, monthly strategy review</td></tr>
+</tbody></table></div>
+<p>Prices are in USD. There are no ranking or lead guarantees — anyone who guarantees booked jobs is selling a story. What we report monthly is calls, leads and bookings, so you can see exactly what the system is doing. Full details are on our <a href="{PRICING}">pricing page</a>.</p>
+
+<h2 id="hidden-costs">Hidden costs to budget for</h2>
+<ul>
+<li><strong>SMS and AI usage fees</strong> — real costs, billed at cost; ask any provider whether these are included or extra before comparing quotes.</li>
+<li><strong>A2P 10DLC registration</strong> for US business texting, plus consent and opt-out handling on every message.</li>
+<li><strong>Your own time</strong> for approvals: service list, service area, emergency rules and message wording need your sign-off once, properly.</li>
+<li><strong>Ad spend</strong>, only if you choose to run ads — a follow-up system makes existing enquiries convert better; it does not create demand by itself.</li>
+</ul>
+
+<h2 id="payback">How to judge payback without fake maths</h2>
+<p>Use your own numbers. Count, for one honest week, how many calls went unanswered, how many forms waited hours for a reply, and how many quotes were never followed up. Multiply the jobs you plausibly lost by your average job value. That is the leak. A system pays back when it recovers even a small share of it — and you will see the recovered conversations in the monthly report, not in a promise.</p>
+<p><em>Illustrative example only (not a client result): if a company misses 10 calls a week and even 1 of those would have become a $600 job, that is roughly $2,400 a month in work going to whoever answered first.</em></p>
+
+<h2 id="wrong-choice">Which plan is the wrong choice?</h2>
+<p>Launch is the wrong choice if your website itself is losing visitors before they ever call — text-back cannot fix a page nobody trusts. Growth is more than you need if you only want the phone covered and your site already converts well. Scale only makes sense with multiple locations or a large service area. If you are not sure which problem you actually have, start with the free audit below instead of guessing.</p>
+
+<h2 id="start-audit">Start with the audit</h2>
+<p>Our <a href="{AUDIT}">Free Lead Leak Audit</a> checks your call handling, form response, Google presence, reviews and website conversion, and shows the top fixes in priority order — before you spend anything with us or anyone else. The system itself is explained on the <a href="{BOOKED}">Booked-Job System page</a>. For the follow-up mechanics, see our <a href="{POST:speed-to-lead-missed-call-text-back-contractors}">speed-to-lead guide for contractors</a> and the full <a href="{POST:missed-lead-problem-home-service-companies}">missed-lead problem guide</a>.</p>
+""",
+        faqs=[("Is there a monthly fee, or is it one-time?", "Both. Setup builds and tests the system; the monthly plan covers care, monitoring, follow-up management and reporting. Tool and usage fees are billed at cost on top, agreed before launch."),
+              ("What is the cheapest way to start?", "Launch at $995 setup + $149/month covers the essentials: a converting page, Google profile foundation, missed-call text-back and instant follow-up. It is the wrong start only if your real problem is the website itself — the audit will tell you."),
+              ("Are SMS and tool costs included?", "No — they are billed to you directly at cost, with no markup, and agreed before launch so there are no surprises."),
+              ("Do I need a new website to fix missed calls?", "Not necessarily. Text-back and follow-up can be added to many existing sites. A rebuild helps when the pages themselves are not converting."),
+              ("Will this guarantee more booked jobs?", "No, and be cautious of anyone who guarantees that. It removes response-time leaks between the enquiries you already earn and the jobs you could already win, and reports calls, leads and bookings monthly so you can judge it yourself.")],
+        sources=[],
+        related=["services/booked-job-system/", "pricing/", "free-website-audit/"],
+    ),
+    dict(
+        slug="white-label-web-development-for-agencies",
+        title="White-Label Web Development for Agencies: Laravel, React & WordPress Fulfilment Without Hiring",
+        seo_title="White-Label Web Development for Agencies | Floruv",
+        desc="How agencies add Laravel, React and WordPress fulfilment under their own brand without hiring: paid pilot, NDA, no end-client contact, and what to check before you trust a partner.",
+        date="2026-12-27", read_min=6, category="Agency Partners",
+        excerpt="Your agency sells and owns the client relationship; a fulfilment partner builds under your brand. How it works, the rules that protect you, and the red flags to avoid.",
+        toc=[("what-it-is", "What white-label development means"), ("menu", "What a white-label partner can fulfil"), ("how-it-starts", "How engagements usually start"), ("rules", "The rules that protect your client relationship"), ("communication", "Communication, time zones and QA"), ("quoting", "What we need from you to quote accurately"), ("red-flags", "Red flags when choosing any partner")],
+        body="""
+<h2 id="what-it-is">What white-label development means</h2>
+<p>White-label web development means your agency sells and owns the client relationship, and a fulfilment partner builds the work under your brand. Your client sees your name, your process and your invoice. The partner stays invisible: no direct client contact, no competing for the account, and no surprises about who owns what.</p>
+<p>Agencies usually look for this when a good project lands but the in-house team is already full — or when a client asks for Laravel or React work the agency does not staff for. Hiring for one project is slow and expensive. Turning the work down hands the client to a competitor. A white-label partner is the middle path, if the rules are clear before the first line of code.</p>
+
+<h2 id="menu">What a white-label partner can fulfil</h2>
+<p>A sensible fulfilment menu is narrow enough to be reliable. Floruv covers:</p>
+<div class="table-wrap"><table class="compare-table">
+<thead><tr><th scope="col">Stack</th><th scope="col">Typical work</th><th scope="col">What your agency supplies</th></tr></thead>
+<tbody>
+<tr><td><strong>Laravel / PHP</strong></td><td>Custom features, portals, admin panels, API integrations, performance and bug fixes on existing apps</td><td>Brief, access to staging/repo, acceptance criteria</td></tr>
+<tr><td><strong>React</strong></td><td>Front-end builds, dashboards, single-page apps, component work from designs</td><td>Designs or wireframes, API details, brand assets</td></tr>
+<tr><td><strong>WordPress</strong></td><td>Marketing sites, rebuilds, speed and maintenance work, custom themes</td><td>Content, designs or reference sites, hosting access</td></tr>
+<tr><td><strong>Landing pages</strong></td><td>Campaign and lead-generation pages built for conversion</td><td>Offer, copy direction, tracking requirements</td></tr>
+<tr><td><strong>Automation</strong></td><td>Lead follow-up, form-to-CRM routing, AI assistant setup inside a client site</td><td>Tool access, the workflow rules, approval on messages</td></tr>
+</tbody></table></div>
+<p>If a partner claims to do everything — branding, ads, apps, SEO, video — ask how deep each bench really is. Depth in a few stacks beats a long menu with one person behind each item. Our own menu is on the <a href="{WHITE}">white-label development page</a>, with stack detail on the <a href="{CUSTOM}">custom website design</a> side.</p>
+
+<h2 id="how-it-starts">How engagements usually start</h2>
+<ol>
+<li><strong>Intro call and fit check.</strong> Stacks, typical project size, timelines, and how your agency likes to receive updates. If the fit is wrong, both sides should say so here.</li>
+<li><strong>A small paid pilot.</strong> One scoped deliverable with clear acceptance checks — a landing page, a Laravel feature, a WordPress rebuild section. Paid matters: it tests communication, code quality and deadlines on real work, and serious partners do not work free to prove themselves.</li>
+<li><strong>Scoped projects.</strong> Fixed scope, written quote, staging link for your review before anything reaches your client.</li>
+<li><strong>Monthly capacity.</strong> Once the pilot and a project or two have gone well, a reserved block of capacity each month for agencies with steady overflow.</li>
+</ol>
+<p>Skipping the pilot to save a week is how agencies end up debugging a stranger’s code in front of their own client.</p>
+
+<h2 id="rules">The rules that protect your client relationship</h2>
+<p>These should be in writing before work starts, not assumed:</p>
+<ul>
+<li><strong>NDA and non-solicitation.</strong> The partner does not contact, pitch or accept work from your clients directly.</li>
+<li><strong>You own the client.</strong> Pricing to the client, strategy and communication stay with your agency. The partner invoices you, never your client.</li>
+<li><strong>You own the work.</strong> Code, designs and accounts produced for the project belong to you and your client, delivered in your repos and hosting where practical.</li>
+<li><strong>Invisible by default.</strong> No partner branding in code comments, staging URLs or documents your client might see, unless you ask otherwise.</li>
+</ul>
+<p>A partner who hesitates on any of these is telling you something. Listen.</p>
+
+<h2 id="communication">Communication, time zones and QA</h2>
+<p>Most white-label problems are communication problems wearing a technical costume. What works:</p>
+<ul>
+<li>One point of contact on each side, so nothing depends on chasing a team inbox.</li>
+<li>Async written updates you can forward or summarise for your client, plus calls when a decision needs one.</li>
+<li>A staging link for every deliverable, with acceptance checks agreed in the brief — not “looks done” over email.</li>
+<li>Honest time-zone expectations. Floruv’s core team is based in Pakistan (GMT+5) and works with agencies in the US, UK and EU; in practice that means progress is usually ready for review when your working day starts. If your clients need same-hour responses during their day, say so up front and judge any partner — including us — against that.</li>
+</ul>
+
+<h2 id="quoting">What we need from you to quote accurately</h2>
+<p>Accurate quotes need five things: the goal of the project in one paragraph, designs or references, access to staging and the repo, the deadline and what drives it, and who approves the work. Vague briefs produce vague quotes, and the gap shows up later as change requests. A good partner asks questions before quoting, not after invoicing.</p>
+
+<h2 id="red-flags">Red flags when choosing any white-label partner</h2>
+<ul>
+<li>No paid pilot option, or pressure to commit to a large retainer first.</li>
+<li>Vague answers about who writes the code and who reviews it.</li>
+<li>Reluctance to sign an NDA or to work in your repo and staging.</li>
+<li>Portfolio claims they cannot walk you through in detail.</li>
+<li>Prices so low the maths only works if quality, testing or communication gets cut.</li>
+<li>Guarantees about rankings, leads or revenue. Development partners control delivery, not your client’s market.</li>
+</ul>
+<p>Floruv provides white-label Laravel, React and WordPress fulfilment for agencies in the US, UK and EU. Average client rating 4.9/5 from published client reviews; 500+ projects delivered across freelance and direct client work. To discuss a paid pilot, see our <a href="{WHITE}">white-label development page</a> or <a href="{CONTACT}">contact us</a>.</p>
+""",
+        faqs=[("Will you contact our clients directly?", "No. Floruv works under NDA and non-solicitation: your agency owns the client relationship, and we do not pitch or accept work from your clients."),
+              ("Can we start with a small paid pilot?", "Yes — that is the recommended start. A pilot is one scoped deliverable with acceptance checks, so you can judge communication, quality and deadlines before trusting us with a full client project. Pilot scope and price are agreed in writing before work begins."),
+              ("Which stacks do you cover?", "Laravel and PHP, React, WordPress, landing pages, and lead follow-up automation. That is the menu; we would rather be deep there than shallow everywhere."),
+              ("Where is the team based?", "Pakistan (GMT+5), serving agencies in the US, UK and EU. Work is async-first with written updates, and progress is usually ready for review when your day starts."),
+              ("Can we white-label your pricing to our client?", "Yes. You set the client price and margin; Floruv invoices your agency at the agreed wholesale scope.")],
+        sources=[],
+        related=["services/white-label-development/", "services/laravel-php-development/", "services/web-app-development/", "contact/"],
+    ),
     # ------------------------------------------------------------------ 0 (newest, pillar)
     dict(
         slug="missed-lead-problem-home-service-companies",

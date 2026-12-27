@@ -17,7 +17,7 @@ INDUSTRY_DATA = [
         lead="Websites for remodelers, electricians, painters, handymen and general contractors, built to win local searches and bring in quote requests.",
         intro="""<h2>Websites that book more jobs</h2>
 <p>Homeowners usually search on their phone, compare two or three contractors, and call the one that looks the most trustworthy. A strong <strong>contractor website design</strong> makes that decision easy: a clear phone button, proof of quality work, and service pages for exactly what they need.</p>
-<p>We build websites for general contractors, remodelers, kitchen and bath specialists, electricians, painters, handymen and flooring companies. Roofers and plumbers have their own pages: see <a href="{IND:roofing-website-design}">roofing website design</a> and <a href="{IND:plumber-hvac-website-design}">plumber &amp; HVAC website design</a>.</p>
+<p>We build websites for general contractors, remodelers, kitchen and bath specialists, electricians, painters, handymen and flooring companies. Roofers, plumbers and HVAC companies have their own pages: see <a href="{IND:roofing-website-design}">roofing website design</a>, <a href="{IND:plumbing-website-design}">plumbing website design</a> and <a href="{IND:hvac-website-design}">HVAC website design</a>.</p>
 <h2>Built to rank for “service + city” searches</h2>
 <p>Each core service gets its own page, for example kitchen remodeling, bathroom remodeling and home additions, plus pages for the towns you serve. Combined with <a href="{LOCAL_SEO}">local SEO</a> and a well-managed Google Business Profile, this is how contractors climb the map results.</p>
 <p>Already have a site that isn’t bringing in work? Our <a href="{REDESIGN}">website redesign</a> keeps your rankings while upgrading everything else.</p>""",
@@ -60,29 +60,62 @@ INDUSTRY_DATA = [
               ("Can I show manufacturer certifications?", "Yes. We display certifications, warranties and licences where they build the most trust.")],
     ),
     dict(
-        slug="plumber-hvac-website-design", label="Plumbers & HVAC", icon="wrench",
-        card="Plumbing and HVAC websites built for emergency calls, service bookings and maintenance plans.",
-        title="Plumber & HVAC Website Design | Floruv",
-        desc="Plumber and HVAC website design built for emergency calls and service bookings: click-to-call, service pages, maintenance plans and local SEO.",
-        h1="Plumber & HVAC website design",
-        lead="Websites for plumbers, heating and air conditioning companies, built for emergency calls, online bookings and recurring maintenance plans.",
-        intro="""<h2>Built for the 2 a.m. emergency call</h2>
-<p>When a pipe bursts or the AC dies in a heatwave, customers don’t browse. They call the first company that looks reliable. Effective <strong>plumber and HVAC website design</strong> puts your number, service area and availability in front of them instantly.</p>
-<p>We build websites for plumbers, drain specialists, water heater installers and heating, ventilation and air conditioning companies, with clear pages for every service from leak repair to furnace installation.</p>
-<h2>Turn one-off jobs into maintenance plans</h2>
-<p>Recurring maintenance agreements are where HVAC and plumbing businesses grow. We give them their own page with clear benefits and an easy sign-up form. Add <a href="{LOCAL_SEO}">local SEO</a> to win more “near me” searches.</p>""",
+        slug="hvac-website-design", label="HVAC Companies", icon="wrench",
+        card="HVAC websites built for emergency calls, online booking and maintenance-plan sign-ups, with missed-call text-back.",
+        title="HVAC Website Design That Books Jobs | Floruv",
+        desc="HVAC website design built for emergency calls, online booking and maintenance-plan sign-ups — with missed-call text-back so no lead is lost. Websites from $995.",
+        h1="HVAC website design that turns searches into booked jobs",
+        lead="Websites for heating and air conditioning companies, built for emergency calls, online booking and maintenance-plan sign-ups — with a follow-up system behind the site so no lead is lost.",
+        intro="""<h2>Built for the moment the AC dies</h2>
+<p>When the AC dies in a heatwave or the furnace stops on the coldest night of the year, homeowners don’t compare five websites. They call the first HVAC company that looks reliable, serves their area, and makes calling effortless. Your website has seconds to be that company.</p>
+<p>Floruv builds <strong>HVAC websites</strong> around that moment: your number, service area and availability in front of the visitor instantly — and a system behind the site that follows up every lead, even the ones who call after hours. Also run a plumbing division? See our <a href="{IND:plumbing-website-design}">plumbing website design</a> page.</p>
+<h2>A website is only half the system</h2>
+<p>Most HVAC websites lose jobs after the click: the call comes in during a job, nobody answers, and the homeowner dials the next company. Floruv pairs your website with missed-call text-back and instant lead follow-up, so every enquiry gets a response in seconds — nights, weekends and peak season included. That is the <a href="{BOOKED}">Booked-Job System</a>, and our <a href="{LOCAL_SEO}">local SEO</a> keeps you visible in the map results when it matters most.</p>
+<h2>What it costs</h2>
+<p>HVAC websites start at <strong>${STARTER}</strong> (Launch), with the full Booked-Job System — website, Google Business Profile foundation, review requests, missed-call text-back and monthly reporting — from <strong>${GROWTH}</strong> setup (Growth). For comparison, established US HVAC web-design firms commonly charge $249–$1,000 a month, or $10,000 and up for a one-time build.</p>""",
+        features=[("Emergency-first design", "Sticky click-to-call on mobile, 24/7 availability and service area visible without scrolling."),
+                  ("One page per service", "AC repair, AC installation, furnace repair, heat pumps, ductless mini-splits, indoor air quality."),
+                  ("Service-area pages", "A real page for every city and suburb you cover, to win “HVAC repair near me” across your territory."),
+                  ("Maintenance-plan sign-ups", "Your plan gets its own page with clear benefits and an easy sign-up form."),
+                  ("Seasonal offers", "Tune-up specials and coupons you can update before every summer and winter rush."),
+                  ("Reviews & licences", "The trust signals customers check before they call, placed where they decide."),
+                  ("Missed-call text-back", "Every missed call gets an instant text, so the conversation continues instead of moving on."),
+                  ("Online booking", "Booking-request forms, or a connection to your field-service software.")],
+        faqs=[("How much does an HVAC website cost?", "Floruv HVAC websites start at ${STARTER}. The ${GROWTH} Growth package adds the full system: service and service-area pages, missed-call text-back, review requests and monthly reporting. Many US HVAC marketing firms charge $249–$1,000/month or $10,000+ one-time for comparable scope."),
+              ("Can customers book a service call online?", "Yes. We add a booking-request form, or connect your field-service software if it offers online booking, so requests land straight in your system."),
+              ("We also do plumbing. Should it be one website?", "If you offer both under one brand, one website with clearly separated HVAC and plumbing sections usually works best. We build both structures."),
+              ("Can you promote our maintenance plans?", "Yes — a dedicated maintenance-plan page with benefits and a simple sign-up form, linked from every service page."),
+              ("How do we rank in more than one town?", "Service-area pages with real local details, plus a well-managed Google Business Profile, are the core of ranking across a service area."),
+              ("What happens when we miss a call?", "With missed-call text-back, the caller instantly receives a text from your business, so the conversation continues instead of moving to a competitor.")],
+    ),
+    dict(
+        slug="plumbing-website-design", label="Plumbing Companies", icon="wrench",
+        card="Plumbing websites built for emergency calls, service bookings and maintenance plans, with missed-call text-back.",
+        title="Plumbing Website Design That Books Jobs | Floruv",
+        desc="Plumbing website design built for emergency calls, online booking and quote requests — with missed-call text-back so no job is lost. Websites from $995.",
+        h1="Plumbing website design that turns searches into booked jobs",
+        lead="Websites for plumbing companies, built for emergency calls, online booking and quote requests — with a follow-up system behind the site so no job is lost.",
+        intro="""<h2>Built for the burst-pipe moment</h2>
+<p>A burst pipe does not wait for office hours. When water is coming through the ceiling, a homeowner calls the first plumber who looks trustworthy, serves their area, and answers. If your website is slow, hard to use on a phone, or buries your number, that job goes to the next company on the list.</p>
+<p>Floruv builds <strong>plumbing websites</strong> around that moment: your number, service area and availability in front of the visitor instantly — and a system behind the site that follows up every lead, even the ones who call while your team is under a sink. Heating and cooling as well? See our <a href="{IND:hvac-website-design}">HVAC website design</a> page.</p>
+<h2>A website is only half the system</h2>
+<p>Most plumbing websites lose jobs after the click: the call comes in during a job, nobody answers, and the homeowner dials the next plumber. Floruv pairs your website with missed-call text-back and instant lead follow-up, so every enquiry gets a response in seconds — nights, weekends and busy season included. Quote follow-up is built in too, so estimates you have already sent do not go quiet. That is the <a href="{BOOKED}">Booked-Job System</a>, and our <a href="{LOCAL_SEO}">local SEO</a> keeps you visible in the map results.</p>
+<h2>What it costs</h2>
+<p>Plumbing websites start at <strong>${STARTER}</strong> (Launch), with the full Booked-Job System — website, Google Business Profile foundation, review requests, missed-call text-back and monthly reporting — from <strong>${GROWTH}</strong> setup (Growth). No hourly billing and no surprise invoices: the price is fixed before we start, and you own your website, domain and accounts.</p>""",
         features=[("24/7 call button", "Sticky click-to-call for emergency jobs on mobile."),
-                  ("Online booking", "Let customers request a service slot in a few taps."),
-                  ("Service pages", "Leak repair, drains, water heaters, AC, furnaces and more."),
+                  ("Quote requests with photos", "Short forms with photo upload, so customers can show you the problem before you call back."),
+                  ("One page per service", "Drain cleaning, water heaters, leak detection, repiping, sewer lines, bathroom plumbing."),
                   ("Maintenance plans", "A dedicated page that sells recurring service agreements."),
                   ("Service-area pages", "Rank across every city and suburb you cover."),
-                  ("Coupons & offers", "Seasonal tune-up deals that are easy to update."),
+                  ("Offers you can update", "Drain specials, water-heater deals and seasonal checks you can change without a developer."),
                   ("Reviews & licences", "Trust signals customers check before calling."),
                   ("Fast mobile speed", "Quick pages for customers searching in a hurry.")],
-        faqs=[("How much does a plumbing or HVAC website cost?", "Websites start at ${STARTER}; the ${GROWTH} Growth package adds the full system for full service and area pages."),
-              ("Can customers book a service online?", "Yes. We add a booking request form or connect your field-service software if it offers online booking."),
-              ("Do you build websites for HVAC-only companies?", "Yes. Heating and cooling companies, plumbers, or businesses that offer both."),
-              ("Can you promote my maintenance plans?", "Yes. We create a dedicated page for maintenance agreements with a simple sign-up form.")],
+        faqs=[("How much does a plumbing website cost?", "Floruv plumbing websites start at ${STARTER}. The ${GROWTH} Growth package adds the full system: service and service-area pages, missed-call text-back, review requests, quote follow-up and monthly reporting. Monthly plans start at $149 and cover care, updates and reporting."),
+              ("Can customers book a plumber online?", "Yes. We add a booking-request form with photo upload, or connect your field-service software if it offers online booking, so requests land straight in your system."),
+              ("We also do HVAC. Should it be one website?", "If you offer both under one brand, one website with clearly separated plumbing and HVAC sections usually works best. We build both structures."),
+              ("How do we rank in more than one town?", "Service-area pages with real local details, plus a well-managed Google Business Profile, are the core of ranking across a service area. We set up both."),
+              ("What happens when we miss a call?", "With missed-call text-back, the caller instantly receives a text from your business, so the conversation continues instead of moving to a competitor."),
+              ("How long does it take to build?", "Most small business websites go live in 2 to 4 weeks, depending on the number of pages and how quickly content and approvals come in.")],
     ),
     dict(
         slug="cleaning-company-website-design", label="Cleaning Services", icon="sparkle",
@@ -337,12 +370,19 @@ INDUSTRY_EXTRA = {
         searches=["roof repair near me", "roof replacement cost your city", "hail damage roof inspection", "roofing company your city", "emergency roof leak repair"],
         faqs=[("Should I have separate pages for repair and replacement?", "Yes. People searching for a quick leak fix and people planning a full replacement use different words and need different information."), ("Can you add a roof replacement cost estimator?", "Yes. We can build a simple estimator that gives a rough range and captures the lead for your exact quote."), ("Do you build websites for commercial roofers?", "Yes. Commercial roofing sites need project case studies, capability statements and a different quote flow. We build for both."), ("How do service-area pages work for roofers?", "Each page targets one town with genuinely local content (local projects, reviews and weather issues) rather than copy-pasted text.")],
     ),
-    "plumber-hvac-website-design": dict(
+    "hvac-website-design": dict(
+        asks=["Can someone come today, and is there a 24/7 number?", "Do they service my area?", "What will the call-out cost?", "Are they licensed, insured and well reviewed?"],
+        pages=["Home with 24/7 call button and service area", "Emergency AC repair / emergency heating", "One page per service (AC repair, AC install, furnace repair, heat pumps, ductless…)", "Maintenance plan page", "Service-area pages", "Seasonal tune-up offers", "Reviews", "Book service / contact"],
+        mistakes=[("Phone number not clickable", "On a phone, an unclickable number costs you the call. Every number should be a one-tap call button."), ("No emergency page", "“Emergency AC repair near me” is one of the most valuable searches in the trade and deserves its own page."), ("Maintenance plans not explained", "Recurring plans are steady revenue, but most sites mention them in one line. A dedicated page sells them.")],
+        searches=["AC repair near me", "emergency HVAC repair your city", "furnace installation cost", "HVAC company your city", "heat pump repair your city"],
+        faqs=[("Should HVAC and plumbing be on one website?", "If you offer both under one brand, one website with clearly separated service sections usually works best, as it builds authority under one brand."), ("Can you show seasonal tune-up offers?", "Yes. We set up an offers section you can update for summer AC tune-ups, winter furnace checks and more."), ("Can the site connect to my field-service software?", "If your software offers online booking or a web form, we can link or embed it so requests land straight in your system."), ("How do I rank in more than one town?", "Service-area pages with real local details, plus a well-managed Google Business Profile, are the core of ranking across a service area.")],
+    ),
+    "plumbing-website-design": dict(
         asks=["Can someone come today, and is there a 24/7 number?", "What will the call-out cost?", "Do they service my area?", "Are they licensed, insured and well reviewed?"],
-        pages=["Home with 24/7 call button and service area", "Emergency plumbing / emergency HVAC", "One page per service (drains, water heaters, AC repair, furnace install…)", "Maintenance plan page", "Service-area pages", "Coupons & seasonal offers", "Reviews", "Book service / contact"],
+        pages=["Home with 24/7 call button and service area", "Emergency plumbing", "One page per service (drains, water heaters, leak repair, repiping…)", "Maintenance plan page", "Service-area pages", "Coupons & seasonal offers", "Reviews", "Book service / contact"],
         mistakes=[("Phone number not clickable", "On a phone, an unclickable number costs you the call. Every number should be a one-tap call button."), ("No emergency page", "“Emergency plumber near me” is one of the most valuable searches in the trade and deserves its own page."), ("Maintenance plans not explained", "Recurring plans are steady revenue, but most sites mention them in one line. A dedicated page sells them.")],
-        searches=["emergency plumber near me", "water heater repair your city", "AC repair near me", "furnace installation cost", "blocked drain your city"],
-        faqs=[("Should plumbing and HVAC be on one website?", "If you offer both, one website with clearly separated service sections usually works best, as it builds authority under one brand."), ("Can you show seasonal coupons?", "Yes. We set up a coupons section you can update for summer AC tune-ups, winter furnace checks and more."), ("Can the site connect to my field-service software?", "If your software offers online booking or a web form, we can link or embed it so requests land straight in your system."), ("How do I rank in more than one town?", "Service-area pages with real local details, plus a well-managed Google Business Profile, are the core of ranking across a service area.")],
+        searches=["emergency plumber near me", "water heater repair your city", "plumber your city", "blocked drain your city", "leak detection your city"],
+        faqs=[("Should plumbing and HVAC be on one website?", "If you offer both under one brand, one website with clearly separated service sections usually works best, as it builds authority under one brand."), ("Can you show seasonal coupons?", "Yes. We set up a coupons section you can update for summer AC tune-ups, winter furnace checks and more."), ("Can the site connect to my field-service software?", "If your software offers online booking or a web form, we can link or embed it so requests land straight in your system."), ("How do I rank in more than one town?", "Service-area pages with real local details, plus a well-managed Google Business Profile, are the core of ranking across a service area.")],
     ),
     "cleaning-company-website-design": dict(
         asks=["How much will it cost for my home or office?", "Are the cleaners vetted and insured?", "Can I book regular weekly or fortnightly cleans?", "What exactly is included in a deep clean?"],
