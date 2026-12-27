@@ -797,14 +797,15 @@ def svc_redesign(ctx):
 def svc_seo(ctx):
     p = "services/local-seo/"
     intro = f'''<h2>Show up when nearby customers search</h2>
-<p>When someone searches for “plumber near me” or “dentist in [your city]”, Google shows a map with three businesses and a list of websites underneath. <strong>Local SEO</strong> is the work that gets your business into those results, and keeps it there.</p>
+<p>When someone searches for “plumber near me” or “dentist in Austin”, Google shows a map with three businesses and a list of websites underneath. <strong>Local SEO</strong> is the work that gets your business into those results, and keeps it there.</p>
 <h2>What our local SEO service covers</h2>
 <ul><li><strong>Google Business Profile optimisation</strong>: categories, services, photos, posts and Q&amp;A set up properly.</li>
 <li><strong>Local landing pages</strong>: one page per service and service area, written for real customers.</li>
 <li><strong>Citations and NAP consistency</strong>: your name, address and phone listed correctly across trusted directories.</li>
 <li><strong>Review strategy</strong>: a simple system to ask happy customers for Google reviews and respond to them.</li>
 <li><strong>Technical SEO</strong>: local business schema, page speed, indexing and internal links.</li></ul>
-<p>Local SEO works best on a fast, well-structured website. If yours isn’t there yet, start with a <a href="{ctx.u('services/website-redesign/')}">website redesign</a> or a <a href="{ctx.u('services/custom-website-design/')}">custom website</a>.</p>'''
+<p>Local SEO works best on a fast, well-structured website. If yours isn’t there yet, start with a <a href="{ctx.u('services/website-redesign/')}">website redesign</a> or a <a href="{ctx.u('services/custom-website-design/')}">custom website</a>.</p>
+<p>Local SEO is also included in the Growth and Scale <a href="{ctx.u('services/booked-job-system/')}">Booked-Job System</a> plans, alongside reviews and lead follow-up.</p>'''
     included = [("Local keyword research", "The searches your customers actually use in your area."),
                 ("Google Business Profile", "Full setup, optimisation and monthly posts."),
                 ("Service & area pages", "Pages that target “service + city” searches."),
@@ -1030,7 +1031,8 @@ def svc_chatbots(ctx):
 <li><strong>Speak your customers’ language</strong>, with replies in English, Spanish and other languages.</li></ul>
 <h2>Built carefully, so it never embarrasses you</h2>
 <p>We use leading AI models from OpenAI or Anthropic, or a proven platform when that’s cheaper for you. The assistant is told to answer only from your approved content, to say “let me get someone” instead of guessing, and never to invent prices or promises. We test it with real customer questions before it goes live and review the conversations with you after launch.</p>
-<p>Want follow-ups to happen automatically too? Pair it with <a href="{ctx.u('services/ai-automation/')}">AI automation</a>. Need a new website first? See <a href="{ctx.u('services/custom-website-design/')}">custom website design</a>.</p>"""
+<p>Want follow-ups to happen automatically too? Pair it with <a href="{ctx.u('services/ai-automation/')}">AI automation</a>. Need a new website first? See <a href="{ctx.u('services/custom-website-design/')}">custom website design</a>.</p>
+<p>For home service firms, the assistant is part of the <a href="{ctx.u('services/booked-job-system/')}">Booked-Job System</a>, together with missed-call text-back, reviews and instant follow-up.</p>"""
     included = [("Training on your business", "Services, FAQs, prices, areas and policies you approve."),
                 ("Website chat widget", "Styled to match your brand, fast and mobile-friendly."),
                 ("Lead capture", "Details sent to email, CRM, Google Sheets or WhatsApp."),
@@ -1071,7 +1073,8 @@ def svc_automation(ctx):
 <li><strong>Reports.</strong> A weekly summary of leads, sales and website traffic in your inbox.</li></ul>
 <h2>The right tool, not the most expensive one</h2>
 <p>We build with <strong>n8n, Zapier or Make</strong>, plus AI models from OpenAI or Anthropic where they add value, and connect the tools you already use: Gmail, Google Sheets, HubSpot, Calendly, QuickBooks, WhatsApp and more. When a simple rule does the job, we don’t add AI just for the sake of it. Every workflow is documented, set up in your accounts, and sends an alert if something fails.</p>
-<p>Want an assistant answering customers too? See <a href="{ctx.u('services/ai-chatbots/')}">AI chatbots</a>. Need something fully custom? See <a href="{ctx.u('services/web-app-development/')}">web app development</a>.</p>"""
+<p>Want an assistant answering customers too? See <a href="{ctx.u('services/ai-chatbots/')}">AI chatbots</a>. Need something fully custom? See <a href="{ctx.u('services/web-app-development/')}">web app development</a>.</p>
+<p>Missed-call text-back and instant lead follow-up are built into every <a href="{ctx.u('services/booked-job-system/')}">Booked-Job System</a> plan for home service firms.</p>"""
     included = [("Process mapping", "We map the task step by step and agree what to automate."),
                 ("Workflow build", "Built in n8n, Zapier or Make, in your own accounts."),
                 ("AI steps where useful", "Summaries, drafts, sorting and data extraction."),
@@ -1289,6 +1292,9 @@ AUDIT_FAQ = [
     ("Is the Lead Leak Audit really free?", "Yes. There’s no cost and no obligation. We review your website, Google profile, reviews and lead follow-up, then send clear, practical recommendations."),
     ("What does the audit check?", "Missed-call and follow-up gaps, page speed, mobile experience, Google Business Profile, reviews, calls to action and how you compare to local competitors."),
     ("How long does it take?", "You’ll usually receive your audit by email within two business days."),
+    ("Do you need access to my accounts?", "No. The audit uses your public website, Google profile and reviews. We never ask for passwords."),
+    ("Will you try to sell me something?", f"The report stands on its own. If you want us to fix what we found, the Booked-Job System starts at ${P('starter')} setup plus ${P('care')}/month, quoted in writing. If not, keep the report."),
+    ("I already have a website provider. Is this still useful?", "Yes. Many owners use the audit as a second opinion and hand the fixes to their current provider."),
 ]
 
 @page("free-website-audit/", "Free Lead Leak Audit for Home Service Businesses | Floruv",
@@ -1305,9 +1311,30 @@ def audit(ctx):
 <li>{icon('search')}<div><strong>Google visibility</strong><br><span style="color:var(--body)">Titles, structure, local signals and indexing.</span></div></li>
 <li>{icon('phone')}<div><strong>Missed leads</strong><br><span style="color:var(--body)">Missed calls, slow replies, quote follow-up and how easy it is to book.</span></div></li>
 </ul></div>
-<div class="form-card metal" style="flex:1 1 440px;min-width:0"><h2 style="font-size:26px;margin-bottom:1.25rem">Request your free Lead Leak Audit</h2>{form_html(ctx, 'audit')}</div>
+<div class="form-card metal" style="flex:1 1 440px;min-width:0"><h2 style="font-size:26px;margin-bottom:1.25rem">Request your free Lead Leak Audit</h2>{form_html(ctx, 'audit')}<p style="margin-top:1rem">4.9 average client rating · 500+ projects delivered (freelance and direct client work).</p></div>
 </div></div></section>
-<section class="section section-soft"><div class="container"><div class="section-head center"><h2>Audit questions</h2></div>{faq_html(AUDIT_FAQ)}</div></section>'''
+<section class="section"><div class="container"><div class="section-head"><h2>What we check, by hand</h2></div>
+<div class="grid g-3">
+<div class="card"><h3>Missed calls &amp; follow-up</h3><p>What happens when nobody answers, and how fast a new lead hears back.</p></div>
+<div class="card"><h3>Your website on a phone</h3><p>Speed, click-to-call, quote/booking path, and whether a visitor knows the next step.</p></div>
+<div class="card"><h3>Google Business Profile</h3><p>Categories, services, photos, hours and whether you show up for “near me” searches.</p></div>
+<div class="card"><h3>Reviews</h3><p>How many, how recent, and whether happy customers are being asked.</p></div>
+<div class="card"><h3>Service &amp; area pages</h3><p>Whether Google can match you to the jobs and towns you actually want.</p></div>
+<div class="card"><h3>Local competitors</h3><p>Who is taking the calls in your area and what they do that you don’t.</p></div>
+</div></div></section>
+<section class="section section-soft"><div class="container"><div class="section-head"><h2>What you receive</h2></div>
+<p class="lead">A short written report by email within two business days: the leaks we found, in order of how much work each one is likely costing you, with the fix for each. No 40-page PDF, no jargon. If everything already looks strong, we’ll say so.</p>
+<div class="section-head" style="margin-top:2.5rem"><h2>How it works</h2></div>
+<ol class="ask-list">
+<li><span class="num">01</span><p><strong>Tell us where to look</strong> — your website and the area you serve. Two minutes, no account access needed.</p></li>
+<li><span class="num">02</span><p><strong>We check by hand</strong> — website, Google profile, reviews and follow-up, against local competitors.</p></li>
+<li><span class="num">03</span><p><strong>You get the report</strong> — clear fixes you can do yourself, hand to your current provider, or ask us to build. No obligation either way.</p></li>
+</ol>
+<div class="section-head" style="margin-top:2.5rem"><h2>Who it’s for</h2></div>
+<p class="lead">HVAC, plumbing, roofing and electrical firms — and other local service businesses — that get calls and quote requests but suspect some are slipping through. If you have no website yet, the audit covers your Google profile and reviews and tells you what to build first.</p>
+<p style="margin-top:1.5rem">Want the fixes handled for you? See the <a href="{ctx.u('services/booked-job-system/')}">Booked-Job System</a> and our <a href="{ctx.u('pricing/')}">pricing</a>.</p>
+</div></section>
+<section class="section"><div class="container"><div class="section-head center"><h2>Audit questions</h2></div>{faq_html(AUDIT_FAQ)}</div></section>'''
     return body, [bc, faq_schema(AUDIT_FAQ)]
 
 # ---------- CONTACT
