@@ -102,6 +102,8 @@ SERVICES = [
      "Google Business Profile, local pages and review strategy so nearby customers find you first."),
     ("services/website-maintenance/", "Website Care Plans", "shield",
      "Hosting, updates, backups, security and small edits, handled every month for one flat fee."),
+    ("services/conversion-landing-pages/", "Conversion Landing Pages", "chart",
+     "One focused page for ads and product launches, built to turn clicks into leads, bookings and sales."),
 ]
 INDUSTRIES = [("industries/" + d["slug"] + "/", d["label"], d["icon"]) for d in INDUSTRY_DATA]
 NAV = [("services/", "Services"), ("industries/", "Industries"), ("work/", "Work"), ("pricing/", "Pricing"), ("blog/", "Guides"), ("about/", "About"), ("contact/", "Contact")]
@@ -192,7 +194,7 @@ SVC_SHORT = {"services/booked-job-system/": "Never miss another job", "services/
              "services/ai-chatbots/": "Answer every lead, 24/7", "services/ai-automation/": "Hours of admin, automated",
              "services/web-app-development/": "React and Next.js apps", "services/laravel-php-development/": "Features, fixes and upgrades",
              "services/custom-website-design/": "New sites built from scratch", "services/website-redesign/": "Modernise without losing rankings",
-             "services/local-seo/": "Get found in Google Maps", "services/website-maintenance/": "Updates, backups and edits"}
+             "services/local-seo/": "Get found in Google Maps", "services/website-maintenance/": "Updates, backups and edits", "services/conversion-landing-pages/": "Pages built to convert clicks"}
 
 def mq_img(ctx, path, ic):
     slug = path.strip("/").split("/")[-1]
@@ -220,6 +222,7 @@ def page_hero(ctx, trail, eyebrow, h1, lead, ctas=True, photo=None):
     if ctas:
         btns = f'''<div class="btn-row"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get a free Lead Leak Audit {icon('arrow')}</a>
 <a class="btn btn-ghost" href="{ctx.u('pricing/')}">See pricing</a></div>'''
+    photo = PHOTO_ALIAS.get(photo, photo)
     fig = photo_figure(ctx, photo, "photo hero-photo", eager=True) if photo else ""
     if fig:
         ctx.og = photo
@@ -233,11 +236,14 @@ def page_hero(ctx, trail, eyebrow, h1, lead, ctas=True, photo=None):
     return html, bc_schema
 
 PHOTO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "assets", "img", "photos")
+PHOTO_ALIAS = {"conversion-landing-pages": "small-business-website-cost"}  # temporary: owner-supplied card image pending
 
 def has_photo(key):
+    key = PHOTO_ALIAS.get(key, key)
     return bool(key) and key in PHOTOS and os.path.exists(os.path.join(PHOTO_DIR, key + ".webp"))
 
 def photo_img(ctx, key, eager=False, sizes="(max-width: 700px) 100vw, 50vw"):
+    key = PHOTO_ALIAS.get(key, key)
     if not has_photo(key):
         return ""
     small = os.path.exists(os.path.join(PHOTO_DIR, key + "-800.webp"))
@@ -686,6 +692,7 @@ def svc_custom(ctx):
 <li><strong>Mobile first.</strong> Designed for the phone screen first, then scaled up for desktop.</li>
 <li><strong>SEO-ready structure.</strong> One page per service, proper headings, titles, meta descriptions, schema markup and an XML sitemap.</li>
 <li><strong>Trust built in.</strong> Reviews, credentials, guarantees and real photos placed where they help people decide.</li></ul>
+<p>Running ads or launching one offer? A <a href="{ctx.u('services/conversion-landing-pages/')}">conversion landing page</a> gives that campaign one focused page instead of sending clicks to your homepage.</p>
 <p>Already have a website that isn’t working? See our <a href="{ctx.u('services/website-redesign/')}">website redesign service</a>. Want to rank higher in your area after launch? Pair your new site with <a href="{ctx.u('services/local-seo/')}">local SEO</a>.</p>'''
     included = [("Custom design", "Unique layout and visuals that match your brand."),
                 ("Mobile-first build", "Fast, responsive pages that work on every device."),
@@ -708,8 +715,46 @@ def svc_custom(ctx):
         "Fast, mobile-first websites designed from scratch to turn local searches into calls, bookings and quote requests.",
         intro, included, who, faqs,
         (f"From ${P('starter')} setup", "As part of the Booked-Job System. Price agreed in writing before we start."),
-        [("services/website-redesign/", "Website Redesign"), ("services/local-seo/", "Local SEO"), ("services/website-maintenance/", "Website Care Plans"), ("pricing/", "Pricing")],
+        [("services/conversion-landing-pages/", "Conversion Landing Pages"), ("services/website-redesign/", "Website Redesign"), ("services/local-seo/", "Local SEO"), ("pricing/", "Pricing")],
         "Web design")
+
+
+@page("services/conversion-landing-pages/", "Conversion Landing Page Design for Ads & Products | Floruv",
+      f"Conversion landing pages for ads and product launches: one focused page with copy structure, lead form or booking, fast load times and A/B-ready sections. Included in the Booked-Job System from ${CONFIG['prices']['starter']} setup.", priority="0.9")
+def svc_landing(ctx):
+    p = "services/conversion-landing-pages/"
+    intro = f'''<h2>One page, one job: turn the click into a lead or a sale</h2>
+<p>Ads and product launches fail quietly when expensive clicks land on a homepage that tries to say everything. A <strong>conversion landing page</strong> is built around a single offer and a single next step, so the visitor who clicked your ad sees exactly what was promised and knows what to do next.</p>
+<h2>How we build landing pages that convert</h2>
+<ul><li><strong>Message match.</strong> The headline, offer and call to action continue the ad or campaign the visitor came from, with no detours.</li>
+<li><strong>Copy structure.</strong> Problem, offer, proof, how it works, price clarity, objections and FAQs, in the order a buyer actually decides.</li>
+<li><strong>Lead capture built in.</strong> Short forms, click-to-call, booking or checkout links, connected to your inbox or CRM so no enquiry sits unseen.</li>
+<li><strong>Fast on phones.</strong> Lightweight hand-built pages with compressed images, because slow pages waste ad spend.</li>
+<li><strong>A/B-ready.</strong> Headlines, hero sections and calls to action structured so variants can be tested without rebuilding the page.</li></ul>
+<p>Need the follow-up behind the form as well? Our <a href="{ctx.u('services/ai-chatbots/')}">AI chatbots</a> and <a href="{ctx.u('services/ai-automation/')}">AI automation</a> answer and chase every lead automatically, and a landing page is included in the <a href="{ctx.u('services/booked-job-system/')}">Booked-Job System</a> for home service firms. Agencies can also order landing pages through our <a href="{ctx.u('services/white-label-development/')}">white-label development</a> service.</p>'''
+    included = [("Offer & message match", "Headline and page flow matched to your ad or launch."),
+                ("Conversion copy structure", "Sections ordered around how buyers decide, with FAQs."),
+                ("Lead form or booking", "Short forms, click-to-call and booking links to your inbox or CRM."),
+                ("Mobile-first, fast build", "Lightweight code and compressed images for quick loads."),
+                ("Trust & proof sections", "Reviews, credentials and guarantees placed where they help."),
+                ("Tracking-ready", "Analytics and ad pixels connected so results are measurable."),
+                ("A/B-ready sections", "Headline and CTA variants testable without a rebuild."),
+                ("Thank-you & follow-up hooks", "Confirmation page and handover to your follow-up tools.")]
+    who = [("Advertisers", "Google, Meta or TikTok campaigns that need a page worthy of the click."),
+           ("Product launches", "One clear page for a new product, offer or waitlist."),
+           ("Local businesses", "Clinics, salons, restaurants and home services running a focused promotion.")]
+    faqs = [("How much does a conversion landing page cost?", f"A landing page is included in the Booked-Job System: Launch from ${P('starter')} setup plus ${P('care')}/month. Standalone landing page projects are quoted fixed-price in writing after a free Lead Leak Audit, and booking integration is a ${A('booking')} add-on where it is not already included."),
+            ("Can you write the copy?", "Yes. We structure and help write the copy around your offer, proof and FAQs. You review and approve everything before launch."),
+            ("Will it connect to my CRM or booking tool?", "Yes. Forms can deliver to your inbox, CRM, calendar or booking system, and we connect analytics and ad tracking pixels at launch."),
+            ("How fast can a landing page go live?", "A single focused page typically launches in about a week once copy and assets are approved. Campaign deadlines are agreed in writing before we start."),
+            ("Do you guarantee conversions or sales?", "No. We build the page to convert, make results measurable, and structure it for A/B testing, but no honest provider can guarantee ad results.")]
+    return service_page(ctx, p, "Conversion Landing Pages", "Conversion landing pages",
+        "Conversion landing pages for ads and product launches",
+        "One focused page built to turn ad clicks into leads, bookings and sales, with copy structure, lead capture and fast load times.",
+        intro, included, who, faqs,
+        (f"From ${P('starter')} setup", "Included in the Booked-Job System. Standalone pages quoted fixed-price in writing."),
+        [("services/custom-website-design/", "Custom Website Design"), ("services/booked-job-system/", "Booked-Job System"), ("services/ai-chatbots/", "AI Chatbots"), ("pricing/", "Pricing")],
+        "Landing page design")
 
 @page("services/website-redesign/", "Website Redesign Services for Small Businesses | Floruv",
       "Website redesign services that turn outdated, slow small business websites into fast, modern sites, while protecting your Google rankings. Free Lead Leak Audit.", priority="0.9")
@@ -1145,6 +1190,7 @@ def svc_booked_job(ctx):
 <li><strong>Answered.</strong> Missed-call text-back and instant form follow-up, so every lead gets a reply in seconds, even after hours.</li>
 <li><strong>Followed up.</strong> Quote follow-up sequences and an AI assistant trained on your approved services, areas and FAQs, with human handover.</li>
 <li><strong>Measured.</strong> Monthly care, monitoring and a plain-English report on calls, leads and bookings. No ranking or lead guarantees, just numbers you can judge.</li></ul>
+<p>Driving paid traffic to one offer? Pair the system with a <a href="{ctx.u('services/conversion-landing-pages/')}">conversion landing page</a> so ad clicks land on a page built for that single job, with follow-up already connected.</p>
 <p>Not sure where your leaks are? Start with a <a href="{ctx.u('free-website-audit/')}">free Lead Leak Audit</a>. We check your website, Google profile, reviews, missed calls and follow-up by hand and show you the fixes that matter most.</p>"""
     included = [("Conversion website or landing page", "Mobile-first, click-to-call, built around quote and booking requests."),
                 ("Google Business Profile foundation", "Categories, services, areas, photos and posts set up properly."),
@@ -1180,7 +1226,7 @@ def svc_white_label(ctx):
 <ul><li><strong>Laravel & PHP:</strong> new apps, custom features, API integrations, bug fixes and upgrades.</li>
 <li><strong>React & Next.js:</strong> web apps, dashboards, portals and marketing sites.</li>
 <li><strong>WordPress:</strong> builds, redesigns, speed and security fixes, WooCommerce changes.</li>
-<li><strong>Landing pages:</strong> conversion pages for your clients’ campaigns, built fast.</li>
+<li><strong>Landing pages:</strong> <a href="{ctx.u('services/conversion-landing-pages/')}">conversion landing pages</a> for your clients’ campaigns, built fast.</li>
 <li><strong>Automation & AI:</strong> lead follow-up, missed-call text-back, review requests and AI assistants for your local-business clients.</li></ul>
 <h2>How the partnership works</h2>
 <ul><li><strong>Paid pilot first.</strong> One fixed-price pilot sprint with written scope, so you can judge quality and communication before committing.</li>
