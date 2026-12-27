@@ -461,7 +461,7 @@ HOME_FAQ = [
 ]
 
 @page("", "Booked-Job System for Home Service Businesses | Floruv",
-      "Floruv helps HVAC, plumbing, roofing and electrical firms stop losing jobs to missed calls and slow follow-up: website, Google profile, reviews, text-back and AI follow-up in one system. Free Lead Leak Audit.",
+      "Floruv helps HVAC, plumbing, roofing and electrical firms stop losing jobs to missed calls: website, Google profile, text-back and AI follow-up in one system.",
       priority="1.0")
 def home(ctx):
     svc_links = "".join(f'<a class="explore-card" href="{ctx.u(p)}"><span class="icon-tile">{icon(ic)}</span><span><strong>{n}</strong><small>{SVC_SHORT[p]}</small></span>{icon("arrow")}</a>' for p, n, ic, d in SERVICES)
@@ -720,7 +720,7 @@ def svc_custom(ctx):
 
 
 @page("services/conversion-landing-pages/", "Conversion Landing Page Design for Ads & Products | Floruv",
-      f"Conversion landing pages for ads and product launches: one focused page with copy structure, lead form or booking, fast load times and A/B-ready sections. Included in the Booked-Job System from ${CONFIG['prices']['starter']} setup.", priority="0.9")
+      f"Conversion landing pages for ads and launches: one focused page with lead form or booking, fast load times and A/B-ready sections, from ${CONFIG['prices']['starter']} setup.", priority="0.9")
 def svc_landing(ctx):
     p = "services/conversion-landing-pages/"
     intro = f'''<h2>One page, one job: turn the click into a lead or a sale</h2>
@@ -793,7 +793,7 @@ def svc_redesign(ctx):
         "Website redesign")
 
 @page("services/local-seo/", "Local SEO Services for Small Businesses | Floruv",
-      f"Local SEO for home service businesses: Google Business Profile, local pages, citations and reviews. Included in Growth and Scale Booked-Job System plans from ${CONFIG['prices']['seo']}/month.", priority="0.9")
+      f"Local SEO for home service businesses: Google Business Profile, local pages, citations and reviews. In Growth and Scale plans from ${CONFIG['prices']['seo']}/month.", priority="0.9")
 def svc_seo(ctx):
     p = "services/local-seo/"
     intro = f'''<h2>Show up when nearby customers search</h2>
@@ -1058,7 +1058,7 @@ def svc_chatbots(ctx):
         "AI chatbot development")
 
 @page("services/ai-automation/", "AI Automation Services for Small Businesses | Floruv",
-      "Missed-call text-back, instant lead follow-up, quote follow-up, review requests and reminders for home service businesses. The follow-up engine inside the Booked-Job System.", priority="0.9")
+      "Missed-call text-back, instant lead follow-up, quote follow-up and review requests for home service businesses — the Booked-Job System follow-up engine.", priority="0.9")
 def svc_automation(ctx):
     p = "services/ai-automation/"
     intro = f"""<h2>Most small businesses use AI. Few have it doing real work.</h2>
@@ -1180,8 +1180,8 @@ def svc_laravel(ctx):
 
 
 # ---------- PRIMARY OFFER + WHITE-LABEL LANE
-@page("services/booked-job-system/", "Booked-Job System for HVAC, Plumbing, Roofing & Electrical Firms | Floruv",
-      "Stop losing jobs to missed calls and slow follow-up. Website, Google profile, reviews, missed-call text-back, instant lead follow-up and AI assistant in one system, from $995 setup.", priority="1.0")
+@page("services/booked-job-system/", "Booked-Job System for HVAC, Plumbing & Roofing Firms | Floruv",
+      "Stop losing jobs to missed calls and slow follow-up. Website, Google profile, reviews, text-back and AI assistant in one system, from $995 setup.", priority="1.0")
 def svc_booked_job(ctx):
     p = "services/booked-job-system/"
     intro = f"""<h2>You don’t need more marketing. You need to stop leaking the leads you already get.</h2>
@@ -1219,8 +1219,8 @@ def svc_booked_job(ctx):
         [("free-website-audit/", "Free Lead Leak Audit"), ("pricing/", "Pricing"), ("services/local-seo/", "Local SEO"), ("services/ai-automation/", "AI Automation")],
         "Lead capture and follow-up system")
 
-@page("services/white-label-development/", "White-Label Laravel, React & WordPress Development for Agencies | Floruv",
-      "White-label fulfilment for US, UK and EU agencies: Laravel, React, WordPress, landing pages and automation under your brand, NDA-friendly, starting with a fixed-price paid pilot.", priority="0.9")
+@page("services/white-label-development/", "White-Label Laravel, React & WordPress for Agencies | Floruv",
+      "White-label fulfilment for US, UK and EU agencies: Laravel, React and WordPress under your brand, NDA-friendly, starting with a fixed-price paid pilot.", priority="0.9")
 def svc_white_label(ctx):
     p = "services/white-label-development/"
     intro = f"""<h2>Your agency sells it. We build it. Your client never knows.</h2>
@@ -1298,7 +1298,7 @@ AUDIT_FAQ = [
 ]
 
 @page("free-website-audit/", "Free Lead Leak Audit for Home Service Businesses | Floruv",
-      "Free Lead Leak Audit for HVAC, plumbing, roofing and electrical firms: website, Google profile, reviews, missed calls and lead follow-up checked by hand, with clear next steps.", priority="0.9")
+      "Free Lead Leak Audit for HVAC, plumbing, roofing and electrical firms: website, Google profile, reviews and lead follow-up checked by hand.", priority="0.9")
 def audit(ctx):
     bc_html, bc = breadcrumbs(ctx, [("free-website-audit/", "Free Lead Leak Audit")])
     body = f'''<section class="page-hero"><div class="container">{bc_html}
