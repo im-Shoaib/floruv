@@ -28,7 +28,7 @@ PHOTOS = {
     "website-maintenance": dict(ratio=LAND, alt="Monthly website care report with uptime, backups and health score"),
     "ai-chatbots": dict(ratio=LAND, alt="AI assistant chat booking an AC repair appointment"),
     "ai-automation": dict(ratio=LAND, alt="Lead follow-up automation workflow with missed-call text-back"),
-    "web-app-development": dict(ratio=LAND, alt="Developer building a web app dashboard"),
+    "web-app-development": dict(ratio=LAND, alt="Rental web app with tenant portal on phone and listings map"),
     "laravel-php-development": dict(ratio=LAND, alt="Custom Laravel operations dashboard with orders and revenue"),
     "small-business-website-cost": dict(ratio=LAND, alt="Small business owner on the phone while working on a laptop", credit="Vitaly Gariev", unsplash="1753164597612-5e71b83fda91"),
     "website-vs-google-business-profile": dict(ratio=LAND, alt="Local shop front with a bicycle parked outside", credit="Tem Rysh", unsplash="1528698827591-e19ccd7bc23d"),
