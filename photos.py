@@ -22,7 +22,7 @@ PHOTOS = {
     "real-estate-website-design": dict(ratio=LAND, alt="Real estate agent shaking hands over a house model and keys", credit="Tuấn 123", unsplash="1781229771042-2a859f8f8022"),
     "law-firm-website-design": dict(ratio=LAND, alt="Lawyers meeting a client to sign documents", credit="Vitaly Gariev", unsplash="1758518731462-d091b0b4ed0d"),
     "custom-website-design": dict(ratio=LAND, alt="Custom roofing company website shown on desktop and phone"),
-    "website-redesign": dict(ratio=LAND, alt="Designer comparing an old website layout with a fresh redesign"),
+    "website-redesign": dict(ratio=LAND, alt="Travel website rebuilt from WordPress to custom Laravel, desktop and phone"),
     "local-seo": dict(ratio=LAND, alt="Customer finding a local business on a phone map"),
     "website-maintenance": dict(ratio=LAND, alt="Technician monitoring website health and security"),
     "ai-chatbots": dict(ratio=LAND, alt="AI assistant chat booking an AC repair appointment"),
@@ -33,6 +33,6 @@ PHOTOS = {
     "website-vs-google-business-profile": dict(ratio=LAND, alt="Local shop front with a bicycle parked outside", credit="Tem Rysh", unsplash="1528698827591-e19ccd7bc23d"),
     "website-not-getting-leads": dict(ratio=LAND, alt="Shop owner standing in his store", credit="Centre for Ageing Better", unsplash="1764173039192-2bbd508d5211"),
     "booked-job-system": dict(ratio=LAND, alt="Booked-Job System dashboard with leads, bookings and missed-call text-back"),
-    "white-label-development": dict(ratio=LAND, alt="Development team building a client website together"),
+    "white-label-development": dict(ratio=LAND, alt="White-label website projects delivered for agency partners"),
     "about": dict(ratio=LAND, alt="Web development workspace with computer screens", credit="Lee Campbell", unsplash="1467232004584-a241de8bcf5d"),
 }
