@@ -9,6 +9,79 @@ Every statistic links to its source in the post's `sources` list.
 
 BLOG_POSTS = [
     dict(
+        slug="white-label-web-development-cost-agencies",
+        title="How Much Does White-Label Web Development Cost? Agency Pricing Explained",
+        seo_title="White-Label Web Development Cost for Agencies | Floruv",
+        desc="White-label web development pricing for agencies: fixed-price pilots, project quotes, hourly blocks and monthly capacity, compared fairly.",
+        date="2026-12-28", read_min=6, category="Agency Partners",
+        excerpt="Fixed-price pilot, project quote, hourly block or monthly capacity? The four ways agencies buy white-label development, what is usually excluded, and how to compare two quotes fairly.",
+        toc=[("short-answer", "The short answer"), ("four-models", "The four pricing models"), ("floruv-pricing", "How Floruv prices white-label work"), ("excluded", "What is usually excluded"), ("margin", "How agencies protect their margin"), ("compare", "How to compare two quotes fairly"), ("pilot", "Why the pilot is paid")],
+        body="""
+<h2 id="short-answer">The short answer</h2>
+<p>White-label web development is usually bought one of four ways: a <strong>fixed-price paid pilot</strong>, a <strong>fixed project quote</strong>, an <strong>hourly block</strong> for small or out-of-scope tasks, or <strong>reserved monthly capacity</strong> once the relationship is proven. At Floruv, pilot and project work is quoted fixed-price in writing before we start, and out-of-scope tasks can be hourly from <strong>$75 an hour</strong> with a minimum block agreed up front. Your agency sets the price your client pays; we invoice your agency at the agreed wholesale scope.</p>
+<p>That structure is deliberate. A fixed quote protects your margin because the wholesale cost is known before you sell. Hourly work is kept for the small, unpredictable tasks where a fixed quote would be guesswork for both sides.</p>
+
+<h2 id="four-models">The four pricing models</h2>
+<div class="table-wrap"><table class="compare-table">
+<thead><tr><th scope="col">Model</th><th scope="col">How it works</th><th scope="col">Best for</th><th scope="col">Watch out for</th></tr></thead>
+<tbody>
+<tr><td><strong>Paid pilot</strong></td><td>One small, real deliverable at a fixed price with acceptance checks</td><td>Testing a new partner before a client project depends on them</td><td>Pilots so small they test nothing, or free trials that attract the wrong partners</td></tr>
+<tr><td><strong>Fixed project quote</strong></td><td>Written scope, fixed wholesale price, staging review before delivery</td><td>Landing pages, WordPress builds, Laravel features with a clear brief</td><td>Vague scope: the quote is only as honest as the brief behind it</td></tr>
+<tr><td><strong>Hourly block</strong></td><td>Pre-agreed rate and minimum block for fixes and small changes</td><td>Bug fixes, small features, out-of-scope requests mid-project</td><td>Open-ended hours with no estimate or cap per task</td></tr>
+<tr><td><strong>Monthly capacity</strong></td><td>A reserved block of delivery capacity each month</td><td>Agencies with steady overflow who need predictable turnaround</td><td>Paying for capacity before the pilot has proven quality and communication</td></tr>
+</tbody></table></div>
+<p>Most healthy partnerships move through these in order: pilot first, then projects, then capacity if the pipeline justifies it. Jumping straight to a retainer with an untested partner is how agencies end up paying for capacity they cannot trust with a client deadline.</p>
+
+<h2 id="floruv-pricing">How Floruv prices white-label work</h2>
+<ul>
+<li><strong>Pilot and projects:</strong> fixed price in writing, agreed before work begins. No invoice surprises mid-build.</li>
+<li><strong>Out-of-scope tasks:</strong> hourly from $75 an hour with a minimum block, agreed before we start — never added silently to a fixed quote.</li>
+<li><strong>Your margin stays yours:</strong> you price the work to your client however you choose. Floruv invoices your agency, never your client, and works under NDA and non-solicitation.</li>
+<li><strong>Stacks covered:</strong> Laravel and PHP, React, WordPress, conversion landing pages, and lead follow-up automation. The full menu is on our <a href="{WHITE}">white-label development page</a>.</li>
+</ul>
+<p>We do not publish a wholesale rate card, because an honest fixed quote depends on the brief: designs supplied or not, integrations, existing code quality, and deadline. What we can promise is the process — a written scope and price before you commit, so you can sell with your margin already protected. If you are new to white-label fulfilment, start with our <a href="{POST:white-label-web-development-for-agencies}">complete guide to white-label development for agencies</a>.</p>
+
+<h2 id="excluded">What is usually excluded</h2>
+<p>Whichever partner you choose, check whether these sit inside the quote or outside it:</p>
+<ul>
+<li><strong>Copywriting and design</strong>, unless the partner explicitly includes them. Most fulfilment partners build from your designs and copy.</li>
+<li><strong>Hosting, domains and third-party licences</strong> — usually billed to your agency or client directly, at cost.</li>
+<li><strong>Content entry beyond an agreed amount</strong>, stock imagery, and paid plugins or themes.</li>
+<li><strong>Rush turnaround</strong> that displaces other booked work.</li>
+<li><strong>Post-launch changes</strong> outside the acceptance checks — these belong in an hourly block or a care arrangement, agreed in advance.</li>
+</ul>
+<p>None of these exclusions is unreasonable. What is unreasonable is discovering them on the invoice. A good quote names them up front.</p>
+
+<h2 id="margin">How agencies protect their margin</h2>
+<p>Your margin is simply the gap between what your client pays you and the wholesale cost you agreed with your partner. It breaks in three predictable places: scope creep you absorb instead of re-quoting, rework caused by a vague brief, and client revisions that were never in the original scope.</p>
+<p><em>Illustrative example only (not a client result): if you sell a landing page project to your client for $2,500 and the agreed wholesale build is $1,200, your gross margin is $1,300 before your own account management time. That margin survives only if extra client requests are quoted as extras — to the client and with your partner — instead of quietly absorbed.</em></p>
+<p>The practical rules: get the wholesale quote in writing before you finalise the client price, mirror the partner's scope limits in your client proposal, and agree revision rounds on both sides of the chain.</p>
+
+<h2 id="compare">How to compare two quotes fairly</h2>
+<ol>
+<li><strong>Same scope?</strong> Line up deliverables, page counts, integrations and revision rounds. The cheaper quote often excludes something the other includes.</li>
+<li><strong>Who writes the code, and who reviews it?</strong> Named people and a QA step beat a vague promise of a "team".</li>
+<li><strong>Staging and acceptance checks:</strong> will you review on staging against written criteria before your client sees anything?</li>
+<li><strong>NDA and non-solicitation:</strong> in writing, before access is shared — not promised verbally.</li>
+<li><strong>What happens when something breaks after launch?</strong> A defined fix window and an hourly route for everything else.</li>
+<li><strong>Communication rhythm:</strong> one point of contact, async written updates you can forward, and honest time-zone expectations.</li>
+</ol>
+<p>If one quote is dramatically cheaper than the others, ask what is being cut: testing, communication, seniority, or the margin that keeps the partner in business. All four eventually become your problem in front of your client.</p>
+
+<h2 id="pilot">Why the pilot is paid</h2>
+<p>A free trial tests whether a partner will work for free. A paid pilot tests what actually matters: communication, code quality, deadlines and handover, on a real deliverable with acceptance checks. Serious partners charge for pilots because their time is booked by paying agencies — and because a partner who works free to win you will cut corners somewhere to afford it.</p>
+<p>Floruv provides white-label Laravel, React and WordPress fulfilment for agencies in the US, UK and EU. Average client rating 4.9/5 from published client reviews; 500+ projects delivered across freelance and direct client work. To scope a fixed-price pilot, see our <a href="{WHITE}">white-label development page</a> or <a href="{CONTACT}">contact us</a> with the brief.</p>
+""",
+        faqs=[("Do you publish a wholesale rate card?", "No. Pilot and project work is quoted fixed-price in writing from your brief, because an honest quote depends on designs, integrations, existing code and deadline. Out-of-scope tasks can be hourly from $75 an hour with a minimum block agreed up front."),
+              ("Can we white-label your pricing to our client?", "Yes. You set the client price and keep the margin; Floruv invoices your agency at the agreed wholesale scope and never contacts your client."),
+              ("What does a paid pilot include?", "One small, real deliverable with a written scope, fixed price, deadline and acceptance checks, delivered on staging for your review before any ongoing arrangement."),
+              ("Are there minimums?", "Hourly work has a minimum block, agreed before we start. Pilot and project work has no retainer requirement: you commit to one scoped piece at a time until monthly capacity makes sense for both sides."),
+              ("Will you contact our clients directly?", "No. Floruv works under NDA and non-solicitation: your agency owns the client relationship, and we do not pitch or accept work from your clients.")],
+        sources=[],
+        related=["services/white-label-development/", "services/laravel-php-development/", "services/web-app-development/", "contact/"],
+    ),
+
+    dict(
         slug="missed-call-text-back-cost-home-service",
         title="How Much Does a Missed-Call Text-Back and Follow-Up System Cost?",
         seo_title="Missed-Call Text-Back Cost for Home-Service Companies | Floruv",
@@ -61,7 +134,7 @@ BLOG_POSTS = [
 <p>Launch is the wrong choice if your website itself is losing visitors before they ever call — text-back cannot fix a page nobody trusts. Growth is more than you need if you only want the phone covered and your site already converts well. Scale only makes sense with multiple locations or a large service area. If you are not sure which problem you actually have, start with the free audit below instead of guessing.</p>
 
 <h2 id="start-audit">Start with the audit</h2>
-<p>Our <a href="{AUDIT}">Free Lead Leak Audit</a> checks your call handling, form response, Google presence, reviews and website conversion, and shows the top fixes in priority order — before you spend anything with us or anyone else. The system itself is explained on the <a href="{BOOKED}">Booked-Job System page</a>. For the follow-up mechanics, see our <a href="{POST:speed-to-lead-missed-call-text-back-contractors}">speed-to-lead guide for contractors</a> and the full <a href="{POST:missed-lead-problem-home-service-companies}">missed-lead problem guide</a>.</p>
+<p>Our <a href="{AUDIT}">Free Lead Leak Audit</a> checks your call handling, form response, Google presence, reviews and website conversion, and shows the top fixes in priority order — before you spend anything with us or anyone else. The text-back service itself is explained on our <a href="{MISSED}">missed-call text-back page</a>, and the full system on the <a href="{BOOKED}">Booked-Job System page</a>. For the follow-up mechanics, see our <a href="{POST:speed-to-lead-missed-call-text-back-contractors}">speed-to-lead guide for contractors</a> and the full <a href="{POST:missed-lead-problem-home-service-companies}">missed-lead problem guide</a>.</p>
 """,
         faqs=[("Is there a monthly fee, or is it one-time?", "Both. Setup builds and tests the system; the monthly plan covers care, monitoring, follow-up management and reporting. Tool and usage fees are billed at cost on top, agreed before launch."),
               ("What is the cheapest way to start?", "Launch at $995 setup + $149/month covers the essentials: a converting page, Google profile foundation, missed-call text-back and instant follow-up. It is the wrong start only if your real problem is the website itself — the audit will tell you."),
@@ -69,7 +142,7 @@ BLOG_POSTS = [
               ("Do I need a new website to fix missed calls?", "Not necessarily. Text-back and follow-up can be added to many existing sites. A rebuild helps when the pages themselves are not converting."),
               ("Will this guarantee more booked jobs?", "No, and be cautious of anyone who guarantees that. It removes response-time leaks between the enquiries you already earn and the jobs you could already win, and reports calls, leads and bookings monthly so you can judge it yourself.")],
         sources=[],
-        related=["services/booked-job-system/", "pricing/", "free-website-audit/"],
+        related=["services/missed-call-text-back/", "services/booked-job-system/", "pricing/", "free-website-audit/"],
     ),
     dict(
         slug="white-label-web-development-for-agencies",
@@ -139,11 +212,11 @@ BLOG_POSTS = [
 </ul>
 <p>Floruv provides white-label Laravel, React and WordPress fulfilment for agencies in the US, UK and EU. Average client rating 4.9/5 from published client reviews; 500+ projects delivered across freelance and direct client work. To discuss a paid pilot, see our <a href="{WHITE}">white-label development page</a> or <a href="{CONTACT}">contact us</a>.</p>
 """,
-        faqs=[("Will you contact our clients directly?", "No. Floruv works under NDA and non-solicitation: your agency owns the client relationship, and we do not pitch or accept work from your clients."),
+        faqs=[("Will Floruv ever contact our clients directly?", "No. Floruv works under NDA and non-solicitation: your agency owns the client relationship, and we do not pitch or accept work from your clients."),
               ("Can we start with a small paid pilot?", "Yes — that is the recommended start. A pilot is one scoped deliverable with acceptance checks, so you can judge communication, quality and deadlines before trusting us with a full client project. Pilot scope and price are agreed in writing before work begins."),
               ("Which stacks do you cover?", "Laravel and PHP, React, WordPress, landing pages, and lead follow-up automation. That is the menu; we would rather be deep there than shallow everywhere."),
               ("Where is the team based?", "Pakistan (GMT+5), serving agencies in the US, UK and EU. Work is async-first with written updates, and progress is usually ready for review when your day starts."),
-              ("Can we white-label your pricing to our client?", "Yes. You set the client price and margin; Floruv invoices your agency at the agreed wholesale scope.")],
+              ("Can we put our own pricing on white-label work?", "Yes. You set the client price and margin; Floruv invoices your agency at the agreed wholesale scope.")],
         sources=[],
         related=["services/white-label-development/", "services/laravel-php-development/", "services/web-app-development/", "contact/"],
     ),
@@ -313,14 +386,14 @@ BLOG_POSTS = [
 <h2 id="audit">Start with the audit</h2>
 <p>Before buying anything — from us or anyone — find out where your leads actually leak. Our <a href="{AUDIT}">Free Lead Leak Audit</a> checks your call handling, form response, Google presence, reviews and website conversion, and shows you the top fixes in priority order. If your follow-up is already tight, we’ll tell you. If it isn’t, you’ll know exactly what to fix first.</p>
 """,
-        faqs=[("What is missed-call text-back?", "Missed-call text-back automatically sends a text message to a caller whose call you missed, so the conversation can continue by text instead of ending at voicemail. In the US it requires documented consent handling and A2P 10DLC registration for business messaging, plus a working opt-out on every message."),
-              ("How fast should a contractor respond to a new lead?", "As fast as operationally possible — an automated acknowledgement immediately, and a human response within your stated business hours. The goal is minutes, not hours, because customers typically contact more than one company and the first useful response usually gets the conversation."),
-              ("Do I need a new website to fix missed leads?", "Not necessarily. Text-back, instant alerts and follow-up sequences can be added to many existing websites. A new or rebuilt site helps when the pages themselves aren’t converting visitors into calls and enquiries — an audit will tell you which problem you actually have."),
-              ("Can an AI assistant book jobs for my company?", "It can capture job details, ask qualification questions you’ve approved, and book a visit or request a callback according to rules you set — with honest disclosure that it’s an assistant and a handoff to a human for anything outside those rules, including emergencies."),
-              ("Will a follow-up system guarantee more booked jobs?", "No — and be cautious of anyone who guarantees that. A follow-up system removes response-time leaks so more of the enquiries you already receive turn into conversations. Demand, pricing and closing remain your business’s strengths to bring."),
-              ("What does the Booked-Job System cost?", "Launch is $995 setup + $149/mo, Growth is $1,295 setup + $297/mo, and Scale is $2,995 setup + $497/mo. See our <a href=\"{PRICING}\">pricing page</a> for what’s included in each plan.")],
+        faqs=[("What is missed-call text-back for contractors?", "Missed-call text-back automatically sends a text message to a caller whose call you missed, so the conversation can continue by text instead of ending at voicemail. In the US it requires documented consent handling and A2P 10DLC registration for business messaging, plus a working opt-out on every message."),
+              ("How quickly should a home service company respond to a lead?", "As fast as operationally possible — an automated acknowledgement immediately, and a human response within your stated business hours. The goal is minutes, not hours, because customers typically contact more than one company and the first useful response usually gets the conversation."),
+              ("Can I fix missed leads without rebuilding my website?", "Not necessarily. Text-back, instant alerts and follow-up sequences can be added to many existing websites. A new or rebuilt site helps when the pages themselves aren’t converting visitors into calls and enquiries — an audit will tell you which problem you actually have."),
+              ("Can an AI assistant help book jobs for my company?", "It can capture job details, ask qualification questions you’ve approved, and book a visit or request a callback according to rules you set — with honest disclosure that it’s an assistant and a handoff to a human for anything outside those rules, including emergencies."),
+              ("Does faster follow-up guarantee more booked jobs?", "No — and be cautious of anyone who guarantees that. A follow-up system removes response-time leaks so more of the enquiries you already receive turn into conversations. Demand, pricing and closing remain your business’s strengths to bring."),
+              ("How much is the Booked-Job System for contractors?", "Launch is $995 setup + $149/mo, Growth is $1,295 setup + $297/mo, and Scale is $2,995 setup + $497/mo. See our <a href=\"{PRICING}\">pricing page</a> for what’s included in each plan.")],
         sources=[],
-        related=["services/booked-job-system/", "pricing/", "free-website-audit/"],
+        related=["services/missed-call-text-back/", "services/booked-job-system/", "pricing/", "free-website-audit/"],
     ),
     # ------------------------------------------------------------------ 1
     dict(

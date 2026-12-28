@@ -34,6 +34,8 @@ PHOTOS = {
     "website-vs-google-business-profile": dict(ratio=LAND, alt="Local shop front with a bicycle parked outside", credit="Tem Rysh", unsplash="1528698827591-e19ccd7bc23d"),
     "website-not-getting-leads": dict(ratio=LAND, alt="Shop owner standing in his store", credit="Centre for Ageing Better", unsplash="1764173039192-2bbd508d5211"),
     "booked-job-system": dict(ratio=LAND, alt="Booked-Job System dashboard with leads, bookings and missed-call text-back"),
+    "missed-call-text-back": dict(ratio=LAND, alt="Missed-call text-back workflow: missed call detected, then an SMS follow-up is sent"),
+    "electrician-website-design": dict(ratio=LAND, alt="Tradesperson in a hard hat and safety gear on a job site", credit="Jeriden Villegas", unsplash="1589939705384-5185137a7f0f"),
     "white-label-development": dict(ratio=LAND, alt="White-label website projects delivered for agency partners"),
     "about": dict(ratio=LAND, alt="Web development workspace with computer screens", credit="Lee Campbell", unsplash="1467232004584-a241de8bcf5d"),
 }

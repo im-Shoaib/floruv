@@ -15,7 +15,7 @@ CONFIG = {
     "name": "Floruv",
     "email": "floruvdigital@gmail.com",
     "founder": "Shoaib Ahmad",
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "prices": {                                  # Booked-Job System prices shown on the site (USD)
         "starter": "995",        # Launch system setup (one-time)
         "growth": "1,295",       # Growth system setup (one-time)
@@ -84,6 +84,8 @@ def icon(name, cls=""):
 SERVICES = [
     ("services/booked-job-system/", "Booked-Job System", "phone",
      "For HVAC, plumbing, roofing and electrical firms: website, Google profile, reviews, missed-call text-back and instant lead follow-up in one system."),
+    ("services/missed-call-text-back/", "Missed-Call Text-Back", "phone",
+     "Every missed call gets an instant text with a booking link, so the conversation continues instead of moving to the next company."),
     ("services/white-label-development/", "White-Label Development", "layers",
      "For US, UK and EU agencies: Laravel, React, WordPress, landing pages and automation fulfilment under your brand, starting with a paid pilot."),
     ("services/custom-website-design/", "Custom Website Design", "monitor",
@@ -168,10 +170,10 @@ def breadcrumbs(ctx, trail):
 
 def cta_band(ctx, title="Find out where your leads are leaking.",
              text="Get a free Lead Leak Audit: we check your website, Google profile, reviews, missed calls and lead follow-up, then show you the fixes that matter most.",
-             btn="Get my free Lead Leak Audit"):
+             btn="Get my free Lead Leak Audit", href="free-website-audit/"):
     return f'''<section class="section" aria-label="Get started"><div class="container">
 <div class="cta-band metal"><div><h2>{title}</h2><p>{text}</p></div>
-<div class="cta-actions"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">{btn} {icon('arrow')}</a>
+<div class="cta-actions"><a class="btn btn-primary" href="{ctx.u(href)}">{btn} {icon('arrow')}</a>
 <a class="btn btn-light" href="{ctx.u('contact/')}">Talk to us</a></div><span class="ring" aria-hidden="true"></span></div>
 </div></section>'''
 
@@ -190,7 +192,7 @@ def service_cards(ctx, exclude=None, variant=True):
     cls = "g-4" if len(out) == 4 else "g-3"
     return f'<div class="grid {cls} m-scroll">{"".join(out)}</div>'
 
-SVC_SHORT = {"services/booked-job-system/": "Never miss another job", "services/white-label-development/": "Fulfilment under your brand",
+SVC_SHORT = {"services/booked-job-system/": "Never miss another job", "services/missed-call-text-back/": "Missed call? Instant text back", "services/white-label-development/": "Fulfilment under your brand",
              "services/ai-chatbots/": "Answer every lead, 24/7", "services/ai-automation/": "Hours of admin, automated",
              "services/web-app-development/": "React and Next.js apps", "services/laravel-php-development/": "Features, fixes and upgrades",
              "services/custom-website-design/": "New sites built from scratch", "services/website-redesign/": "Modernise without losing rankings",
@@ -873,7 +875,7 @@ def fill(ctx, text):
            "{LOCAL_SEO}": ctx.u("services/local-seo/"), "{REDESIGN}": ctx.u("services/website-redesign/"),
            "{CUSTOM}": ctx.u("services/custom-website-design/"), "{CARE}": ctx.u("services/website-maintenance/"),
            "{WORK}": ctx.u("work/"), "{AUDIT}": ctx.u("free-website-audit/"),
-           "{BOOKED}": ctx.u("services/booked-job-system/"),
+           "{BOOKED}": ctx.u("services/booked-job-system/"), "{MISSED}": ctx.u("services/missed-call-text-back/"),
            "{WHITE}": ctx.u("services/white-label-development/")}
     for k, v in rep.items():
         text = text.replace(k, v)
@@ -884,7 +886,7 @@ def fill(ctx, text):
     return text
 
 @page("industries/", "Website Design for Local Businesses by Industry | Floruv",
-      "Websites built for how local businesses win customers: contractors, roofers, plumbers, cleaners, dentists, clinics, salons, restaurants, realtors and law firms.", priority="0.8")
+      "Websites built for how local businesses win customers: contractors, roofers, HVAC, plumbers, electricians, cleaners, dentists, clinics, salons and law firms.", priority="0.8")
 def industries_hub(ctx):
     hero, bc = page_hero(ctx, [("industries/", "Industries")], "Industries",
         "Website design for local businesses in every industry",
@@ -903,7 +905,7 @@ def industry_page(ctx, d):
     hero, bc = page_hero(ctx, [("industries/", "Industries"), (path, d["label"])], "Industry websites", d["h1"], d["lead"], photo=INDUSTRY_PHOTO.get(d["slug"], d["slug"]))
     _idx = [o["slug"] for o in INDUSTRY_DATA].index(d["slug"])
     others = [INDUSTRY_DATA[(_idx + k) % len(INDUSTRY_DATA)] for k in range(1, 7)]
-    short = d["h1"].replace(" website design", "").replace(" design", "")
+    short = d["h1"].split(" that ")[0].replace(" website design", "").replace(" design", "")
     asks = "".join(f'<li><span class="num">{i + 1:02d}</span><p>{a}</p></li>' for i, a in enumerate(x["asks"]))
     pages_list = "".join(f'<li>{icon("check")}<span>{p}</span></li>' for p in x["pages"])
     mistakes = "".join(f'<article class="card"><span class="tag">Mistake {i + 1}</span><h3>{t}</h3><p>{why}</p></article>' for i, (t, why) in enumerate(x["mistakes"]))
@@ -918,7 +920,7 @@ def industry_page(ctx, d):
 <p>Your website should answer these four questions in seconds. We build every page around them.</p></div>
 <ol class="ask-list m-scroll">{asks}</ol></div></section>
 <section class="section"><div class="container two-col"><div class="main">
-<h2 class="h2">Pages every {short.lower()} website needs</h2>
+<h2 class="h2">Pages every {short if short.isupper() else short.lower()} website needs</h2>
 <p class="lead" style="margin:.75rem 0 1.5rem">A clear structure helps customers find answers fast, and gives Google one strong page for each search you want to win.</p>
 <ul class="page-list">{pages_list}</ul></div>
 <aside class="side"><div class="card"><h3>What your customers type into Google</h3><p>Real search patterns we structure pages around (we swap in your city):</p>
@@ -970,7 +972,7 @@ c.forEach(function(k){{k.hidden=!(f==='all'||k.getAttribute('data-cat')===f);}})
 
 # ---------- PRICING
 PRICING_FAQ = [
-    ("How much does the Booked-Job System cost?",
+    ("What are the Booked-Job System setup and monthly prices?",
      f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth is ${P('growth')} setup plus ${P('seo')} a month. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month."),
     ("Are there any hidden costs?", "No. You get a written quote before we start. The only other costs are your domain name and, if you don’t take a care plan, your own hosting."),
     ("Do you require a deposit?", "Yes. We usually take 50% to begin and 50% before launch. Care plans and SEO are billed monthly."),
@@ -1032,7 +1034,7 @@ def svc_chatbots(ctx):
 <h2>Built carefully, so it never embarrasses you</h2>
 <p>We use leading AI models from OpenAI or Anthropic, or a proven platform when that’s cheaper for you. The assistant is told to answer only from your approved content, to say “let me get someone” instead of guessing, and never to invent prices or promises. We test it with real customer questions before it goes live and review the conversations with you after launch.</p>
 <p>Want follow-ups to happen automatically too? Pair it with <a href="{ctx.u('services/ai-automation/')}">AI automation</a>. Need a new website first? See <a href="{ctx.u('services/custom-website-design/')}">custom website design</a>.</p>
-<p>For home service firms, the assistant is part of the <a href="{ctx.u('services/booked-job-system/')}">Booked-Job System</a>, together with missed-call text-back, reviews and instant follow-up.</p>"""
+<p>For home service firms, the assistant is part of the <a href="{ctx.u('services/booked-job-system/')}">Booked-Job System</a>, together with <a href="{ctx.u('services/missed-call-text-back/')}">missed-call text-back</a>, reviews and instant follow-up.</p>"""
     included = [("Training on your business", "Services, FAQs, prices, areas and policies you approve."),
                 ("Website chat widget", "Styled to match your brand, fast and mobile-friendly."),
                 ("Lead capture", "Details sent to email, CRM, Google Sheets or WhatsApp."),
@@ -1065,7 +1067,7 @@ def svc_automation(ctx):
 <p>In a 2026 Goldman Sachs survey, <strong>76% of small businesses said they use AI, but only 14% had built it into their core operations</strong>, and 73% said they need help to get there (<a href="https://www.goldmansachs.com/community-impact/10000-small-businesses-voices/insights/ai-presents-a-major-opportunity-for-small-businesses" rel="noopener" target="_blank">Goldman Sachs 10,000 Small Businesses</a>). That’s the gap we fill: we take the jobs you repeat every week and make them run on their own.</p>
 <h2>Popular automations for small businesses</h2>
 <ul><li><strong>Instant lead follow-up.</strong> A new form or chat lead gets a reply by text or email within a minute, and lands in your CRM or sheet.</li>
-<li><strong>Missed-call text back.</strong> Anyone you can’t answer gets a friendly text with a booking link.</li>
+<li><strong><a href="{ctx.u('services/missed-call-text-back/')}">Missed-call text-back</a>.</strong> Anyone you can’t answer gets a friendly text with a booking link.</li>
 <li><strong>Quotes and invoices.</strong> Job details become a branded quote or invoice automatically.</li>
 <li><strong>Review requests.</strong> Happy customers get a review link after the job is marked done.</li>
 <li><strong>Reminders.</strong> Appointment, payment and follow-up reminders that send themselves.</li>
@@ -1126,7 +1128,7 @@ def svc_webapp(ctx):
            ("Growing businesses", "Replace spreadsheets and manual work with one system."),
            ("Agencies", "A reliable development partner for client projects.")]
     faqs = [("How much does a custom web app cost?", f"Small apps and MVPs start at ${P('webapp')}. Most projects are quoted after a short discovery call, with a written scope and price before any work starts."),
-            ("How long does it take?", "A focused MVP usually takes 3 to 8 weeks. Larger platforms are delivered in phases so you can use them sooner."),
+            ("How long does a web app build take?", "A focused MVP usually takes 3 to 8 weeks. Larger platforms are delivered in phases so you can use them sooner."),
             ("Who owns the code?", "You do. The code lives in a private GitHub repository in your name, with documentation for any developer to continue."),
             ("Can you take over an existing project?", "Yes. We review the code first, tell you honestly what state it’s in, and then fix, extend or rebuild what’s needed."),
             ("React or Next.js: which do I need?", "Next.js (built on React) is our default because it’s fast and SEO-friendly. Plain React is fine for apps behind a login.")]
@@ -1190,7 +1192,7 @@ def svc_booked_job(ctx):
 <h2>How it works</h2>
 <ul><li><strong>Found.</strong> Google Business Profile foundation and local pages so nearby customers find you in Maps and search.</li>
 <li><strong>Trusted.</strong> A review request system after every completed job, plus a website that shows your work, areas and prices clearly.</li>
-<li><strong>Answered.</strong> Missed-call text-back and instant form follow-up, so every lead gets a reply in seconds, even after hours.</li>
+<li><strong>Answered.</strong> <a href="{ctx.u('services/missed-call-text-back/')}">Missed-call text-back</a> and instant form follow-up, so every lead gets a reply in seconds, even after hours.</li>
 <li><strong>Followed up.</strong> Quote follow-up sequences and an AI assistant trained on your approved services, areas and FAQs, with human handover.</li>
 <li><strong>Measured.</strong> Monthly care, monitoring and a plain-English report on calls, leads and bookings. No ranking or lead guarantees, just numbers you can judge.</li></ul>
 <p>Driving paid traffic to one offer? Pair the system with a <a href="{ctx.u('services/conversion-landing-pages/')}">conversion landing page</a> so ad clicks land on a page built for that single job, with follow-up already connected.</p>
@@ -1206,7 +1208,7 @@ def svc_booked_job(ctx):
     who = [("HVAC, plumbing & electrical", "Emergency and scheduled work where the fastest answer wins the job."),
            ("Roofing & contractors", "High-value estimates that need fast, consistent quote follow-up."),
            ("Dental, med-spa & clinics", "Appointment businesses where reviews and instant replies fill the calendar.")]
-    faqs = [("How much does the Booked-Job System cost?", f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth is ${P('growth')} setup plus ${P('seo')} a month. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month for larger or multi-location firms. Tool or SMS usage fees are billed to you directly at cost and agreed before launch."),
+    faqs = [("How much does the Booked-Job System cost to set up and run?", f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth is ${P('growth')} setup plus ${P('seo')} a month. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month for larger or multi-location firms. Tool or SMS usage fees are billed to you directly at cost and agreed before launch."),
             ("Do you guarantee more jobs or rankings?", "No, and you should be careful with anyone who does. We guarantee the system is built, tested and monitored, and we report calls, leads and bookings every month so you can see exactly what it produces."),
             ("Do I need a new website?", "Not always. If your current site converts well, Launch can start with your Google profile, reviews and follow-up. The free Lead Leak Audit tells you honestly which parts you need."),
             ("How does missed-call text-back work with consent rules?", "We set messaging up in your accounts with the consent and registration steps your country and carrier require, and only message people who contacted you first. We confirm the exact setup for your market before launch."),
@@ -1218,6 +1220,46 @@ def svc_booked_job(ctx):
         (f"Growth setup ${P('growth')}", f"Plus ${P('seo')}/month. Start with a free Lead Leak Audit."),
         [("free-website-audit/", "Free Lead Leak Audit"), ("pricing/", "Pricing"), ("services/local-seo/", "Local SEO"), ("services/ai-automation/", "AI Automation")],
         "Lead capture and follow-up system")
+
+@page("services/missed-call-text-back/", "Missed-Call Text-Back Service for Contractors | Floruv",
+      "Missed-call text-back for HVAC, plumbing, roofing and electrical firms: every missed call gets an instant text and booking link. Included from $995 setup.", priority="0.9")
+def svc_missed_call(ctx):
+    p = "services/missed-call-text-back/"
+    intro = f"""<h2>The call you miss is the job your competitor books</h2>
+<p>Your team is on a roof, under a sink, or in an attic when the phone rings. The caller hears voicemail, hangs up, and dials the next company on the list. Across 70 million business calls, <strong>44% went unanswered</strong> (<a href="https://justcall.io/blog/missed-call-statistics.html" rel="noopener" target="_blank">Invoca data, via JustCall</a>) — and a caller who reaches voicemail rarely leaves a message when the problem feels urgent.</p>
+<p><strong>Missed-call text-back</strong> closes that gap. The moment a call goes unanswered, the caller automatically receives a text from your business number, so the conversation continues by text instead of ending at voicemail.</p>
+<h2>How it works</h2>
+<ul><li><strong>Call missed.</strong> Nobody answers, the line is busy, or it is after hours.</li>
+<li><strong>Text sent in seconds.</strong> An example message you approve before launch: \u201cHi — sorry we missed your call. Tell us what you need, or use the booking link in this message.\u201d</li>
+<li><strong>Caller replies.</strong> Replies land in one inbox your team can see, with an alert so nothing sits unseen.</li>
+<li><strong>Job booked.</strong> Your team picks up the conversation, or the caller books through the link. Either way, the lead stays with you.</li></ul>
+<h2>Set up properly, in your accounts</h2>
+<p>We set messaging up in your own accounts, with the consent and registration steps your country and carrier require — in the US that includes A2P 10DLC registration for business messaging — and only message people who contacted you first, with a working opt-out on every message. We confirm the exact setup for your market before launch, test every path with real calls, and document what runs and when.</p>
+<p>Missed-call text-back is built into every <a href="{ctx.u('services/booked-job-system/')}">Booked-Job System</a> plan, alongside instant lead follow-up, quote follow-up and review requests. Want the wider automation picture? See <a href="{ctx.u('services/ai-automation/')}">AI automation</a>. Not sure how many calls you are missing? Start with a <a href="{ctx.u('free-website-audit/')}">free Lead Leak Audit</a> and we will check your call handling, Google profile and follow-up by hand.</p>"""
+    included = [("Instant text-back", "Every missed or busy call gets a text within seconds, day or night."),
+                ("Message templates you approve", "Wording in your voice, agreed before anything goes live."),
+                ("Booking link in the text", "Callers can book or request a callback without waiting."),
+                ("One reply inbox", "Text replies and alerts in one place your team actually checks."),
+                ("Consent & registration setup", "Carrier and country requirements handled, opt-out on every message."),
+                ("After-hours rules", "Different messages for nights, weekends and holidays if you want them."),
+                ("Testing with real calls", "We test missed, busy and after-hours paths before launch."),
+                ("Monthly reporting", "Missed calls, texts sent, replies and bookings, in plain English.")]
+    who = [("HVAC, plumbing & electrical", "Emergency work where the fastest answer wins the job."),
+           ("Roofing & contractors", "High-value calls that arrive while the team is on site."),
+           ("Clinics, salons & local services", "Appointment businesses that cannot answer while serving customers.")]
+    faqs = [("How much does missed-call text-back cost?", f"Missed-call text-back is included in every Booked-Job System plan: Launch from ${P('starter')} setup plus ${P('care')}/month, Growth from ${P('growth')} setup plus ${P('seo')}/month. SMS or platform usage fees are billed to you directly at cost and agreed before launch. A standalone text-back setup is quoted fixed-price in writing after a free Lead Leak Audit."),
+            ("Do I need a new phone number?", "Usually not. We set text-back up around the number your customers already call, or add a dedicated business number if that works better. We confirm the right option for your phone setup before launch."),
+            ("Is texting callers allowed under consent rules?", "We only message people who contacted you first, set messaging up in your accounts with the registration steps your country and carrier require, and include a working opt-out. We confirm the exact setup for your market before launch."),
+            ("What does the text message say?", "Whatever you approve. A typical message thanks the caller, apologises for missing the call, and offers a booking link or a simple reply. We write the templates with you and test them before launch."),
+            ("What happens when the caller replies?", "The reply lands in one inbox with an alert to your team, so a person can pick up the conversation. Nothing is left sitting in a tool nobody checks."),
+            ("Will missed-call text-back guarantee more jobs?", "No, and you should be careful with anyone who guarantees that. It removes one leak — unanswered calls ending at voicemail — and we report missed calls, replies and bookings monthly so you can judge the results yourself.")]
+    return service_page(ctx, p, "Missed-Call Text-Back", "Missed-call text-back",
+        "Missed-call text-back that saves the job",
+        "Every missed call to your business gets an instant text with a booking link, so the conversation continues instead of moving to the next company.",
+        intro, included, who, faqs,
+        (f"Included from ${P('starter')} setup", "In every Booked-Job System plan. SMS fees billed to you directly at cost."),
+        [("services/booked-job-system/", "Booked-Job System"), ("services/ai-automation/", "AI Automation"), ("free-website-audit/", "Free Lead Leak Audit"), ("pricing/", "Pricing")],
+        "Missed-call text-back service")
 
 @page("services/white-label-development/", "White-Label Laravel, React & WordPress for Agencies | Floruv",
       "White-label fulfilment for US, UK and EU agencies: Laravel, React and WordPress under your brand, NDA-friendly, starting with a fixed-price paid pilot.", priority="0.9")
@@ -1595,7 +1637,7 @@ BLOG_COVER = {"small-business-website-cost": ("chart", "Cost guide", "2026 price
               "white-label-web-development-for-agencies": ("layers", "White-label", "development guide"),
               "missed-call-text-back-cost-home-service": ("chart", "Text-back cost", "guide")}
 
-BLOG_PHOTO = {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design", "white-label-web-development-for-agencies": "white-label-development", "missed-call-text-back-cost-home-service": "ai-automation"}
+BLOG_PHOTO = {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design", "white-label-web-development-for-agencies": "white-label-development", "white-label-web-development-cost-agencies": "white-label-development", "missed-call-text-back-cost-home-service": "ai-automation"}
 INDUSTRY_PHOTO = {"hvac-website-design": "booked-job-system", "plumbing-website-design": "plumber-hvac-website-design"}
 
 def blog_cover(ctx, slug):
@@ -1661,8 +1703,9 @@ def _care_extra(ctx):
 </tbody></table></div></div></section>'''
 
 SERVICE_EXTRA = {
-    "services/white-label-development/": dict(guides=["white-label-web-development-for-agencies", "small-business-website-cost"]),
+    "services/white-label-development/": dict(guides=["white-label-web-development-for-agencies", "white-label-web-development-cost-agencies"]),
     "services/booked-job-system/": dict(guides=["missed-lead-problem-home-service-companies", "missed-call-text-back-cost-home-service"]),
+    "services/missed-call-text-back/": dict(guides=["missed-call-text-back-cost-home-service", "speed-to-lead-missed-call-text-back-contractors"]),
     "services/custom-website-design/": dict(html=_custom_extra, faqs=[
         ("What platform do you build on?", "We hand-code lightweight websites, or build on WordPress when you need to edit lots of content yourself. We recommend what fits your business, not what’s easiest for us."),
         ("Can you build my website if I don’t have a logo?", f"Yes. We can design a simple, professional logo as an add-on (${A('logo')}), or work with the one you have."),
@@ -1708,11 +1751,21 @@ def blog_post(ctx, b):
     sources = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in b["sources"])
     rel_names = {"pricing/": "Pricing", "website-cost-calculator/": "Website cost calculator", "services/custom-website-design/": "Custom website design",
                  "services/local-seo/": "Local SEO", "free-website-audit/": "Free Lead Leak Audit", "services/website-redesign/": "Website redesign",
-                 "services/booked-job-system/": "Booked-Job System", "services/white-label-development/": "White-Label Development",
+                 "services/booked-job-system/": "Booked-Job System", "services/missed-call-text-back/": "Missed-Call Text-Back", "services/white-label-development/": "White-Label Development",
                  "services/laravel-php-development/": "Laravel & PHP Development", "services/web-app-development/": "Web App Development", "contact/": "Contact"}
     rel = related(ctx, [(p, rel_names[p]) for p in b["related"]], "Related")
     _y, _m, _d = b["date"].split("-")
     date_h = f"{int(_d)} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(_m)-1]} {_y}"
+    if b["category"] == "Agency Partners":
+        side_cta = f"""<div class="card metal" style="margin-top:1rem"><h3>Start with a paid pilot</h3><p>One fixed-price sprint under your brand, judged on real work.</p>
+<p style="margin-top:1rem"><a class="btn btn-primary" href="{ctx.u('services/white-label-development/')}">White-label development</a></p></div>"""
+        post_band = cta_band(ctx, title="Add fulfilment capacity without hiring.",
+            text="White-label Laravel, React and WordPress delivery under your brand, NDA-friendly, starting with a fixed-price paid pilot.",
+            btn="Start with a paid pilot", href="services/white-label-development/")
+    else:
+        side_cta = f"""<div class="card metal" style="margin-top:1rem"><h3>Free Lead Leak Audit</h3><p>Get a prioritised fix list for your own website.</p>
+<p style="margin-top:1rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free Lead Leak Audit</a></p></div>"""
+        post_band = cta_band(ctx)
     body = f'''<div class="read-progress" aria-hidden="true"></div><article class="post"><header class="page-hero post-hero"><div class="container">{bc_html}
 <p class="eyebrow" style="margin-top:1.5rem"><span class="dot"></span>{b["category"]}</p>
 <h1>{b["title"]}</h1><p class="lead">{b["desc"]}</p>
@@ -1722,10 +1775,9 @@ def blog_post(ctx, b):
 {f'<h2 id="sources">Sources</h2><ol class="sources">{sources}</ol>' if sources else ""}
 {author_box(ctx)}{rel}</div>
 <aside class="side"><nav class="card toc" aria-label="On this page"><h2>On this page</h2><ol>{toc}<li><a href="#faq">FAQs</a></li></ol></nav>
-<div class="card metal" style="margin-top:1rem"><h3>Free Lead Leak Audit</h3><p>Get a prioritised fix list for your own website.</p>
-<p style="margin-top:1rem"><a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Get my free Lead Leak Audit</a></p></div></aside></div></article>
+{side_cta}</aside></div></article>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>More guides</h2></div>{blog_cards(ctx, exclude=b["slug"])}</div></section>
-{cta_band(ctx)}'''
+{post_band}'''
     if has_photo(b["slug"]):
         ctx.og = b["slug"]
     posting = {"@type": "BlogPosting", "headline": b["title"], "description": b["desc"], "datePublished": b["date"], "dateModified": b["date"],
