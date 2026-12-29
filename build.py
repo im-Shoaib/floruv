@@ -650,7 +650,7 @@ def pricing_cards(ctx, compact=False):
 def services_hub(ctx):
     hero, bc = page_hero(ctx, [("services/", "Services")], "Services",
         "One system to book more jobs",
-        "Start with the Booked-Job System: website, Google profile, reviews, missed-call text-back and instant follow-up in one plan. Agencies can use our white-label development lane under their own brand.")
+        "Start with the Booked-Job System: website, Google profile, reviews, missed-call text-back and instant follow-up in one plan. Agencies can use our white-label development lane under their own brand.", photo="booked-job-system")
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{service_cards(ctx)}</div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>Built first for home services</h2>
 <p>HVAC, plumbing, roofing and electrical firms win or lose on speed of answer. The same system adapts to other high-ticket local services.</p></div>
@@ -878,7 +878,7 @@ def fill(ctx, text):
            "{CUSTOM}": ctx.u("services/custom-website-design/"), "{CARE}": ctx.u("services/website-maintenance/"),
            "{WORK}": ctx.u("work/"), "{AUDIT}": ctx.u("free-website-audit/"),
            "{BOOKED}": ctx.u("services/booked-job-system/"), "{MISSED}": ctx.u("services/missed-call-text-back/"),
-           "{WHITE}": ctx.u("services/white-label-development/")}
+           "{WHITE}": ctx.u("services/white-label-development/"), "{AI_CHAT}": ctx.u("services/ai-chatbots/")}
     for k, v in rep.items():
         text = text.replace(k, v)
     for d in INDUSTRY_DATA:
@@ -932,7 +932,7 @@ def industry_page(ctx, d):
 <div class="grid g-3 m-scroll">{mistakes}</div></div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>Our services for {d["label"].lower()}</h2></div>{service_cards(ctx)}
 {related(ctx, [("industries/" + o["slug"] + "/", o["label"]) for o in others] + [("industries/", "All industries")], "Other industries we build for")}
-{guide_links(ctx, ["missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors", "website-not-getting-leads"])}</div></section>
+{guide_links(ctx, ["ai-chatbot-for-hvac-companies", "missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors"] if d["slug"]=="hvac-website-design" else ["missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors", "website-not-getting-leads"])}</div></section>
 <section class="section"><div class="container"><div class="section-head center"><h2>{d["h1"]}: frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
 {cta_band(ctx)}'''
     svc = {"@type": "Service", "name": d["h1"], "serviceType": "Web design", "provider": {"@id": CONFIG["site_url"] + "/#organization"},
@@ -1641,7 +1641,7 @@ BLOG_COVER = {"small-business-website-cost": ("chart", "Cost guide", "2026 price
               "white-label-web-development-for-agencies": ("layers", "White-label", "development guide"),
               "missed-call-text-back-cost-home-service": ("chart", "Text-back cost", "guide")}
 
-BLOG_PHOTO = {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design", "white-label-web-development-for-agencies": "white-label-development", "white-label-web-development-cost-agencies": "white-label-development", "missed-call-text-back-cost-home-service": "ai-automation"}
+BLOG_PHOTO = {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design", "white-label-web-development-for-agencies": "white-label-development", "white-label-web-development-cost-agencies": "laravel-php-development", "ai-chatbot-for-hvac-companies": "ai-chatbots", "missed-call-text-back-cost-home-service": "ai-automation"}
 INDUSTRY_PHOTO = {"hvac-website-design": "booked-job-system", "plumbing-website-design": "plumber-hvac-website-design"}
 
 def blog_cover(ctx, slug):
@@ -1709,6 +1709,7 @@ def _care_extra(ctx):
 SERVICE_EXTRA = {
     "services/white-label-development/": dict(guides=["white-label-web-development-for-agencies", "white-label-web-development-cost-agencies"]),
     "services/booked-job-system/": dict(guides=["missed-lead-problem-home-service-companies", "missed-call-text-back-cost-home-service"]),
+    "services/ai-chatbots/": dict(guides=["ai-chatbot-for-hvac-companies", "missed-lead-problem-home-service-companies"]),
     "services/missed-call-text-back/": dict(guides=["missed-call-text-back-cost-home-service", "speed-to-lead-missed-call-text-back-contractors"]),
     "services/custom-website-design/": dict(html=_custom_extra, faqs=[
         ("What platform do you build on?", "We hand-code lightweight websites, or build on WordPress when you need to edit lots of content yourself. We recommend what fits your business, not what’s easiest for us."),
@@ -1737,7 +1738,7 @@ SERVICE_EXTRA = {
 def blog_hub(ctx):
     hero, bc = page_hero(ctx, [("blog/", "Guides")], "Guides",
         "Guides for small business owners",
-        "Straight answers about websites, local SEO and getting more customers online, written for owners, not marketers.", ctas=False)
+        "Straight answers about websites, local SEO and getting more customers online, written for owners, not marketers.", ctas=False, photo="custom-website-design")
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{blog_cards(ctx, scroll=False)}</div></section>{cta_band(ctx)}'''
     return body, [bc, {"@type": "Blog", "name": "Floruv Guides", "url": abs_url("blog/"), "publisher": {"@id": CONFIG["site_url"] + "/#organization"}}]
 
@@ -1756,7 +1757,7 @@ def blog_post(ctx, b):
     rel_names = {"pricing/": "Pricing", "website-cost-calculator/": "Website cost calculator", "services/custom-website-design/": "Custom website design",
                  "services/local-seo/": "Local SEO", "free-website-audit/": "Free Lead Leak Audit", "services/website-redesign/": "Website redesign",
                  "services/booked-job-system/": "Booked-Job System", "services/missed-call-text-back/": "Missed-Call Text-Back", "services/white-label-development/": "White-Label Development",
-                 "services/laravel-php-development/": "Laravel & PHP Development", "services/web-app-development/": "Web App Development", "contact/": "Contact"}
+                 "services/ai-chatbots/": "AI Chatbots", "services/laravel-php-development/": "Laravel & PHP Development", "services/web-app-development/": "Web App Development", "contact/": "Contact"}
     rel = related(ctx, [(p, rel_names[p]) for p in b["related"]], "Related")
     _y, _m, _d = b["date"].split("-")
     date_h = f"{int(_d)} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(_m)-1]} {_y}"

@@ -9,6 +9,71 @@ Every statistic links to its source in the post's `sources` list.
 
 BLOG_POSTS = [
     dict(
+        slug="ai-chatbot-for-hvac-companies",
+        title="AI Chatbot for HVAC Companies: After-Hours Booking Without a Night-Shift Receptionist",
+        seo_title="AI Chatbot for HVAC Companies: After-Hours Booking | Floruv",
+        desc="An AI chatbot for HVAC companies captures after-hours requests, triages urgency and books callbacks — without a night-shift receptionist.",
+        date="2026-12-29", read_min=6, category="Home Services Growth",
+        excerpt="How an after-hours AI assistant triages HVAC requests, books visits, escalates emergencies to a human, and where its honest limits are.",
+        toc=[("after-hours-problem", "Why after-hours answering is hard"), ("handle", "What it should and should not handle"), ("flow", "A good after-hours flow"), ("compare", "Chat vs text-back vs voicemail"), ("setup", "Setup checklist"), ("limits", "Honest limits"), ("cost", "What it costs")],
+        body="""
+<p>An AI chatbot for HVAC companies is a website assistant that answers visitors after hours, captures their heating or cooling problem, checks how urgent it is, and books a visit or arranges a callback — then alerts your team. It does not replace your technicians or office staff. It covers the hours when nobody is at the desk, so an evening enquiry becomes a recorded lead instead of a lost one.</p>
+<p>If you are weighing up <a href="{IND:hvac-website-design}">HVAC website design built to book jobs</a>, this is the piece that keeps working after your office closes.</p>
+
+<h2 id="after-hours-problem">Why is after-hours answering such a problem in HVAC?</h2>
+<p>Heating and cooling problems rarely respect office hours. A furnace that stops on a cold evening or an air conditioner that fails on a hot weekend pushes homeowners to search for help there and then. That visitor wants to know whether someone can help, how soon, and what happens next.</p>
+<p>If the only options are a phone that rings out, voicemail, or a form with no acknowledgement, many visitors move to the next company in the results. Those who leave a message often leave too little detail — no address, no fault description, no urgency. Your team starts the morning chasing incomplete messages while a competitor who replied first already has the job conversation.</p>
+<p>That is the gap in <a href="{POST:missed-lead-problem-home-service-companies}">the missed-lead problem for home service companies</a>: demand arrives when nobody is there to catch it. An after-hours assistant responds immediately and hands your team a complete, prioritised lead.</p>
+
+<h2 id="handle">What should an AI assistant handle — and what should it not?</h2>
+<p>Its job is narrow: triage, capture, and book or arrange a callback. It should identify itself honestly as an automated assistant, offer a human route at any point, ask what the problem is and where the property is, check your service area and services, then offer appointment slots or a callback at a stated time, record everything, and alert the right person.</p>
+<p>It must never diagnose a fault it cannot see, quote a firm repair price before inspection (an approved diagnostic fee is fine), promise arrival times your team has not agreed, or pretend to be human staff.</p>
+<p>Emergencies get a faster path. A gas smell, carbon monoxide alarm, sparking equipment, or a vulnerable person without heating in severe cold should stop the normal flow: the assistant shows your approved emergency guidance — including contacting emergency services or the utility where appropriate — and escalates to your on-call human immediately. Automation supports your on-call rota; it never replaces it.</p>
+
+<h2 id="flow">What does a good after-hours flow look like?</h2>
+<ol>
+<li><strong>Greeting and disclosure.</strong> It introduces itself as an automated assistant that can book a visit or arrange a callback, and explains how to reach a human.</li>
+<li><strong>Issue capture.</strong> It asks what is happening — no heat, no cooling, noise, leak, error code — plus system type and ZIP code.</li>
+<li><strong>Urgency triage.</strong> Approved questions check risk: gas smell, sounding alarm, whole home affected? Emergencies escalate at once; the rest are graded for the morning.</li>
+<li><strong>Booking or callback.</strong> It offers real appointment windows from your calendar rules, or captures a preferred callback time with a clear expectation.</li>
+<li><strong>Owner alert.</strong> Your team immediately gets the transcript and lead details by email or in your CRM.</li>
+<li><strong>Morning follow-up.</strong> Your office works the queue in urgency order and calls everyone promised a callback.</li>
+</ol>
+<p>No diagnosis, no firm quote, no invented availability — every answer comes from information you approved. That is how our <a href="{AI_CHAT}">AI chatbots for service businesses</a> are scoped, with human handoff whenever a conversation goes beyond the approved script.</p>
+
+<h2 id="compare">How does chat compare with missed-call text-back and voicemail?</h2>
+<div class="table-wrap"><table class="compare-table">
+<thead><tr><th scope="col">Option</th><th scope="col">Catches</th><th scope="col">Strengths</th><th scope="col">Limits</th></tr></thead>
+<tbody>
+<tr><td><strong>AI chat</strong></td><td>Website visitors who prefer typing</td><td>Structured questions, triage, booking, any hour</td><td>Only helps people already on your site</td></tr>
+<tr><td><strong>Missed-call text-back</strong></td><td>Callers who cannot get through</td><td>Reaches them on their phone at once, in a thread your team can continue</td><td>Needs documented consent, US A2P 10DLC registration, and opt-out</td></tr>
+<tr><td><strong>Voicemail</strong></td><td>Callers willing to leave a message</td><td>Familiar, minimal setup</td><td>No acknowledgement, incomplete details, no triage until heard</td></tr>
+</tbody></table></div>
+<p>Most HVAC companies need a combination: chat for website visitors, text-back for missed calls, and a human on call for emergencies. Our <a href="{MISSED}">missed-call text-back service</a> includes documented consent, A2P 10DLC registration for US sending, and opt-out in every thread, because ignoring those rules puts your number and reputation at risk.</p>
+
+<h2 id="setup">What do you need to set up before switching it on?</h2>
+<ul>
+<li><strong>Services list.</strong> Jobs it may accept — repairs, maintenance, installations, emergency callouts — and work you do not offer.</li>
+<li><strong>Service area.</strong> Towns or ZIP codes covered, plus polite wording for visitors outside them.</li>
+<li><strong>Emergency rules.</strong> Situations that escalate to your on-call human, and your approved emergency wording.</li>
+<li><strong>Calendar or CRM handoff.</strong> Where leads land, who is alerted, and how quickly.</li>
+<li><strong>Approved answers.</strong> Short written answers on hours, diagnostic fees, brands serviced, and what happens after booking. Anything unapproved gets an honest "I don't know" and a human offer — never an improvisation.</li>
+</ul>
+<p>With those in place, the assistant behaves the same at 2pm and 2am, and transcripts let your team tighten the script over time.</p>
+
+<h2 id="limits">What are the honest limits?</h2>
+<p>An assistant will not fix a weak offer, poor reviews, or a website nobody visits. It cannot inspect equipment or judge a complex situation like an experienced dispatcher, and some visitors will always prefer to phone. It is only as good as its rules: stale service areas or wrong hours produce confident mistakes. Treat it as a well-briefed receptionist for capture and booking — supervised and escalated — not a replacement for your team.</p>
+
+<h2 id="cost">What does it cost?</h2>
+<p>At Floruv, the assistant is not sold as a standalone gadget with an invented price. It is part of our <a href="{BOOKED}">Booked-Job System for home service companies</a>: Launch $995 setup + $149/mo, Growth $1,295 setup + $297/mo, Scale $2,995 setup + $497/mo. Compare tiers on our <a href="{PRICING}">pricing page</a>. For context, Floruv holds a 4.9 rating on Fiverr, and our team has delivered 500+ projects across freelance and direct work.</p>
+<p>Start with a <a href="{AUDIT}">free lead leak audit of your website and follow-up</a>. We will show how your site handles after-hours visitors, missed calls, and callbacks, where leads are being lost, and what to fix first — whether or not you hire us.</p>
+""",
+        faqs=[('Can an AI chatbot book real HVAC appointments?', 'Yes, if connected to your calendar rules. It offers the windows you have made available and confirms the booking, or captures a callback request if your office prefers to confirm personally.'), ('Will the chatbot diagnose faults or quote repair prices?', 'No. It captures symptoms and urgency, not a diagnosis. It may share an approved diagnostic fee, but firm pricing belongs to your technician after inspection.'), ('What happens if a visitor reports an emergency?', 'The normal flow stops, your approved emergency guidance is shown, and your on-call human is alerted immediately. Emergencies always go to a person, never a queue.'), ('Does the assistant tell visitors it is automated?', 'Yes. It introduces itself as an automated assistant and offers a human route at any point.'), ('Do I still need missed-call text-back if I have chat?', 'Usually. Chat helps visitors who type; text-back catches callers who could not get through. Texting requires documented consent, A2P 10DLC registration, and opt-out.'), ('How much does an HVAC AI chatbot cost with Floruv?', 'It is included in the Booked-Job System: Launch $995 setup + $149/mo, Growth $1,295 setup + $297/mo, Scale $2,995 setup + $497/mo.')],
+        sources=[],
+        related=["services/booked-job-system/", "services/ai-chatbots/", "services/missed-call-text-back/", "free-website-audit/"],
+    ),
+
+    dict(
         slug="white-label-web-development-cost-agencies",
         title="How Much Does White-Label Web Development Cost? Agency Pricing Explained",
         seo_title="White-Label Web Development Cost for Agencies | Floruv",
