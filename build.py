@@ -403,6 +403,8 @@ try{{var est=new URLSearchParams(location.search).get('estimate');if(est){{var e
 }})();
 </script>
 <script>{ANIM_JS}</script>
+<div id="floruv-chat" data-audit="{ctx.u('free-website-audit/')}" data-pricing="{ctx.u('pricing/')}" data-contact="{ctx.u('contact/')}" data-booked="{ctx.u('services/booked-job-system/')}" data-services="{ctx.u('services/')}" data-white="{ctx.u('services/white-label-development/')}" data-email="{CONFIG['email']}" data-key="{WEB3FORMS_ACCESS_KEY}" data-endpoint="{FORM_ACTION}"></div>
+<script src="{ctx.a('js/chatbot.js')}" defer></script>
 </body>
 </html>
 '''
@@ -1423,6 +1425,8 @@ def privacy(ctx):
 <p>When you submit a form on this website, we collect the details you provide, such as your name, email address, website URL, business type and message. We use this only to reply to your enquiry and to provide the services you request.</p>
 <h2>How forms are processed</h2>
 <p>Our forms are delivered to our inbox by Web3Forms (web3forms.com), a third-party form service. Your submission passes through their service so it can be emailed to us.</p>
+<h2>Chat assistant</h2>
+<p>The chat assistant on this website answers questions from our own website content in your browser. It does not set cookies and the conversation is not stored by us unless you choose to leave your name and email, in which case those details and the chat transcript are emailed to us through Web3Forms so we can reply.</p>
 <h2>Cookies and analytics</h2>
 <p>This website does not use advertising cookies. If we add analytics in the future, we will update this policy to describe it.</p>
 <h2>How long we keep information</h2>
