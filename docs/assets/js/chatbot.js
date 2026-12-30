@@ -52,8 +52,8 @@
       '<div class="fc-chips" aria-label="Suggested questions"></div>' +
       '<form class="fc-form" novalidate><label class="visually-hidden" for="fc-input">Type your message</label>' +
         '<input id="fc-input" type="text" autocomplete="off" maxlength="2000" placeholder="Ask Flori about pricing, services…">' +
-        '<button type="submit" aria-label="Send message">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.9 3.3a1 1 0 0 0-1.1-.9L3.4 9.1a1 1 0 0 0 .1 1.9l6.8 2.4 2.4 6.8a1 1 0 0 0 1.9.1l6.7-17.4a1 1 0 0 0 .6.4zM11.6 11.8 5.2 9.5 18 4.6l-6.4 7.2zm1.8 1.6 6.4-7.2-4.9 12.8-1.5-5.6z"/></svg></button></form>' +
+        '<button type="submit" class="fc-send" aria-label="Send message">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg></button></form>' +
       '<p class="fc-note">Flori is an automated assistant — answers come from our website content. Prefer email? <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>' +
     '</section>';
 
@@ -445,7 +445,7 @@
   } catch (e) { /* fresh start */ }
 
   /* ---------- open / close ---------- */
-  function setOpen(open) {
+  function setOpen(open, focusLauncher) {
     panel.hidden = !open; save();
     launcher.setAttribute("aria-expanded", open ? "true" : "false");
     launcher.setAttribute("aria-label", open ? "Close chat with Flori" : "Open chat with Flori, the Floruv assistant");
@@ -460,10 +460,14 @@
         scrollDown();
       }
       setTimeout(function () { input.focus(); scrollDown(); }, 60);
-    } else { launcher.focus(); }
+    } else if (focusLauncher !== false) { launcher.focus(); }
   }
   launcher.addEventListener("click", function () { setOpen(panel.hidden); });
   root.querySelector(".fc-close").addEventListener("click", function () { setOpen(false); });
+  /* Clicking anywhere outside Flori minimizes her; history is kept. */
+  document.addEventListener("click", function (e) {
+    if (!panel.hidden && !root.contains(e.target)) setOpen(false, false);
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !panel.hidden) setOpen(false);
   });

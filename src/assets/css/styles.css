@@ -985,7 +985,7 @@ a.chip:hover{border-color:var(--violet);color:var(--violet-700)}
 .fc-form input:focus{outline:3px solid var(--violet-100);border-color:var(--violet)}
 .fc-form button{flex:0 0 48px;height:48px;border:0;border-radius:50%;background:linear-gradient(140deg,#8B3DFF,var(--violet-700));color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 24px -10px rgba(115,34,252,.75);transition:transform .14s ease}
 .fc-form button:hover{transform:translateY(-1px) scale(1.04)}
-.fc-form button svg{width:20px;height:20px;margin-left:2px}
+.fc-form button svg{display:block;flex:0 0 auto;width:21px;height:21px;margin-left:3px}
 .fc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fc-note{margin:0;padding:4px 18px 12px;background:#fff;color:var(--muted);font-size:12px;line-height:1.45;text-align:center}
 .fc-note a{color:var(--muted);font-weight:600}
