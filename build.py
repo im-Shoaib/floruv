@@ -169,7 +169,7 @@ def breadcrumbs(ctx, trail):
     return html, schema
 
 def cta_band(ctx, title="Find out where your leads are leaking.",
-             text="Get a free Lead Leak Audit: we check your website, Google profile, reviews, missed calls and lead follow-up, then show you the fixes that matter most.",
+             text="Get a free Lead Leak Audit: we check your website, Google profile, reviews, missed calls and lead follow-up, then show you the fixes that matter most — delivered by email within two business days.",
              btn="Get my free Lead Leak Audit", href="free-website-audit/"):
     return f'''<section class="section" aria-label="Get started"><div class="container">
 <div class="cta-band metal"><div><h2>{title}</h2><p>{text}</p></div>
@@ -516,7 +516,7 @@ def home(ctx):
 <p class="lead">The Booked-Job System for HVAC, plumbing, roofing and electrical firms: a website that converts, a Google profile that gets found, reviews that build trust, and missed-call text-back with instant follow-up, so every lead gets an answer in seconds, day or night.</p>
 <div class="btn-row"><a class="btn btn-primary btn-lg" href="{ctx.u('free-website-audit/')}">Get my free Lead Leak Audit {icon('arrow')}</a>
 <a class="btn btn-glass btn-lg" href="{ctx.u('services/booked-job-system/')}">See how it works</a></div>
-<ul class="trust"><li>{icon('check')}4.9★ average client rating</li><li>{icon('check')}500+ projects delivered</li><li>{icon('check')}Fixed-price setup, no hourly billing</li></ul>
+<ul class="trust"><li>{icon('check')}4.9★ average client rating</li><li>{icon('check')}500+ projects delivered</li><li>{icon('check')}Free audit within two business days</li><li>{icon('check')}Fixed-price setup, no hourly billing</li></ul>
 </div></div>
 </section>
 
@@ -534,7 +534,7 @@ def home(ctx):
 <section class="section section-soft lose"><div class="container lose-grid">
 <div class="lose-panel metal"><p class="eyebrow eyebrow-dark"><span class="dot"></span>Free Lead Leak Audit</p>
 <h2>Where are your leads leaking?</h2>
-<p>Missed calls, slow replies, a weak Google profile and no review system quietly cost home service firms booked jobs every week. A free Lead Leak Audit shows which leaks apply to you.</p>
+<p>Missed calls, slow replies, a weak Google profile and no review system quietly cost home service firms booked jobs every week. A free Lead Leak Audit shows which leaks apply to you — delivered by email within two business days.</p>
 <div class="score" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="score-bg"/><circle cx="60" cy="60" r="52" class="score-fg" pathLength="100"/></svg><div><strong>46</strong><span>/100</span></div></div>
 <p class="score-note">Your audit scores calls, reviews, follow-up and your Google profile</p>
 <a class="btn btn-primary" href="{ctx.u('free-website-audit/')}">Check my website free {icon('arrow')}</a></div>
@@ -543,7 +543,7 @@ def home(ctx):
 
 <section class="section"><div class="container">
 <div class="section-head"><h2>From free audit to launch in four steps</h2><p>A simple, transparent process with weekly updates, so you always know where your project stands.</p></div>
-<ol class="steps steps-v2 m-scroll"><li><div class="step-top"><span class="n">01</span><span class="step-ic">{icon("search")}</span></div><h3>Free Lead Leak Audit</h3><p>We check your website, Google profile, reviews and lead follow-up, and show you exactly where jobs are leaking.</p></li><li><div class="step-top"><span class="n">02</span><span class="step-ic">{icon("check")}</span></div><h3>Plan &amp; quote</h3><p>You get a clear scope, timeline and a written quote that fits your budget. No hourly billing, no surprise invoices.</p></li><li><div class="step-top"><span class="n">03</span><span class="step-ic">{icon("monitor")}</span></div><h3>Design &amp; build</h3><p>We design, write and build your site, sharing progress every week. You approve each stage.</p></li><li><div class="step-top"><span class="n">04</span><span class="step-ic">{icon("bolt")}</span></div><h3>Launch &amp; grow</h3><p>We launch, connect Google tools, and keep improving your site with an optional care plan.</p></li></ol></div></section>
+<ol class="steps steps-v2 m-scroll"><li><div class="step-top"><span class="n">01</span><span class="step-ic">{icon("search")}</span></div><h3>Free Lead Leak Audit</h3><p>We check your website, Google profile, reviews and lead follow-up, and show you exactly where jobs are leaking, within two business days.</p></li><li><div class="step-top"><span class="n">02</span><span class="step-ic">{icon("check")}</span></div><h3>Plan &amp; quote</h3><p>You get a clear scope, timeline and a written quote that fits your budget. No hourly billing, no surprise invoices.</p></li><li><div class="step-top"><span class="n">03</span><span class="step-ic">{icon("monitor")}</span></div><h3>Design &amp; build</h3><p>We design, write and build your site, sharing progress every week. You approve each stage.</p></li><li><div class="step-top"><span class="n">04</span><span class="step-ic">{icon("bolt")}</span></div><h3>Launch &amp; grow</h3><p>We launch, connect Google tools, and keep improving your site with an optional care plan.</p></li></ol></div></section>
 
 <section class="section section-soft"><div class="container">
 <div class="section-head"><h2>Recent work</h2><p>Real websites we’ve built for local businesses and companies around the world.</p></div>
