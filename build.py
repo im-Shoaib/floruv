@@ -1685,7 +1685,7 @@ BLOG_COVER = {"small-business-website-cost": ("chart", "Cost guide", "2026 price
               "white-label-web-development-for-agencies": ("layers", "White-label", "development guide"),
               "missed-call-text-back-cost-home-service": ("chart", "Text-back cost", "guide")}
 
-BLOG_PHOTO = {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design", "white-label-web-development-for-agencies": "white-label-development", "white-label-web-development-cost-agencies": "laravel-php-development", "ai-chatbot-for-hvac-companies": "ai-chatbots", "ai-chatbot-vs-live-chat-vs-receptionist": "small-business-website-cost", "missed-call-text-back-cost-home-service": "ai-automation"}
+BLOG_PHOTO = {"speed-to-lead-missed-call-text-back-contractors": "guide-speed-to-lead-missed-call-text-back-contractors", "missed-lead-problem-home-service-companies": "guide-missed-lead-problem-home-service-companies", "white-label-web-development-for-agencies": "guide-white-label-web-development-for-agencies", "white-label-web-development-cost-agencies": "guide-white-label-web-development-cost-agencies", "ai-chatbot-for-hvac-companies": "guide-ai-chatbot-for-hvac-companies", "ai-chatbot-vs-live-chat-vs-receptionist": "guide-ai-chatbot-vs-live-chat-vs-receptionist", "missed-call-text-back-cost-home-service": "guide-missed-call-text-back-cost-home-service"}
 INDUSTRY_PHOTO = {"hvac-website-design": "booked-job-system", "plumbing-website-design": "plumber-hvac-website-design"}
 
 def blog_cover(ctx, slug):
@@ -1827,8 +1827,8 @@ def blog_post(ctx, b):
 {side_cta}</aside></div></article>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>More guides</h2></div>{blog_cards(ctx, exclude=b["slug"])}</div></section>
 {post_band}'''
-    if has_photo(b["slug"]):
-        ctx.og = b["slug"]
+    if has_photo(BLOG_PHOTO.get(b["slug"], b["slug"])):
+        ctx.og = BLOG_PHOTO.get(b["slug"], b["slug"])
     posting = {"@type": "BlogPosting", "headline": b["title"], "description": b["desc"], "datePublished": b["date"], "dateModified": b["date"],
                "author": {"@type": "Person", "name": CONFIG["founder"], "url": abs_url("about/")},
                "publisher": {"@id": CONFIG["site_url"] + "/#organization"}, "mainEntityOfPage": abs_url(path),
