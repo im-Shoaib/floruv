@@ -293,7 +293,7 @@ LLMS_TXT = """# Floruv
 > Floruv is a web design and lead-capture studio for high-ticket local service businesses (HVAC, plumbing, roofing, electrical) in the US, UK and EU. Its main offer is the Booked-Job System: conversion website, Google Business Profile foundation, review requests, missed-call text-back, instant lead follow-up and monthly reporting in one system. Floruv also provides white-label Laravel, React and WordPress development for agencies. Core team based in Pakistan (GMT+5), working remotely. Founder: Shoaib Ahmad. Contact: floruvdigital@gmail.com.
 
 ## Key facts
-- Pricing: Launch $645 setup + $99/month; Growth $1,295 setup + $297/month; Scale $2,995 setup + $497/month. Written quotes, no lock-in contract. AI assistant is included in Growth and Scale, not Launch. Missed-call text-back is included in every plan.
+- Pricing: Launch $645 setup + $99/month; Growth $1,295 setup + $297/month; Scale $2,995 setup + $497/month. Written quotes, no lock-in contract. AI assistant, review requests, quote follow-up and local SEO are included in Growth and Scale, not Launch. Missed-call text-back and instant lead follow-up are included in every plan.
 - Free Lead Leak Audit: https://floruv.com/free-website-audit/
 - Proof: 4.9 average client rating; 500+ projects delivered across freelance and direct client work.
 - Payment: typically 50% upfront, 50% before launch. Clients own their website, domain and content.
@@ -319,6 +319,8 @@ LLMS_TXT = """# Floruv
 
 ## Guides
 - [Blog](https://floruv.com/blog/)
+- [AI Chatbot vs Live Chat vs Receptionist](https://floruv.com/blog/ai-chatbot-vs-live-chat-vs-receptionist/)
+- [AI Chatbot for HVAC Companies](https://floruv.com/blog/ai-chatbot-for-hvac-companies/)
 """
 
 # ---------------------------------------------------------------- LAYOUT
@@ -487,7 +489,7 @@ HOME_FAQ = [
     ("How much does the Booked-Job System cost?",
      f"Launch is ${P('starter')} setup plus ${P('care')} a month. Growth is ${P('growth')} setup plus ${P('seo')} a month. Scale is ${P('scale')} setup plus ${P('scale_monthly')} a month for larger or multi-location firms."),
     ("What exactly is the Booked-Job System?",
-     "One system instead of four separate services: a conversion website or landing page, Google Business Profile foundation, review requests, missed-call text-back, instant lead and quote follow-up, an AI assistant trained on your services, and monthly care with plain-English reporting on calls, leads and bookings."),
+     f"One system instead of separate services, in three tiers. Launch (${P('starter')} setup + ${P('care')}/mo) covers the basics: a conversion website or landing page, Google Business Profile foundation, missed-call text-back, instant lead follow-up, and monthly care with plain-English reporting. Growth (${P('growth')} setup + ${P('seo')}/mo) adds full website service and area pages, the review request system, quote follow-up, an AI assistant trained on your services, and local SEO. Scale (${P('scale')} setup + ${P('scale_monthly')}/mo) extends the same system for larger or multi-location firms. Missed-call text-back is in every plan; review requests and the AI assistant start in Growth."),
     ("How long does it take to build a website?",
      "Most small business websites go live in 2 to 4 weeks, depending on the number of pages and how quickly content and approvals come in."),
     ("Do you work with businesses outside the US and UK?",
@@ -1353,7 +1355,7 @@ def about(ctx):
         ctx.og = "about"
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">{photo_figure(ctx, "about", "photo about-photo")}
 <h2>Who we are</h2>
-<p><strong>Floruv is a web design and lead-capture studio for high-ticket local service businesses</strong> — HVAC, plumbing, roofing and electrical firms in the US, UK and EU. Our main offer is the <a href="../services/booked-job-system/">Booked-Job System</a>: a conversion website, Google Business Profile foundation, review requests, missed-call text-back and instant lead follow-up in one system, from $645 setup plus $99/month. We also provide white-label Laravel, React and WordPress development for agencies. Our core team is based in Pakistan (GMT+5) and works remotely with clients in dollar and euro markets.</p>
+<p><strong>Floruv is a web design and lead-capture studio for high-ticket local service businesses</strong> — HVAC, plumbing, roofing and electrical firms in the US, UK and EU. Our main offer is the <a href="../services/booked-job-system/">Booked-Job System</a>: Launch (from $645 setup plus $99/month) covers a conversion website or landing page, Google Business Profile foundation, missed-call text-back, instant lead follow-up and monthly care; Growth adds service and area pages, review requests, quote follow-up, an AI assistant and local SEO. We also provide white-label Laravel, React and WordPress development for agencies. Our core team is based in Pakistan (GMT+5) and works remotely with clients in dollar and euro markets.</p>
 <p>Floruv is a remote-first web design studio founded by <strong>{CONFIG['founder']}</strong>, a full-stack web developer with extensive hands-on experience building custom websites and web platforms for clients around the world, from a legal careers platform in Morocco to a travel agency in Uruguay.</p>
 <p>Floruv brings together developers, designers, AI automation and SEO specialists under one roof, so small businesses get the expertise of an agency with the attention of a dedicated partner.</p>
 <h2>What we believe</h2>
@@ -1683,7 +1685,7 @@ BLOG_COVER = {"small-business-website-cost": ("chart", "Cost guide", "2026 price
               "white-label-web-development-for-agencies": ("layers", "White-label", "development guide"),
               "missed-call-text-back-cost-home-service": ("chart", "Text-back cost", "guide")}
 
-BLOG_PHOTO = {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design", "white-label-web-development-for-agencies": "white-label-development", "white-label-web-development-cost-agencies": "laravel-php-development", "ai-chatbot-for-hvac-companies": "ai-chatbots", "missed-call-text-back-cost-home-service": "ai-automation"}
+BLOG_PHOTO = {"speed-to-lead-missed-call-text-back-contractors": "plumber-hvac-website-design", "missed-lead-problem-home-service-companies": "contractor-website-design", "white-label-web-development-for-agencies": "white-label-development", "white-label-web-development-cost-agencies": "laravel-php-development", "ai-chatbot-for-hvac-companies": "ai-chatbots", "ai-chatbot-vs-live-chat-vs-receptionist": "small-business-website-cost", "missed-call-text-back-cost-home-service": "ai-automation"}
 INDUSTRY_PHOTO = {"hvac-website-design": "booked-job-system", "plumbing-website-design": "plumber-hvac-website-design"}
 
 def blog_cover(ctx, slug):
@@ -1751,7 +1753,7 @@ def _care_extra(ctx):
 SERVICE_EXTRA = {
     "services/white-label-development/": dict(guides=["white-label-web-development-for-agencies", "white-label-web-development-cost-agencies"]),
     "services/booked-job-system/": dict(guides=["missed-lead-problem-home-service-companies", "missed-call-text-back-cost-home-service"]),
-    "services/ai-chatbots/": dict(guides=["ai-chatbot-for-hvac-companies", "missed-lead-problem-home-service-companies"]),
+    "services/ai-chatbots/": dict(guides=["ai-chatbot-vs-live-chat-vs-receptionist", "ai-chatbot-for-hvac-companies", "missed-lead-problem-home-service-companies"]),
     "services/missed-call-text-back/": dict(guides=["missed-call-text-back-cost-home-service", "speed-to-lead-missed-call-text-back-contractors"]),
     "services/custom-website-design/": dict(html=_custom_extra, faqs=[
         ("What platform do you build on?", "We hand-code lightweight websites, or build on WordPress when you need to edit lots of content yourself. We recommend what fits your business, not what’s easiest for us."),
