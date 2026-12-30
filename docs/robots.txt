@@ -2,4 +2,45 @@ User-agent: *
 Allow: /
 Disallow: /thank-you/
 
+# AI assistants and search crawlers are welcome to read and cite this site
+User-agent: GPTBot
+Allow: /
+Disallow: /thank-you/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /thank-you/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /thank-you/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /thank-you/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /thank-you/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /thank-you/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /thank-you/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /thank-you/
+
+User-agent: CCBot
+Allow: /
+Disallow: /thank-you/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /thank-you/
+
 Sitemap: https://floruv.com/sitemap.xml

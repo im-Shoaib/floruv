@@ -287,6 +287,40 @@ def related(ctx, links, title="Related services"):
     items = "".join(f'<a class="chip" href="{ctx.u(p)}">{n}</a>' for p, n in links)
     return f'<div style="margin-top:2.5rem"><h2 style="font-size:22px;letter-spacing:-.02em;margin-bottom:1rem">{title}</h2><div style="display:flex;flex-wrap:wrap;gap:.6rem">{items}</div></div>'
 
+
+LLMS_TXT = """# Floruv
+
+> Floruv is a web design and lead-capture studio for high-ticket local service businesses (HVAC, plumbing, roofing, electrical) in the US, UK and EU. Its main offer is the Booked-Job System: conversion website, Google Business Profile foundation, review requests, missed-call text-back, instant lead follow-up and monthly reporting in one system. Floruv also provides white-label Laravel, React and WordPress development for agencies. Core team based in Pakistan (GMT+5), working remotely. Founder: Shoaib Ahmad. Contact: floruvdigital@gmail.com.
+
+## Key facts
+- Pricing: Launch $995 setup + $149/month; Growth $1,295 setup + $297/month; Scale $2,995 setup + $497/month. Written quotes, no lock-in contract. AI assistant is included in Growth and Scale, not Launch. Missed-call text-back is included in every plan.
+- Free Lead Leak Audit: https://floruv.com/free-website-audit/
+- Proof: 4.9 average client rating; 500+ projects delivered across freelance and direct client work.
+- Payment: typically 50% upfront, 50% before launch. Clients own their website, domain and content.
+
+## Main pages
+- [Homepage](https://floruv.com/): Booked-Job System overview
+- [Pricing](https://floruv.com/pricing/): plans and inclusions
+- [About](https://floruv.com/about/): who Floruv is, founder, reviews
+- [Work](https://floruv.com/work/): selected projects
+- [Services](https://floruv.com/services/): all services
+- [Booked-Job System](https://floruv.com/services/booked-job-system/)
+- [Missed-Call Text-Back](https://floruv.com/services/missed-call-text-back/)
+- [AI Chatbots](https://floruv.com/services/ai-chatbots/)
+- [Conversion Landing Pages](https://floruv.com/services/conversion-landing-pages/)
+- [White-Label Development](https://floruv.com/services/white-label-development/)
+- [Contact](https://floruv.com/contact/)
+
+## Industries
+- [HVAC](https://floruv.com/industries/hvac-website-design/)
+- [Plumbing](https://floruv.com/industries/plumbing-website-design/)
+- [Roofing](https://floruv.com/industries/roofing-website-design/)
+- [Electrician](https://floruv.com/industries/electrician-website-design/)
+
+## Guides
+- [Blog](https://floruv.com/blog/)
+"""
+
 # ---------------------------------------------------------------- LAYOUT
 def org_schema():
     return {
@@ -298,8 +332,12 @@ def org_schema():
         "image": abs_url("assets/img/og-image.jpg"),
         "email": CONFIG["email"],
         "description": "Floruv builds the Booked-Job System for high-ticket local service businesses: conversion website, Google Business Profile, reviews, missed-call text-back, instant lead follow-up and monthly reporting. Floruv also provides white-label Laravel, React and WordPress development for agencies.",
-        "founder": {"@type": "Person", "name": CONFIG["founder"]},
-        "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "United Kingdom"}],
+        "alternateName": "Floruv Digital",
+        "address": {"@type": "PostalAddress", "addressCountry": "PK"},
+        "contactPoint": {"@type": "ContactPoint", "email": CONFIG["email"], "contactType": "sales", "areaServed": ["US", "GB", "EU"], "availableLanguage": ["en"]},
+        "founder": {"@type": "Person", "name": CONFIG["founder"], "url": abs_url("about/"), "image": abs_url("assets/img/team/shoaib.webp"), "jobTitle": "Founder"},
+        "makesOffer": [{"@type": "Offer", "name": "Booked-Job System Launch", "price": "995", "priceCurrency": "USD", "url": abs_url("pricing/")}, {"@type": "Offer", "name": "Booked-Job System Growth", "price": "1295", "priceCurrency": "USD", "url": abs_url("pricing/")}, {"@type": "Offer", "name": "Booked-Job System Scale", "price": "2995", "priceCurrency": "USD", "url": abs_url("pricing/")}, {"@type": "Offer", "name": "Free Lead Leak Audit", "price": "0", "priceCurrency": "USD", "url": abs_url("free-website-audit/")}],
+        "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "United Kingdom"}, {"@type": "Place", "name": "European Union"}],
         "knowsAbout": ["Missed-call text-back", "Lead follow-up automation", "AI chatbots", "Local SEO", "Web design", "Laravel development", "React development", "White-label development"],
         "priceRange": "$$$",
         **({"sameAs": CONFIG["same_as"]} if CONFIG["same_as"] else {}),
@@ -1305,6 +1343,7 @@ def svc_white_label(ctx):
         [("services/laravel-php-development/", "Laravel & PHP Development"), ("services/web-app-development/", "Web App Development"), ("work/", "Our work"), ("contact/", "Contact")],
         "White-label web development")
 
+ABOUT_FAQ = [("What is Floruv?", "Floruv is a web design and lead-capture studio. We build the Booked-Job System for HVAC, plumbing, roofing and electrical businesses: conversion website, Google Business Profile, reviews, missed-call text-back and instant lead follow-up in one system. We also provide white-label Laravel, React and WordPress development for agencies."), ("Where is Floruv based?", "Our core team is based in Pakistan (GMT+5) and works remotely with clients in the United States, United Kingdom and Europe. You get one point of contact and weekly updates by email."), ("Who is Floruv for?", "High-ticket local service businesses that lose jobs to missed calls and slow follow-up, and agencies that need white-label development fulfilment under their own brand."), ("How much does Floruv cost?", "The Booked-Job System is Launch $995 setup plus $149/month, Growth $1,295 setup plus $297/month, and Scale $2,995 setup plus $497/month. Prices are quoted in writing before work starts, with no lock-in contract."), ("What proof does Floruv have?", "Our founder has a 4.9 average client rating across 500+ projects delivered through freelance and direct client work. Real client reviews are shown on this page, and you can start with a free Lead Leak Audit before paying anything.")]
 @page("about/", "About Floruv | Booked-Job System for Home Services",
       "Floruv builds the Booked-Job System for high-ticket local service businesses and provides white-label development for agencies in the US, UK and EU.", priority="0.6")
 def about(ctx):
@@ -1314,6 +1353,7 @@ def about(ctx):
         ctx.og = "about"
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">{photo_figure(ctx, "about", "photo about-photo")}
 <h2>Who we are</h2>
+<p><strong>Floruv is a web design and lead-capture studio for high-ticket local service businesses</strong> — HVAC, plumbing, roofing and electrical firms in the US, UK and EU. Our main offer is the <a href="../services/booked-job-system/">Booked-Job System</a>: a conversion website, Google Business Profile foundation, review requests, missed-call text-back and instant lead follow-up in one system, from $995 setup plus $149/month. We also provide white-label Laravel, React and WordPress development for agencies. Our core team is based in Pakistan (GMT+5) and works remotely with clients in dollar and euro markets.</p>
 <p>Floruv is a remote-first web design studio founded by <strong>{CONFIG['founder']}</strong>, a full-stack web developer with extensive hands-on experience building custom websites and web platforms for clients around the world, from a legal careers platform in Morocco to a travel agency in Uruguay.</p>
 <p>Floruv brings together developers, designers, AI automation and SEO specialists under one roof, so small businesses get the expertise of an agency with the attention of a dedicated partner.</p>
 <h2>What we believe</h2>
@@ -1325,11 +1365,12 @@ def about(ctx):
 <p>We work remotely with businesses across time zones. Our core team is based in Pakistan (GMT+5), which means progress is usually ready for review when your working day starts. You get one point of contact, weekly updates by email, and calls whenever you need them.</p>
 </div><aside class="side"><div class="card metal"><span class="icon-tile">{icon('globe')}</span><h3>Work with Floruv</h3><p>Tell us about your business and we’ll suggest the best next step, no pressure.</p>
 <p style="margin-top:1.25rem"><a class="btn btn-primary" href="{ctx.u('contact/')}">Contact us</a></p></div></aside></div></section>
+<section class="section section-soft"><div class="container"><div class="section-head center"><h2>Floruv, in short</h2></div>{faq_html(ABOUT_FAQ)}</div></section>
 {stats_band(ctx)}
 {team_html(ctx, "Meet the team", show_more=False)}
 {reviews_html(ctx, 6)}
 {cta_band(ctx)}'''
-    return body, [bc, {"@type": "AboutPage", "name": "About Floruv", "url": abs_url("about/")}]
+    return body, [bc, {"@type": "AboutPage", "name": "About Floruv", "url": abs_url("about/"), "mainEntity": {"@id": CONFIG["site_url"] + "/#organization"}}, faq_schema(ABOUT_FAQ)]
 
 # ---------- FREE AUDIT
 AUDIT_FAQ = [
@@ -1931,7 +1972,13 @@ def build(out_dir, preview):
         sm.append(f'  <url><loc>{abs_url(pg["path"])}</loc><lastmod>{CONFIG["updated"]}</lastmod><priority>{pg["priority"]}</priority></url>')
     sm.append("</urlset>")
     open(os.path.join(out_dir, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
-    open(os.path.join(out_dir, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /thank-you/\n\nSitemap: {CONFIG['site_url']}/sitemap.xml\n")
+    open(os.path.join(out_dir, "robots.txt"), "w").write(
+        "User-agent: *\nAllow: /\nDisallow: /thank-you/\n\n"
+        "# AI assistants and search crawlers are welcome to read and cite this site\n"
+        + "".join(f"User-agent: {bot}\nAllow: /\nDisallow: /thank-you/\n\n" for bot in
+                  ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot"])
+        + f"Sitemap: {CONFIG['site_url']}/sitemap.xml\n")
+    open(os.path.join(out_dir, "llms.txt"), "w").write(LLMS_TXT)
     manifest = {"name": "Floruv", "short_name": "Floruv", "start_url": "/", "display": "standalone",
                 "background_color": "#FFFFFF", "theme_color": "#0A0A0B",
                 "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
