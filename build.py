@@ -15,7 +15,7 @@ CONFIG = {
     "name": "Floruv",
     "email": "floruvdigital@gmail.com",
     "founder": "Shoaib Ahmad",
-    "updated": "2026-12-28",
+    "updated": "2026-12-30",
     "prices": {                                  # Booked-Job System prices shown on the site (USD)
         "starter": "995",        # Launch system setup (one-time)
         "growth": "1,295",       # Growth system setup (one-time)

@@ -111,8 +111,9 @@
         "Custom web app projects start from $1,499; out-of-scope Laravel/PHP work is $75/hr, always quoted first. " +
         "See " + link(SERVICES, "all services") + " for the full list."; } },
     { k: ["chatbot", "ai", "automation", "automatic", "bot", "assistant"],
-      a: function () { return "AI chatbots and automation are built into the Booked-Job System: an assistant that answers questions and captures " +
-        "leads 24/7, plus automatic missed-call text-back, quote follow-up and review requests. (This chat is a small example of the idea.) " +
+      a: function () { return "The AI assistant is included in the <strong>Growth ($1,295 + $297/mo)</strong> and <strong>Scale ($2,995 + $497/mo)</strong> " +
+        "Booked-Job System plans — it answers questions and captures leads 24/7. Missed-call text-back and instant follow-up are in every plan, " +
+        "including Launch; quote follow-up and review requests come with Growth. (This chat is a small example of the idea.) " +
         "See " + link(SERVICES, "AI Chatbots &amp; Automation") + "."; } },
     { k: ["landing page", "ads", "campaign", "product launch", "conversion"],
       a: function () { return "We build <strong>conversion landing pages</strong> for ads and product launches — one focused page with the offer, " +
@@ -154,7 +155,10 @@
     var s = " " + q.toLowerCase().replace(/[^a-z0-9\s-]/g, " ") + " ", best = null, bestScore = 0;
     KB.forEach(function (item) {
       var score = 0;
-      item.k.forEach(function (kw) { if (s.indexOf(kw) > -1) score += kw.length > 4 ? 2 : 1; });
+      item.k.forEach(function (kw) {
+        var hit = kw.length <= 2 ? s.indexOf(" " + kw + " ") > -1 : s.indexOf(kw) > -1;
+        if (hit) score += kw.length > 4 ? 2 : 1;
+      });
       if (score > bestScore) { bestScore = score; best = item; }
     });
     if (best) { botReply(best.a(), best.chips); return; }
