@@ -2,8 +2,8 @@
 
 Positioning: Booked-Job / Missed-Lead System for high-ticket local service businesses
 (first test: US home services — HVAC, plumbing, roofing, electrical; dental/med-spa second),
-plus white-label development for US/UK/EU agencies. Pricing: Launch $995+$149/mo,
-Growth $1,795+$297/mo (founding setup $1,295, first 5 clients), Scale $2,995+$497/mo.
+plus white-label development for US/UK/EU agencies. Pricing: Launch $645+$99/mo,
+Growth $1,295+$297/mo, Scale $2,995+$497/mo.
 Strategy: one page = one main keyword, long-tail "service + niche" terms first
 (easier to rank, buyer intent), broad terms later. Industry/blog pages are supporting
 content, not equal priorities. Keyword volumes below are unverified estimates.

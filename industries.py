@@ -38,7 +38,7 @@ INDUSTRY_DATA = [
         slug="roofing-website-design", label="Roofing Companies", icon="roof",
         card="Roofing websites built for storm-damage inspections, repair and replacement enquiries, with missed-call text-back.",
         title="Roofing Website Design That Books Jobs | Floruv",
-        desc="Roofing website design built for storm-damage inspections, repair and replacement enquiries — with missed-call text-back so no job is lost. From $995.",
+        desc="Roofing website design built for storm-damage inspections, repair and replacement enquiries — with missed-call text-back so no job is lost. From $645.",
         h1="Roofing website design that turns searches into booked jobs",
         lead="Websites for roofing companies, built for storm-damage inspections, repair and replacement enquiries and quote follow-up — with a follow-up system behind the site so no high-value job is lost.",
         intro="""<h2>Built for the morning after the storm</h2>
@@ -71,7 +71,7 @@ INDUSTRY_DATA = [
         slug="hvac-website-design", label="HVAC Companies", icon="wrench",
         card="HVAC websites built for emergency calls, online booking and maintenance-plan sign-ups, with missed-call text-back.",
         title="HVAC Website Design That Books Jobs | Floruv",
-        desc="HVAC website design built for emergency calls, online booking and maintenance-plan sign-ups — with missed-call text-back so no lead is lost. Websites from $995.",
+        desc="HVAC website design built for emergency calls, online booking and maintenance-plan sign-ups — with missed-call text-back so no lead is lost. Websites from $645.",
         h1="HVAC website design that turns searches into booked jobs",
         lead="Websites for heating and air conditioning companies, built for emergency calls, online booking and maintenance-plan sign-ups — with a follow-up system behind the site so no lead is lost.",
         intro="""<h2>Built for the moment the AC dies</h2>
@@ -100,7 +100,7 @@ INDUSTRY_DATA = [
         slug="plumbing-website-design", label="Plumbing Companies", icon="wrench",
         card="Plumbing websites built for emergency calls, service bookings and maintenance plans, with missed-call text-back.",
         title="Plumbing Website Design That Books Jobs | Floruv",
-        desc="Plumbing website design built for emergency calls, online booking and quote requests — with missed-call text-back so no job is lost. Websites from $995.",
+        desc="Plumbing website design built for emergency calls, online booking and quote requests — with missed-call text-back so no job is lost. Websites from $645.",
         h1="Plumbing website design that turns searches into booked jobs",
         lead="Websites for plumbing companies, built for emergency calls, online booking and quote requests — with a follow-up system behind the site so no job is lost.",
         intro="""<h2>Built for the burst-pipe moment</h2>
@@ -118,7 +118,7 @@ INDUSTRY_DATA = [
                   ("Offers you can update", "Drain specials, water-heater deals and seasonal checks you can change without a developer."),
                   ("Reviews & licences", "Trust signals customers check before calling."),
                   ("Fast mobile speed", "Quick pages for customers searching in a hurry.")],
-        faqs=[("How much does a plumbing website cost?", "Floruv plumbing websites start at ${STARTER}. The ${GROWTH} Growth package adds the full system: service and service-area pages, missed-call text-back, review requests, quote follow-up and monthly reporting. Monthly plans start at $149 and cover care, updates and reporting."),
+        faqs=[("How much does a plumbing website cost?", "Floruv plumbing websites start at ${STARTER}. The ${GROWTH} Growth package adds the full system: service and service-area pages, missed-call text-back, review requests, quote follow-up and monthly reporting. Monthly plans start at $99 and cover care, updates and reporting."),
               ("Can customers book a plumber online?", "Yes. We add a booking-request form with photo upload, or connect your field-service software if it offers online booking, so requests land straight in your system."),
               ("We also do HVAC. Should it be one website?", "If you offer both under one brand, one website with clearly separated plumbing and HVAC sections usually works best. We build both structures."),
               ("How do plumbers rank in more than one town?", "Service-area pages with real local details, plus a well-managed Google Business Profile, are the core of ranking across a service area. We set up both."),
@@ -129,7 +129,7 @@ INDUSTRY_DATA = [
         slug="electrician-website-design", label="Electrical Companies", icon="bolt",
         card="Electrician websites built for emergency calls, panel and EV charger enquiries, with missed-call text-back.",
         title="Electrician Website Design That Books Jobs | Floruv",
-        desc="Electrician website design built for emergency calls, panel upgrades and EV charger enquiries — with missed-call text-back so no job is lost. From $995.",
+        desc="Electrician website design built for emergency calls, panel upgrades and EV charger enquiries — with missed-call text-back so no job is lost. From $645.",
         h1="Electrician website design that turns searches into booked jobs",
         lead="Websites for electrical companies, built for emergency calls, panel upgrades, EV chargers and generator enquiries — with a follow-up system behind the site so no job is lost.",
         intro="""<h2>Built for the moment the power goes out</h2>
@@ -149,7 +149,7 @@ INDUSTRY_DATA = [
                   ("Project gallery", "Panel, lighting and generator installs that prove the quality of your work."),
                   ("Missed-call text-back", "Every missed call gets an instant text, so the conversation continues instead of moving on."),
                   ("Reviews where they decide", "Google reviews placed next to the call button, not buried on a separate page.")],
-        faqs=[("How much does an electrician website cost?", "Floruv electrician websites start at ${STARTER}. The ${GROWTH} Growth package adds the full system: service and service-area pages, missed-call text-back, review requests, quote follow-up and monthly reporting. Monthly plans start at $149 and cover care, updates and reporting."),
+        faqs=[("How much does an electrician website cost?", "Floruv electrician websites start at ${STARTER}. The ${GROWTH} Growth package adds the full system: service and service-area pages, missed-call text-back, review requests, quote follow-up and monthly reporting. Monthly plans start at $99 and cover care, updates and reporting."),
               ("Can customers request an estimate online?", "Yes. We add an estimate-request form with photo upload, or connect your field-service software if it offers online booking, so requests land straight in your system."),
               ("Do you build pages for EV chargers and panel upgrades?", "Yes. High-value project work gets its own pages, written around the questions customers ask before they commit, with estimate forms on each one."),
               ("How do electricians rank in more than one town?", "Service-area pages with real local details, plus a well-managed Google Business Profile, are the core of ranking across a service area. We set up both."),

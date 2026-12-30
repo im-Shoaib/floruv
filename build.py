@@ -17,10 +17,10 @@ CONFIG = {
     "founder": "Shoaib Ahmad",
     "updated": "2026-12-30",
     "prices": {                                  # Booked-Job System prices shown on the site (USD)
-        "starter": "995",        # Launch system setup (one-time)
+        "starter": "645",        # Launch system setup (one-time)
         "growth": "1,295",       # Growth system setup (one-time)
         "scale": "2,995",        # Scale system setup (one-time)
-        "care": "149",           # Launch monthly: care, monitoring, reporting
+        "care": "99",           # Launch monthly: care, monitoring, reporting
         "seo": "297",            # Growth monthly: local SEO, reviews, follow-up
         "scale_monthly": "497",  # Scale monthly
         "webapp": "1,499",       # custom web app projects from
@@ -293,7 +293,7 @@ LLMS_TXT = """# Floruv
 > Floruv is a web design and lead-capture studio for high-ticket local service businesses (HVAC, plumbing, roofing, electrical) in the US, UK and EU. Its main offer is the Booked-Job System: conversion website, Google Business Profile foundation, review requests, missed-call text-back, instant lead follow-up and monthly reporting in one system. Floruv also provides white-label Laravel, React and WordPress development for agencies. Core team based in Pakistan (GMT+5), working remotely. Founder: Shoaib Ahmad. Contact: floruvdigital@gmail.com.
 
 ## Key facts
-- Pricing: Launch $995 setup + $149/month; Growth $1,295 setup + $297/month; Scale $2,995 setup + $497/month. Written quotes, no lock-in contract. AI assistant is included in Growth and Scale, not Launch. Missed-call text-back is included in every plan.
+- Pricing: Launch $645 setup + $99/month; Growth $1,295 setup + $297/month; Scale $2,995 setup + $497/month. Written quotes, no lock-in contract. AI assistant is included in Growth and Scale, not Launch. Missed-call text-back is included in every plan.
 - Free Lead Leak Audit: https://floruv.com/free-website-audit/
 - Proof: 4.9 average client rating; 500+ projects delivered across freelance and direct client work.
 - Payment: typically 50% upfront, 50% before launch. Clients own their website, domain and content.
@@ -336,7 +336,7 @@ def org_schema():
         "address": {"@type": "PostalAddress", "addressCountry": "PK"},
         "contactPoint": {"@type": "ContactPoint", "email": CONFIG["email"], "contactType": "sales", "areaServed": ["US", "GB", "EU"], "availableLanguage": ["en"]},
         "founder": {"@type": "Person", "name": CONFIG["founder"], "url": abs_url("about/"), "image": abs_url("assets/img/team/shoaib.webp"), "jobTitle": "Founder"},
-        "makesOffer": [{"@type": "Offer", "name": "Booked-Job System Launch", "price": "995", "priceCurrency": "USD", "url": abs_url("pricing/")}, {"@type": "Offer", "name": "Booked-Job System Growth", "price": "1295", "priceCurrency": "USD", "url": abs_url("pricing/")}, {"@type": "Offer", "name": "Booked-Job System Scale", "price": "2995", "priceCurrency": "USD", "url": abs_url("pricing/")}, {"@type": "Offer", "name": "Free Lead Leak Audit", "price": "0", "priceCurrency": "USD", "url": abs_url("free-website-audit/")}],
+        "makesOffer": [{"@type": "Offer", "name": "Booked-Job System Launch", "price": "645", "priceCurrency": "USD", "url": abs_url("pricing/")}, {"@type": "Offer", "name": "Booked-Job System Growth", "price": "1295", "priceCurrency": "USD", "url": abs_url("pricing/")}, {"@type": "Offer", "name": "Booked-Job System Scale", "price": "2995", "priceCurrency": "USD", "url": abs_url("pricing/")}, {"@type": "Offer", "name": "Free Lead Leak Audit", "price": "0", "priceCurrency": "USD", "url": abs_url("free-website-audit/")}],
         "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "United Kingdom"}, {"@type": "Place", "name": "European Union"}],
         "knowsAbout": ["Missed-call text-back", "Lead follow-up automation", "AI chatbots", "Local SEO", "Web design", "Laravel development", "React development", "White-label development"],
         "priceRange": "$$$",
@@ -1223,7 +1223,7 @@ def svc_laravel(ctx):
 
 # ---------- PRIMARY OFFER + WHITE-LABEL LANE
 @page("services/booked-job-system/", "Booked-Job System for HVAC, Plumbing & Roofing Firms | Floruv",
-      "Stop losing jobs to missed calls and slow follow-up. Website, Google profile, reviews, text-back and AI assistant in one system, from $995 setup.", priority="1.0")
+      "Stop losing jobs to missed calls and slow follow-up. Website, Google profile, reviews, text-back and AI assistant in one system, from $645 setup.", priority="1.0")
 def svc_booked_job(ctx):
     p = "services/booked-job-system/"
     intro = f"""<h2>You don’t need more marketing. You need to stop leaking the leads you already get.</h2>
@@ -1255,14 +1255,14 @@ def svc_booked_job(ctx):
             ("Who owns the website, data and accounts?", "You do. Website, domain, Google profile, leads and tool accounts are set up in your name. Monthly plans are month to month.")]
     return service_page(ctx, p, "Booked-Job System", "Booked-Job System",
         "Stop losing jobs to missed calls",
-        "For HVAC, plumbing, roofing and electrical firms: website, Google profile, reviews, missed-call text-back and instant follow-up in one system, from $995 setup.",
+        "For HVAC, plumbing, roofing and electrical firms: website, Google profile, reviews, missed-call text-back and instant follow-up in one system, from $645 setup.",
         intro, included, who, faqs,
         (f"Growth setup ${P('growth')}", f"Plus ${P('seo')}/month. Start with a free Lead Leak Audit."),
         [("free-website-audit/", "Free Lead Leak Audit"), ("pricing/", "Pricing"), ("services/local-seo/", "Local SEO"), ("services/ai-automation/", "AI Automation")],
         "Lead capture and follow-up system")
 
 @page("services/missed-call-text-back/", "Missed-Call Text-Back Service for Contractors | Floruv",
-      "Missed-call text-back for HVAC, plumbing, roofing and electrical firms: every missed call gets an instant text and booking link. Included from $995 setup.", priority="0.9")
+      "Missed-call text-back for HVAC, plumbing, roofing and electrical firms: every missed call gets an instant text and booking link. Included from $645 setup.", priority="0.9")
 def svc_missed_call(ctx):
     p = "services/missed-call-text-back/"
     intro = f"""<h2>The call you miss is the job your competitor books</h2>
@@ -1343,7 +1343,7 @@ def svc_white_label(ctx):
         [("services/laravel-php-development/", "Laravel & PHP Development"), ("services/web-app-development/", "Web App Development"), ("work/", "Our work"), ("contact/", "Contact")],
         "White-label web development")
 
-ABOUT_FAQ = [("What is Floruv?", "Floruv is a web design and lead-capture studio. We build the Booked-Job System for HVAC, plumbing, roofing and electrical businesses: conversion website, Google Business Profile, reviews, missed-call text-back and instant lead follow-up in one system. We also provide white-label Laravel, React and WordPress development for agencies."), ("Where is Floruv based?", "Our core team is based in Pakistan (GMT+5) and works remotely with clients in the United States, United Kingdom and Europe. You get one point of contact and weekly updates by email."), ("Who is Floruv for?", "High-ticket local service businesses that lose jobs to missed calls and slow follow-up, and agencies that need white-label development fulfilment under their own brand."), ("How much does Floruv cost?", "The Booked-Job System is Launch $995 setup plus $149/month, Growth $1,295 setup plus $297/month, and Scale $2,995 setup plus $497/month. Prices are quoted in writing before work starts, with no lock-in contract."), ("What proof does Floruv have?", "Our founder has a 4.9 average client rating across 500+ projects delivered through freelance and direct client work. Real client reviews are shown on this page, and you can start with a free Lead Leak Audit before paying anything.")]
+ABOUT_FAQ = [("What is Floruv?", "Floruv is a web design and lead-capture studio. We build the Booked-Job System for HVAC, plumbing, roofing and electrical businesses: conversion website, Google Business Profile, reviews, missed-call text-back and instant lead follow-up in one system. We also provide white-label Laravel, React and WordPress development for agencies."), ("Where is Floruv based?", "Our core team is based in Pakistan (GMT+5) and works remotely with clients in the United States, United Kingdom and Europe. You get one point of contact and weekly updates by email."), ("Who is Floruv for?", "High-ticket local service businesses that lose jobs to missed calls and slow follow-up, and agencies that need white-label development fulfilment under their own brand."), ("How much does Floruv cost?", "The Booked-Job System is Launch $645 setup plus $99/month, Growth $1,295 setup plus $297/month, and Scale $2,995 setup plus $497/month. Prices are quoted in writing before work starts, with no lock-in contract."), ("What proof does Floruv have?", "Our founder has a 4.9 average client rating across 500+ projects delivered through freelance and direct client work. Real client reviews are shown on this page, and you can start with a free Lead Leak Audit before paying anything.")]
 @page("about/", "About Floruv | Booked-Job System for Home Services",
       "Floruv builds the Booked-Job System for high-ticket local service businesses and provides white-label development for agencies in the US, UK and EU.", priority="0.6")
 def about(ctx):
@@ -1353,7 +1353,7 @@ def about(ctx):
         ctx.og = "about"
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container two-col"><div class="main prose">{photo_figure(ctx, "about", "photo about-photo")}
 <h2>Who we are</h2>
-<p><strong>Floruv is a web design and lead-capture studio for high-ticket local service businesses</strong> — HVAC, plumbing, roofing and electrical firms in the US, UK and EU. Our main offer is the <a href="../services/booked-job-system/">Booked-Job System</a>: a conversion website, Google Business Profile foundation, review requests, missed-call text-back and instant lead follow-up in one system, from $995 setup plus $149/month. We also provide white-label Laravel, React and WordPress development for agencies. Our core team is based in Pakistan (GMT+5) and works remotely with clients in dollar and euro markets.</p>
+<p><strong>Floruv is a web design and lead-capture studio for high-ticket local service businesses</strong> — HVAC, plumbing, roofing and electrical firms in the US, UK and EU. Our main offer is the <a href="../services/booked-job-system/">Booked-Job System</a>: a conversion website, Google Business Profile foundation, review requests, missed-call text-back and instant lead follow-up in one system, from $645 setup plus $99/month. We also provide white-label Laravel, React and WordPress development for agencies. Our core team is based in Pakistan (GMT+5) and works remotely with clients in dollar and euro markets.</p>
 <p>Floruv is a remote-first web design studio founded by <strong>{CONFIG['founder']}</strong>, a full-stack web developer with extensive hands-on experience building custom websites and web platforms for clients around the world, from a legal careers platform in Morocco to a travel agency in Uruguay.</p>
 <p>Floruv brings together developers, designers, AI automation and SEO specialists under one roof, so small businesses get the expertise of an agency with the attention of a dedicated partner.</p>
 <h2>What we believe</h2>
@@ -1929,7 +1929,7 @@ def calculator(ctx):
 <p>Most of the price of a small business website comes from three things: <strong>how many pages</strong> you need, <strong>who writes the content</strong>, and <strong>which features</strong> you add. This calculator uses the same package and add-on prices we publish on our <a href="{ctx.u('pricing/')}">pricing page</a>, so the number you see is close to the quote you’ll get.</p>
 <h3>Pages</h3><p>Up to 5 pages fits the Launch system; 6-10 pages fits Growth, which also includes review requests, quote follow-up, an AI assistant and local SEO. Beyond 10, each extra page is ${A('extra_page')}.</p>
 <h3>Content</h3><p>If you supply your own text and photos, there’s no extra charge. If you’d like us to write clear, search-friendly copy, it’s ${A('copy_page')} per page.</p>
-<h3>Monthly costs</h3><p>Monthly plans cover care, monitoring, follow-up and reporting: Launch $149/month, Growth $297/month, Scale $497/month. Month to month, no long contracts.</p>
+<h3>Monthly costs</h3><p>Monthly plans cover care, monitoring, follow-up and reporting: Launch $99/month, Growth $297/month, Scale $497/month. Month to month, no long contracts.</p>
 <p>Comparing quotes from other designers? Read <a href="{ctx.u('blog/small-business-website-cost/')}">how much a small business website really costs</a>.</p></div>
 <aside class="side"><div class="card"><h3>Prefer to talk it through?</h3><p>Tell us about your business and we’ll recommend the right setup, no pressure.</p><p style="margin-top:1rem"><a class="btn btn-dark" href="{ctx.u('contact/')}">Contact us</a></p></div></aside></div></section>
 <section class="section"><div class="container"><div class="section-head center"><h2>Calculator questions</h2></div>{faq_html(CALC_FAQ)}</div></section>

@@ -144,8 +144,7 @@ demand/gaps, AI-deliverability scoring, keyword/SEO/GEO/AEO, lead generation, pr
    dental/med-spa second. Bundle: conversion website/landing + GBP foundation + review
    requests + missed-call text-back/instant lead follow-up + quote follow-up + AI
    assistant + monthly care/reporting. New page: `/services/booked-job-system/`.
-2. Pricing: Launch $995 setup + $149/mo, Growth $1,795 + $297/mo (founding setup
-   $1,295 for first 5 clients), Scale $2,995 + $497/mo. Retired headline anchors:
+2. Pricing: Launch $645 setup + $99/mo, Growth $1,295 + $297/mo, Scale $2,995 + $497/mo. Retired headline anchors:
    $199 website, $299 chatbot, $249 automation, $249 local SEO. AI chatbot/automation
    are now system components, not standalone low-price offers.
 3. Secondary lane: **white-label Laravel/React/WordPress + landing/automation

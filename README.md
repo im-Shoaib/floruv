@@ -31,7 +31,7 @@ Custom domain (once bought): Settings → Pages → Custom domain → `floruv.co
 The site is built for the domain in `CONFIG["site_url"]` (currently `https://floruv.com`); pages also work on a sub-path, but the 404 page and SEO canonical links are only correct on the real domain.
 
 ## Before launch
-- **Prices:** `CONFIG["prices"]` holds Booked-Job System prices (Launch $995 setup + $149/mo, Growth $1,795 setup + $297/mo with founding setup $1,295 for first 5 clients, Scale $2,995 setup + $497/mo) and `CONFIG["addons"]` the add-on prices. The pricing page, comparison table and cost calculator all read from these — set your own and rebuild.
+- **Prices:** `CONFIG["prices"]` holds Booked-Job System prices (Launch $645 setup + $99/mo, Growth $1,295 setup + $297/mo, Scale $2,995 setup + $497/mo) and `CONFIG["addons"]` the add-on prices. The pricing page, comparison table and cost calculator all read from these — set your own and rebuild.
 - **Proof:** Fiverr stats on the site (4.9 rating, 327 reviews, 500+ projects) confirmed by the owner on 2026-12-23. Countries/years figures still to confirm.
 - **Promises:** check you're happy with the promises in `promises_html()` (30 days of free fixes, reply within one business day).
 - **Forms (Web3Forms):** free plan, recipient `floruvdigital@gmail.com`, form "Floruv Contact Form" for floruv.com (switched 2026-12-23 after FormSubmit host failure). Access key is in `build.py` (public form key).
