@@ -442,7 +442,7 @@ try{{var est=new URLSearchParams(location.search).get('estimate');if(est){{var e
 </script>
 <script>{ANIM_JS}</script>
 <div id="floruv-chat" data-audit="{ctx.u('free-website-audit/')}" data-pricing="{ctx.u('pricing/')}" data-contact="{ctx.u('contact/')}" data-booked="{ctx.u('services/booked-job-system/')}" data-services="{ctx.u('services/')}" data-white="{ctx.u('services/white-label-development/')}" data-email="{CONFIG['email']}" data-key="{WEB3FORMS_ACCESS_KEY}" data-endpoint="{FORM_ACTION}"></div>
-<script src="{ctx.a('js/chatbot.js')}" defer></script>
+<script src="{ctx.a('js/chatbot.js')}?v={CHAT_VER}" defer></script>
 </body>
 </html>
 '''
@@ -1498,6 +1498,7 @@ def notfound(ctx):
 
 import hashlib
 CSS_VER = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "assets", "css", "styles.css"), "rb").read()).hexdigest()[:8]
+CHAT_VER = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "assets", "js", "chatbot.js"), "rb").read()).hexdigest()[:8]
 
 ANIM_JS = r'''(function(){
 var d=document,root=d.documentElement,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,fine=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
