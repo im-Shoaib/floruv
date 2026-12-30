@@ -942,7 +942,7 @@ a.chip:hover{border-color:var(--violet);color:var(--violet-700)}
 .fc-launcher:hover{background:var(--violet-700);transform:translateY(-1px)}
 .fc-launcher svg{width:21px;height:21px}
 #floruv-chat.fc-open .fc-launcher{display:none}
-.fc-panel{width:min(384px,calc(100vw - 24px));height:min(584px,calc(100dvh - 40px));display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 36px 80px -28px rgba(10,10,11,.45)}
+.fc-panel{width:min(384px,calc(100vw - 24px));height:min(620px,calc(100dvh - 40px));overscroll-behavior:contain;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 36px 80px -28px rgba(10,10,11,.45)}
 .fc-panel[hidden]{display:none}
 .fc-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--metal);color:#fff}
 .fc-avatar{flex:0 0 42px;height:42px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
@@ -952,19 +952,19 @@ a.chip:hover{border-color:var(--violet);color:var(--violet-700)}
 .fc-close{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:12px;background:rgba(255,255,255,.09);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .fc-close:hover{background:rgba(255,255,255,.18)}
 .fc-close svg{width:18px;height:18px}
-.fc-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+.fc-msgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
 .fc-msg{max-width:86%;padding:12px 15px;border-radius:18px;font-size:15px;line-height:1.55;overflow-wrap:break-word}
 .fc-bot{align-self:flex-start;background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:6px;color:var(--ink)}
 .fc-user{align-self:flex-end;background:var(--violet);color:#fff;border-bottom-right-radius:6px}
 .fc-msg a{font-weight:700}
 .fc-typing{display:flex;gap:5px;align-items:center;padding:16px 15px}
-.fc-typing span{width:7px;height:7px;border-radius:50%;background:#C9C9D1;animation:fc-blink 1s infinite}
+.fc-typing span{width:8px;height:8px;border-radius:50%;background:var(--violet);animation:fc-blink 1s infinite}
 .fc-typing span:nth-child(2){animation-delay:.18s}
 .fc-typing span:nth-child(3){animation-delay:.36s}
 @keyframes fc-blink{0%,80%,100%{opacity:.35}40%{opacity:1}}
-.fc-chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 4px;background:#fff}
+.fc-chips{display:flex;flex-wrap:nowrap;gap:8px;padding:10px 16px 2px;background:#fff;overflow-x:auto;scrollbar-width:none}.fc-chips::-webkit-scrollbar{display:none}
 .fc-chips:empty{padding:0}
-.fc-chip{border:1.5px solid var(--violet-100);background:var(--violet-50);color:var(--violet-700);border-radius:999px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.fc-chip{flex:0 0 auto;white-space:nowrap;border:1.5px solid var(--violet-100);background:var(--violet-50);color:var(--violet-700);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .fc-chip:hover{background:var(--violet-100)}
 .fc-form{display:flex;gap:9px;padding:12px 16px 6px;background:#fff}
 .fc-form input{flex:1;min-width:0;min-height:48px;border:1.5px solid var(--line);border-radius:999px;padding:11px 17px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
@@ -972,12 +972,13 @@ a.chip:hover{border-color:var(--violet);color:var(--violet-700)}
 .fc-form button{flex:0 0 48px;height:48px;border:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .fc-form button:hover{background:var(--violet)}
 .fc-form button svg{width:19px;height:19px}
-.fc-note{margin:0;padding:6px 18px 14px;background:#fff;color:var(--muted);font-size:12px;line-height:1.45;text-align:center}
+.fc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fc-note{margin:0;padding:4px 18px 12px;background:#fff;color:var(--muted);font-size:12px;line-height:1.45;text-align:center}
 .fc-note a{color:var(--muted);font-weight:600}
 @media (max-width:700px){
   #floruv-chat{right:12px;bottom:86px}
-  #floruv-chat.fc-open{right:12px;bottom:12px}
-  .fc-panel{height:min(584px,calc(100dvh - 24px))}
+  #floruv-chat.fc-open{right:12px;bottom:86px}
+  .fc-panel{width:calc(100vw - 24px);height:min(620px,calc(100dvh - 98px))}
   .fc-launcher{min-height:50px;padding:12px 17px}
 }
 @media (prefers-reduced-motion:reduce){.fc-typing span{animation:none}.fc-launcher{transition:none}}
