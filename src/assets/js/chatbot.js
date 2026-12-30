@@ -1,4 +1,4 @@
-/* Floruv Assistant — knowledge-base chat widget.
+/* Flori — Floruv Assistant knowledge-base chat widget.
    Answers from Floruv's own site content; no third-party AI service,
    no cookies. Conversation persists for this browser session only
    (sessionStorage), so it survives moving between pages. */
@@ -12,24 +12,49 @@
       EMAIL = cfg.email, KEY = cfg.key, ENDPOINT = cfg.endpoint;
   var STORE = "floruv-chat-v2";
 
+  /* Flori — original mascot: rounded violet robot with a sprout antenna. */
+  var FLORI =
+    '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 13c0-3.2 1.6-5.4 4.4-6.6-.3 3-1.8 5-4.4 6.6z" fill="#34C98E"/>' +
+      '<path d="M24 13c-.2-2.8-1.6-4.7-4-5.7.2 2.6 1.5 4.4 4 5.7z" fill="#2BA876"/>' +
+      '<rect x="22.9" y="11.5" width="2.2" height="4" rx="1.1" fill="#5A12D2"/>' +
+      '<rect x="4.5" y="22" width="4" height="9" rx="2" fill="#5A12D2"/>' +
+      '<rect x="39.5" y="22" width="4" height="9" rx="2" fill="#5A12D2"/>' +
+      '<rect x="7" y="14" width="34" height="29" rx="13" fill="#7322FC"/>' +
+      '<rect x="7" y="14" width="34" height="29" rx="13" fill="none" stroke="#5A12D2" stroke-width="1.6"/>' +
+      '<rect x="11.5" y="19" width="25" height="19.5" rx="9.5" fill="#FFF7ED"/>' +
+      '<circle cx="19" cy="27.5" r="2.5" fill="#0A0A0B"/>' +
+      '<circle cx="29" cy="27.5" r="2.5" fill="#0A0A0B"/>' +
+      '<circle cx="19.9" cy="26.6" r=".85" fill="#fff"/>' +
+      '<circle cx="29.9" cy="26.6" r=".85" fill="#fff"/>' +
+      '<path d="M20.5 32.6c1.1 1.4 2.3 2 3.5 2s2.4-.6 3.5-2" fill="none" stroke="#0A0A0B" stroke-width="1.9" stroke-linecap="round"/>' +
+      '<circle cx="15" cy="31.6" r="2" fill="#FFB3C7" opacity=".85"/>' +
+      '<circle cx="33" cy="31.6" r="2" fill="#FFB3C7" opacity=".85"/>' +
+    '</svg>';
+  function floriAvatar(cls) {
+    return '<span class="fc-ava ' + cls + '" aria-hidden="true">' + FLORI + '</span>';
+  }
+
+
   root.innerHTML =
-    '<button type="button" class="fc-launcher" aria-expanded="false" aria-controls="fc-panel" aria-label="Open Floruv assistant chat">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>' +
-      '<span>Ask Floruv</span></button>' +
+    '<button type="button" class="fc-launcher" aria-expanded="false" aria-controls="fc-panel" aria-label="Open chat with Flori, the Floruv assistant">' +
+      floriAvatar("fc-ava-launcher") +
+      '<span class="fc-launcher-text"><strong>Ask Flori</strong><small>Instant answers</small></span>' +
+      '<svg class="fc-launcher-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg></button>' +
     '<section class="fc-panel" id="fc-panel" role="dialog" aria-modal="false" aria-labelledby="fc-title" hidden>' +
-      '<header class="fc-head"><div class="fc-avatar" aria-hidden="true">F</div>' +
-        '<div class="fc-head-text"><strong id="fc-title">Floruv Assistant</strong>' +
-        '<small>Instant answers · a human replies by email</small></div>' +
+      '<header class="fc-head">' + floriAvatar("fc-ava-head") +
+        '<div class="fc-head-text"><strong id="fc-title">Flori <span class="fc-head-sub">— Floruv Assistant</span></strong>' +
+        '<small>Automated assistant · a human replies by email</small></div>' +
         '<button type="button" class="fc-close" aria-label="Close chat">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></header>' +
       '<div class="fc-msgs" role="log" aria-label="Chat messages"></div>' +
       '<div class="fc-sr" role="status" aria-live="polite"></div>' +
       '<div class="fc-chips" aria-label="Suggested questions"></div>' +
       '<form class="fc-form" novalidate><label class="visually-hidden" for="fc-input">Type your message</label>' +
-        '<input id="fc-input" type="text" autocomplete="off" maxlength="2000" placeholder="Ask about pricing, services…">' +
+        '<input id="fc-input" type="text" autocomplete="off" maxlength="2000" placeholder="Ask Flori about pricing, services…">' +
         '<button type="submit" aria-label="Send message">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></form>' +
-      '<p class="fc-note">Automated assistant — answers come from our website content. Prefer email? <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.9 3.3a1 1 0 0 0-1.1-.9L3.4 9.1a1 1 0 0 0 .1 1.9l6.8 2.4 2.4 6.8a1 1 0 0 0 1.9.1l6.7-17.4a1 1 0 0 0 .6.4zM11.6 11.8 5.2 9.5 18 4.6l-6.4 7.2zm1.8 1.6 6.4-7.2-4.9 12.8-1.5-5.6z"/></svg></button></form>' +
+      '<p class="fc-note">Flori is an automated assistant — answers come from our website content. Prefer email? <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>' +
     '</section>';
 
   var launcher = root.querySelector(".fc-launcher"),
@@ -60,10 +85,14 @@
     } catch (e) { /* private mode etc. — chat still works in-page */ }
   }
   function addMsg(html, who, restore) {
+    var row = document.createElement("div");
+    row.className = "fc-row fc-row-" + who;
     var d = document.createElement("div");
     d.className = "fc-msg fc-" + who;
     d.innerHTML = html;
-    msgs.appendChild(d);
+    if (who === "bot") row.innerHTML = floriAvatar("fc-ava-msg");
+    row.appendChild(d);
+    msgs.appendChild(row);
     var plain = d.textContent.replace(/\s+/g, " ").trim();
     transcript.push((who === "user" ? "Visitor: " : "Assistant: ") + plain);
     if (!restore) {
@@ -79,9 +108,10 @@
     queue = queue.then(function () {
       return new Promise(function (resolve) {
         var t = document.createElement("div");
-        t.className = "fc-msg fc-bot fc-typing";
+        t.className = "fc-row fc-row-bot";
         t.setAttribute("aria-hidden", "true");
-        t.innerHTML = "<span></span><span></span><span></span>";
+        t.innerHTML = floriAvatar("fc-ava-msg") +
+          '<div class="fc-msg fc-bot fc-typing"><span></span><span></span><span></span></div>';
         msgs.appendChild(t); scrollDown();
         setTimeout(function () {
           t.remove(); addMsg(html, "bot"); showChips(chips); scrollDown(); resolve();
@@ -418,12 +448,12 @@
   function setOpen(open) {
     panel.hidden = !open; save();
     launcher.setAttribute("aria-expanded", open ? "true" : "false");
-    launcher.setAttribute("aria-label", open ? "Close Floruv assistant chat" : "Open Floruv assistant chat");
+    launcher.setAttribute("aria-label", open ? "Close chat with Flori" : "Open chat with Flori, the Floruv assistant");
     root.classList.toggle("fc-open", open);
     if (open) {
       if (!started) {
         started = true; save();
-        botReply("Hi, I'm the <strong>Floruv Assistant</strong> — an automated helper that answers from our website. " +
+        botReply("Hi, I'm <strong>Flori</strong> — Floruv's automated assistant. I answer from our website content, instantly. " +
           "Ask about pricing, plans or timelines, or tap a suggestion. For anything else, I'll take your details and a human will reply by email.");
       } else {
         showChips(lead ? LEAD_CHIPS : undefined);
