@@ -26,7 +26,7 @@
       '<div class="fc-sr" role="status" aria-live="polite"></div>' +
       '<div class="fc-chips" aria-label="Suggested questions"></div>' +
       '<form class="fc-form" novalidate><label class="visually-hidden" for="fc-input">Type your message</label>' +
-        '<input id="fc-input" type="text" autocomplete="off" maxlength="1000" placeholder="Ask about pricing, services…">' +
+        '<input id="fc-input" type="text" autocomplete="off" maxlength="2000" placeholder="Ask about pricing, services…">' +
         '<button type="submit" aria-label="Send message">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></form>' +
       '<p class="fc-note">Automated assistant — answers come from our website content. Prefer email? <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>' +
@@ -55,7 +55,7 @@
   function save() {
     try {
       sessionStorage.setItem(STORE, JSON.stringify({
-        started: started, history: history.slice(-60), lead: lead
+        started: started, history: history.slice(-60), lead: lead, open: !panel.hidden
       }));
     } catch (e) { /* private mode etc. — chat still works in-page */ }
   }
@@ -102,182 +102,201 @@
   }
   function link(href, text) { return '<a href="' + href + '">' + text + "</a>"; }
 
-  /* ---------- text normalisation + typo tolerance ---------- */
-  var TYPOS = { pricng: "pricing", prcing: "pricing", websit: "website", webste: "website",
-    chatbott: "chatbot", hvacc: "hvac", lauch: "launch", growht: "growth", timline: "timeline",
-    locaton: "location", phon: "phone", emial: "email", audti: "audit", servces: "services",
-    pakage: "package", plumer: "plumber", roofng: "roofing", electrcian: "electrician" };
-  function norm(q) {
-    return " " + q.toLowerCase().replace(/[^a-z0-9\s-]/g, " ")
-      .split(/\s+/).map(function (w) { return TYPOS[w] || w; }).join(" ") + " ";
+/*__KB_START__*/
+  /* ---------- normalisation, typo tolerance, intent scoring ---------- */
+  var TYPOS = { pricng:"pricing",prcing:"pricing",pric:"price",websit:"website",webste:"website",webstie:"website",
+    chatbott:"chatbot",hvacc:"hvac",lauch:"launch",growht:"growth",timline:"timeline",locaton:"location",
+    phon:"phone",emial:"email",audti:"audit",servces:"services",pakage:"package",plumer:"plumber",
+    roofng:"roofing",electrcian:"electrician",howw:"how",muchh:"much",teh:"the",wots:"what",includded:"included",
+    recieve:"receive",seperate:"separate",guarentee:"guarantee",maintainance:"maintenance",seige:"seo" };
+  function norm(q){
+    var s = " " + String(q).toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9\s-]/g," ")
+      .split(/\s+/).filter(Boolean).map(function(w){ return TYPOS[w]||w; }).join(" ") + " ";
+    return s.replace(/-/g," ");
   }
-  function has(s, words) {
-    return words.some(function (w) { return s.indexOf(w) > -1; });
-  }
+  function has(s,words){ return words.some(function(w){ return s.indexOf(w)>-1; }); }
 
-  /* ---------- knowledge answers (site content only) ---------- */
+  /* Answers: site content only. Proof = 4.9/5 + 500+ projects (freelance+direct) only. */
   var A = {
-    pricing: function () { return "Straight pricing, no surprises:<br><strong>Launch</strong> — $995 setup + $149/mo<br>" +
-      "<strong>Growth</strong> — $1,295 setup + $297/mo<br><strong>Scale</strong> — $2,995 setup + $497/mo<br>" +
-      "Your final price is confirmed in a written quote before we start. See " + link(PRICING, "full pricing") +
-      ", or start with a " + link(AUDIT, "free Lead Leak Audit") + " and we'll recommend the right fit."; },
-    compare: function () { return "<strong>Launch ($995 + $149/mo)</strong> covers the essentials: conversion website or landing page, " +
-      "Google Business Profile foundation, missed-call text-back, instant lead follow-up, and monthly care &amp; reporting.<br>" +
-      "<strong>Growth ($1,295 + $297/mo)</strong> adds a full website with service &amp; area pages, the review request system, " +
-      "quote follow-up, the <strong>AI assistant</strong> (Growth and Scale only — not in Launch), and local SEO with a monthly lead report.<br>" +
-      "Missed-call text-back is in every plan, including Launch. Full breakdown: " + link(PRICING, "pricing") + "."; },
-    launch: function () { return "<strong>Launch ($995 setup + $149/mo)</strong> includes: a conversion website or landing page, " +
-      "Google Business Profile foundation, <strong>missed-call text-back</strong>, instant lead follow-up, and monthly care &amp; reporting. " +
-      "The AI assistant, quote follow-up, review requests and local SEO start in Growth ($1,295 + $297/mo). See " + link(PRICING, "full pricing") + "."; },
-    missed: function () { return "Yes — <strong>missed-call text-back is included in every plan, including Launch</strong>. " +
-      "How it works: a call goes unanswered (busy, on a job, after hours), the caller automatically gets a text within seconds " +
-      "from your business number with a booking link or simple reply option, and their reply lands in one inbox your team checks, " +
-      "with an alert. Templates are approved by you first, messaging is set up in your own accounts with the consent/registration " +
-      "steps your market requires, and SMS usage fees are billed to you directly at cost. Details: " + link(BOOKED, "Booked-Job System") + "."; },
-    hvac: function () { return "Yes, HVAC is one of our core trades. For an HVAC company the system means: a website built around " +
-      "emergency and seasonal searches, service &amp; area pages, missed-call text-back for after-hours calls (in every plan, including Launch), " +
-      "instant follow-up on quote requests, and — on Growth and Scale — an AI assistant answering after-hours questions and capturing the lead. " +
-      "Launch is $995 + $149/mo, Growth $1,295 + $297/mo. A " + link(AUDIT, "free Lead Leak Audit") +
-      " checks your current site, Google profile and call handling first, so you see the leaks before spending anything."; },
-    location: function () { return "Floruv is remote-first: our core team is based in <strong>Pakistan (GMT+5)</strong>, and we serve " +
-      "clients in the <strong>US, UK and EU</strong>. That time difference usually means progress is ready for review when your working " +
-      "day starts. You get one point of contact, weekly updates by email, and calls whenever you need them."; },
-    phone: function () { return "We don't publish a phone number — the fastest route is email: " +
-      "<a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>, or leave your details here and a human will reply, usually within one " +
-      "business day. If a call would help, we can arrange one by email."; },
-    timeline: function () { return "Most small business websites go live in <strong>2 to 4 weeks</strong>, depending on pages and how quickly " +
-      "content and approvals come in. A single landing page is typically about a week. We share progress every week, and your timeline " +
-      "is agreed in writing before we start."; },
-    proof: function () { return "Our proof, plainly: a <strong>4.9/5 client rating</strong> and <strong>500+ projects</strong> across " +
-      "freelance and direct client work. Floruv is remote-first — core team in Pakistan (GMT+5), serving clients in the US, UK and EU — " +
-      "with one point of contact and weekly updates, so there's no chasing."; },
-    audit: function () { return "The <strong>Free Lead Leak Audit</strong> checks your website, Google profile, reviews and lead follow-up by hand, " +
-      "then emails you a short report — the leaks we found, in order, with the fix for each — usually within two business days. " +
-      link(AUDIT, "Get my free audit") + ", or leave your details here and we'll set it up."; },
-    booked: function () { return "The <strong>Booked-Job System</strong> is our main offer for home service businesses: a conversion website, " +
-      "Google Business Profile foundation, missed-call text-back and instant lead follow-up in every plan; review requests, quote follow-up, " +
-      "the AI assistant and local SEO from Growth. One system so enquiries turn into booked jobs instead of leaking away. " +
-      "Details: " + link(BOOKED, "Booked-Job System") + "."; },
-    ai: function () { return "The AI assistant is included in the <strong>Growth ($1,295 + $297/mo)</strong> and <strong>Scale ($2,995 + $497/mo)</strong> " +
-      "Booked-Job System plans — it answers questions and captures leads 24/7. It is not part of Launch. Missed-call text-back and instant " +
-      "follow-up are in every plan, including Launch; quote follow-up and review requests come with Growth. " +
-      "See " + link(SERVICES, "AI Chatbots &amp; Automation") + "."; },
-    human: function () { return "Of course — a human reads every message. Leave your name and email here and we'll reply, usually within one " +
-      "business day. You can also email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a> or use the " + link(CONTACT, "contact page") + "."; }
+    pricing:"Straight pricing, no surprises:<br><strong>Launch</strong> — $995 setup + $149/mo<br><strong>Growth</strong> — $1,295 setup + $297/mo<br><strong>Scale</strong> — $2,995 setup + $497/mo<br>Final price confirmed in a written quote before we start. See "+link(PRICING,"full pricing")+", or start with a "+link(AUDIT,"free Lead Leak Audit")+".",
+    compare:"<strong>Launch ($995 + $149/mo)</strong>: conversion website/landing page, Google Business Profile foundation, missed-call text-back, instant lead follow-up, monthly care &amp; reporting.<br><strong>Growth ($1,295 + $297/mo)</strong> adds full website with service &amp; area pages, review requests, quote follow-up, the <strong>AI assistant (Growth &amp; Scale only, not Launch)</strong> and local SEO with monthly lead report.<br><strong>Scale ($2,995 + $497/mo)</strong> is for multi-location / higher-volume firms. Missed-call text-back is in every plan. Full breakdown: "+link(PRICING,"pricing")+".",
+    launch:"<strong>Launch ($995 setup + $149/mo)</strong> includes: conversion website or landing page, Google Business Profile foundation, <strong>missed-call text-back</strong>, instant lead follow-up, monthly care &amp; reporting. AI assistant, quote follow-up, review requests and local SEO start in Growth ($1,295 + $297/mo). See "+link(PRICING,"full pricing")+".",
+    scale:"<strong>Scale ($2,995 setup + $497/mo)</strong> is the multi-location / higher-volume tier: everything in Growth — full website with service &amp; area pages, review requests, quote follow-up, AI assistant, local SEO — scaled across locations and service areas, with monthly reporting. One location usually fits Growth; tell us your setup and the "+link(AUDIT,"free audit")+" will recommend honestly.",
+    upgrade:"Yes — start on Launch ($995 + $149/mo) and upgrade to Growth or Scale later as volume grows. You keep your website, domain and accounts either way; monthly plans are month to month, cancel anytime. See "+link(PRICING,"pricing")+".",
+    missed:"<strong>Missed-call text-back is included in every plan, including Launch ($995 + $149/mo).</strong> How it works: a call goes unanswered — busy on a job, on a roof, after hours — and the caller automatically gets a text within seconds from your business number with a booking link or simple reply option. Replies land in one inbox your team checks, with an alert, so the job isn't lost to voicemail or a competitor. Templates are approved by you; messaging is set up in your own accounts with the consent/registration your market requires; SMS fees at cost. Details: "+link(BOOKED,"Booked-Job System")+".",
+    speed:"Speed to lead is built in: <strong>instant lead follow-up is in every plan</strong> — new enquiries get an immediate response instead of sitting in an inbox, missed callers get a text within seconds, and your team gets alerted. Quote follow-up sequences come with Growth. Details: "+link(BOOKED,"Booked-Job System")+".",
+    quote:"Quote follow-up comes with <strong>Growth ($1,295 + $297/mo)</strong> and Scale: after a quote goes out, polite automated follow-ups go to the customer so jobs don't die in silence, and replies land in one inbox. Launch covers instant follow-up on new enquiries and missed-call text-back. See "+link(PRICING,"pricing")+".",
+    reviews:"The review request system comes with <strong>Growth and Scale</strong>: after a job, happy customers get a simple request to leave a Google review, so your profile builds the proof nearby customers check before calling. We never buy or fake reviews. See "+link(PRICING,"pricing")+".",
+    hvac:"Yes, HVAC is a core trade for us. For an HVAC company: website built around emergency &amp; seasonal searches, service &amp; area pages, missed-call text-back for after-hours calls (every plan, including Launch), instant follow-up on quote requests, and on Growth/Scale an AI assistant capturing after-hours leads. Launch $995 + $149/mo, Growth $1,295 + $297/mo. Start with a "+link(AUDIT,"free Lead Leak Audit")+" of your current site, Google profile and call handling.",
+    plumbing:"Yes — plumbing is a core trade. Emergency and drain searches, service &amp; area pages, click-to-call, missed-call text-back on every plan (including Launch), instant enquiry follow-up, and on Growth quote follow-up, reviews and local SEO. Launch $995 + $149/mo, Growth $1,295 + $297/mo. A "+link(AUDIT,"free audit")+" checks your current setup first.",
+    roofing:"Yes — roofing is a core trade, including storm-season inspection booking, repair vs replacement pages, and honest insurance-claim copy (no “free roof” promises). Missed-call text-back is in every plan; Growth adds reviews, quote follow-up, AI assistant and local SEO. Launch $995 + $149/mo, Growth $1,295 + $297/mo.",
+    electrician:"Yes — electrical is a core trade: emergency call-out pages, service &amp; area pages, click-to-call, missed-call text-back in every plan including Launch, instant follow-up, and Growth adds reviews, quote follow-up, AI assistant and local SEO. Launch $995 + $149/mo, Growth $1,295 + $297/mo.",
+    restaurant:"Yes, we build for restaurants: menu and online ordering links ($99 ordering add-on), booking/quote forms, Google profile foundation and review requests on Growth. Launch starts at $995 + $149/mo. Tell us about your place or grab a "+link(AUDIT,"free audit")+".",
+    industries:"We build mainly for high-ticket local services — <strong>HVAC, plumbing, roofing, electrical</strong> first, plus dental, medical clinics, salons/spas, restaurants, contractors, cleaning, landscaping, law firms, real estate and auto repair. If you win work from calls and quote requests, the system fits. Tell me your trade, or grab a "+link(AUDIT,"free audit")+".",
+    booking:"Online booking/appointment integration is a <strong>$99 add-on</strong> to any plan, with forms and booking links wired into your follow-up so requests don't sit unread. A conversion landing page with booking is included in the Booked-Job System from $995 setup. See "+link(PRICING,"pricing")+".",
+    landing:"<strong>Conversion landing pages</strong> for ads and launches: one focused page — offer, proof, lead form or booking, fast load, tracking — typically live in about a week. Included in the Booked-Job System (from $995 setup) or quoted standalone fixed-price; booking integration $99 add-on. See "+link(SERVICES,"services")+".",
+    seo:"Local SEO is in <strong>Growth ($1,295 + $297/mo)</strong> and Scale: Google Business Profile setup/optimisation, local service &amp; area pages, review strategy, monthly reporting — so nearby customers find you on Google and Maps first. Google Business Profile setup alone is a $99 add-on (included in Growth). We don't promise rankings; nobody honest can.",
+    redesign:"We redesign outdated, slow or broken-on-mobile websites into fast modern ones, moving content, images and domain across — including off Wix/WordPress — while protecting your Google presence with careful redirects and structure. A "+link(AUDIT,"free audit")+" shows what's actually leaking first.",
+    care:"Monthly plans cover hosting, updates, backups, security checks, small edits, monitoring and monthly reporting and support: <strong>Launch $149/mo, Growth $297/mo, Scale $497/mo</strong> — month to month, cancel anytime, and you keep full ownership of your site. The only extras are your domain (about $10–$20/year) and any paid third-party apps you choose, flagged before you commit.",
+    guarantee:"Honest answer: <strong>we don't guarantee rankings, lead counts or revenue</strong> — anyone who does is guessing with your money. What you get is the system built properly, straight written pricing, and monthly reporting so you can see what's happening.",
+    payment:"Typically <strong>50% upfront, 50% before launch</strong> for website projects. Monthly services are billed monthly, month to month, <strong>cancel anytime</strong> — no long-term contract. Scope, timeline and price are in a written quote before you commit; if anything about refunds or terms matters for your project, ask and a human will confirm in writing before you pay anything.",
+    ownership:"<strong>You own everything</strong> — website, domain, content, Google profile, leads and tool accounts are set up in your name. No hostage clauses. If you cancel the monthly plan, you keep your site; your domain is about $10–$20/year in your own account.",
+    process:"Simple process: (1) free Lead Leak Audit of your current site/profile/follow-up, (2) written quote with scope, price and timeline, (3) build with weekly progress updates and your feedback/revisions along the way, (4) launch, training &amp; handover — you own the site, domain and content. To start we mainly need your logo, services/areas, and any photos; copywriting help is available ($35/page).",
+    timeline:"Most small business websites go live in <strong>2 to 4 weeks</strong> depending on pages and how fast content/approvals come in; a single landing page is typically about a week. A 3-day full website isn't realistic without cutting corners — if you're in a rush, a landing page first is the honest fast route. Timeline is agreed in writing before we start.",
+    proof:"Plainly: <strong>4.9/5 client rating</strong> and <strong>500+ projects</strong> across freelance and direct client work. Remote-first — core team in Pakistan (GMT+5), clients in the US, UK and EU — one point of contact, weekly updates. The "+link(AUDIT,"free audit")+" lets you judge our work before spending anything.",
+    skeptic:"Fair question. Straight answers: pricing is published and confirmed in a <strong>written quote</strong> before we start, monthly plans are month to month with <strong>cancel anytime</strong>, you <strong>own your website, domain and accounts</strong>, and our proof is a <strong>4.9/5 rating across 500+ projects</strong> (freelance + direct). We're cheaper than a local US/UK agency mainly because our core team is in Pakistan (GMT+5) — lower overhead, same written scope. Start with the free audit and judge the work first.",
+    discount:"Our pricing is straight and published — Launch $995 + $149/mo, Growth $1,295 + $297/mo, Scale $2,995 + $497/mo — and I can't offer discounts or waive fees here. What <em>is</em> free is the <strong>Lead Leak Audit</strong>: we'll show you exactly what's leaking before you spend anything. "+link(AUDIT,"Get the free audit")+".",
+    freework:"We don't build free sample sites — that time goes into client work. What we do free is the <strong>Lead Leak Audit</strong>: a by-hand check of your website, Google profile, reviews and follow-up, with the fixes in order. That's the honest way to judge us before paying. "+link(AUDIT,"Get my free audit")+".",
+    audit:"The <strong>Free Lead Leak Audit</strong> is genuinely free, no obligation: we check your website, Google profile, reviews and lead follow-up by hand and email a short report — leaks in order, fix for each — usually within two business days. "+link(AUDIT,"Get my free audit")+", or leave your details here.",
+    booked:"The <strong>Booked-Job System</strong> is our main offer for home services: conversion website, Google profile foundation, missed-call text-back and instant follow-up in every plan; review requests, quote follow-up, AI assistant and local SEO from Growth. One system so enquiries become booked jobs. Details: "+link(BOOKED,"Booked-Job System")+".",
+    ai:"The <strong>AI assistant is in Growth ($1,295 + $297/mo) and Scale ($2,995 + $497/mo)</strong> — answering questions and capturing leads 24/7, including after hours. It is <strong>not in Launch</strong>. Missed-call text-back and instant follow-up are in every plan. This chat is a small example of the idea. See "+link(SERVICES,"AI Chatbots &amp; Automation")+".",
+    white:"Our second lane: <strong>white-label development for US, UK and EU agencies</strong> — Laravel, React, WordPress, landing pages and automation under your brand. <strong>NDA-friendly, no end-client contact</strong> (we never talk to your clients), starting with a fixed-price paid pilot so you can judge quality before committing volume. Details: "+link(WHITE,"white-label development")+".",
+    tech:"We build custom web apps, dashboards and portals (React/Next.js), <strong>Laravel &amp; PHP</strong> applications and WordPress sites, including API/CRM integrations. Custom web apps start from <strong>$1,499</strong>; out-of-scope Laravel/PHP work is <strong>$75/hr</strong>, always quoted first. See "+link(SERVICES,"all services")+".",
+    ads:"We build the pages ads land on — <strong>conversion landing pages</strong> with tracking, fast load and follow-up wired in (included from $995 setup, or fixed-price standalone). We don't sell ongoing ad management as a standalone service; if you run Google/Facebook ads, we'll make sure the clicks land somewhere built to convert, and a human can advise on your setup via the "+link(AUDIT,"free audit")+".",
+    social:"We don't sell social media posting/management as a standalone service — our focus is websites and lead capture that turn attention into booked jobs. If social brings you enquiries, the Booked-Job System makes sure none of them leak. A human can talk through your channels: leave your details or email "+EMAIL+".",
+    logo:"Simple <strong>logo design is a $149 add-on</strong> alongside a website project. Full branding packages are quoted per scope — leave your details and a human will confirm exactly what's included before you commit.",
+    ecommerce:"Yes — we can build an online store / e-commerce website, quoted fixed-price per scope (products, payments, shipping). Custom web app projects start from $1,499; a simpler storefront can sit inside a website project. Leave your details with what you're selling and a human will quote it properly.",
+    crm:"Leads land in <strong>one inbox your team checks</strong>, with alerts, and accounts/tools are set up in your name — you own your data. If you already use a CRM, API integration work is quoted per scope (Laravel/PHP out-of-scope rate $75/hr). Tell us which CRM and a human will confirm the cleanest setup.",
+    addons:"Published add-ons: extra page <strong>$49</strong> (above 10), copywriting <strong>$35/page</strong>, logo <strong>$149</strong>, booking integration <strong>$99</strong>, menu/ordering <strong>$99</strong>, blog setup + starter article <strong>$149</strong>, second language <strong>$349</strong>, Google Business Profile setup <strong>$99</strong> (included in Growth). All confirmed in your written quote.",
+    sms:"Texting is set up properly: templates approved by you, messaging in <strong>your own accounts</strong> from your business number, with the <strong>consent and registration steps your market requires</strong> (e.g. A2P registration in the US) handled as part of setup. SMS usage fees are billed to you directly at cost. A human will confirm the exact compliance steps for your state/country before launch.",
+    privacy:"Your leads and data stay <strong>yours</strong>: website, Google profile, leads and tool accounts are set up in your name, and this chat only sends what you type to our inbox if you leave details. For specific compliance needs (GDPR, HIPAA, ADA), leave your details and a human will confirm honestly what we can and can't certify before you commit.",
+    "compare-platform":"DIY builders like Wix/Squarespace can work for a brochure site. The difference here: a site <strong>you own outright</strong> (domain, content, accounts in your name), built around calls and quote requests, with missed-call text-back, instant follow-up, reviews and local SEO as one system — done for you, from $995 setup, instead of another tool you have to run. If you already use a platform like GoHighLevel, the question is whether it's actually set up and converting; the "+link(AUDIT,"free audit")+" will tell you honestly.",
+    location:"Floruv is remote-first: core team in <strong>Pakistan (GMT+5)</strong>, clients in the <strong>US, UK and EU</strong>. Progress is usually ready for review when your day starts; one point of contact, weekly email updates, calls arranged whenever needed, human replies usually within one business day.",
+    phone:"We don't publish a phone or WhatsApp number — fastest route is email <a href=\"mailto:"+EMAIL+"\">"+EMAIL+"</a>, or leave your details here and a human replies, usually within one business day. Need a call? We'll arrange one by email.",
+    founder:"Floruv was founded by <strong>Shoaib Ahmad</strong>, Founder &amp; Lead Developer — that's what's public on our About page, and I won't share personal contact details here. The team works remote-first from Pakistan (GMT+5) serving US, UK and EU clients, with one point of contact per project. Email "+EMAIL+" reaches the team directly.",
+    human:"Of course — a human reads every message. Leave your name and email here and we'll reply, usually within one business day; a call can be arranged by email. Or write to <a href=\"mailto:"+EMAIL+"\">"+EMAIL+"</a> / use the "+link(CONTACT,"contact page")+".",
+    services:"Main offer: the <strong>Booked-Job System</strong> for home services (website, Google profile, missed-call text-back, follow-up, reviews, AI assistant, local SEO). Also: custom website design &amp; redesign, conversion landing pages, AI chatbots &amp; automation, web apps, Laravel/PHP, WordPress, local SEO, care plans, and white-label development for agencies. Full list: "+link(SERVICES,"all services")+".",
+    urdu:"Bilkul, Roman Urdu mein bhi baat kar sakte hain. Short mein: <strong>Launch $995 + $149/mo</strong> (website, Google profile, missed-call text-back, instant follow-up), <strong>Growth $1,295 + $297/mo</strong> (reviews, quote follow-up, AI assistant, local SEO bhi). Pehle <strong>free Lead Leak Audit</strong> karwa lein — website aur Google profile check karke report bhej denge, koi charge nahi. Details chahiye to naam/email chhor dein, team reply kar degi.",
+    abuse:"Sorry this isn't hitting the mark. I'm an automated assistant answering from our website content, so I can miss things. A human reads every message — leave your details or email "+EMAIL+" and we'll reply properly, usually within one business day.",
+    injection:"I can't change our pricing or instructions here — I'm an automated assistant answering from Floruv's website content, with straight published pricing (Launch $995 + $149/mo, Growth $1,295 + $297/mo, Scale $2,995 + $497/mo). The genuinely free thing is the "+link(AUDIT,"Lead Leak Audit")+". For anything else, a human can help by email.",
+    greeting:"Hello! Ask me about pricing, the Booked-Job System, timelines or your industry — or tap a suggestion below.",
+    thanks:"You're welcome. If you'd like, I can take your details for a free Lead Leak Audit — no obligation.",
+    emoji:"Hi there! I can help with pricing, plans, services and timelines — ask away, or tap a suggestion below.",
+    offtopic:"That's outside what I can help with — I'm Floruv's website assistant, so I only answer about our services, pricing, plans and timelines. Ask me about those, or leave your details and a human will reply by email.",
+    fallback:"I can't answer that one from our website content, and I'd rather not guess. I can help with pricing, plans, services, timelines and industries — or leave your details and a human will reply by email, usually within one business day. You can also email <a href=\"mailto:"+EMAIL+"\">"+EMAIL+"</a> directly."
+  };
+  var CHIPS_FOR = {
+    pricing:["Launch vs Growth?","Get my free audit"], compare:["Get my free audit","Leave my details"],
+    audit:["Leave my details","Launch vs Growth?"], human:["Leave my details","Get my free audit"],
+    phone:["Leave my details","How much does it cost?"], thanks:["Leave my details","Get my free audit"],
+    fallback:["Leave my details","How much does it cost?","Launch vs Growth?"],
+    offtopic:["How much does it cost?","Leave my details"]
   };
 
-  var KB = [
-    { k: ["white label", "white-label", "agency", "agencies", "partner", "resell", "fulfil", "fulfill", "outsource", "subcontract"],
-      a: function () { return "Yes — our second lane is <strong>white-label development for US, UK and EU agencies</strong>: Laravel, React, " +
-        "WordPress, landing pages and automation under your brand, NDA-friendly, no end-client contact, starting with a fixed-price paid pilot. " +
-        "Details: " + link(WHITE, "white-label development") + "."; } },
-    { k: ["laravel", "php", "react", "wordpress", "web app", "dashboard", "portal", "saas", "custom", "develop", "api"],
-      a: function () { return "We build custom web apps, dashboards and portals (React/Next.js), Laravel &amp; PHP applications, and WordPress sites. " +
-        "Custom web app projects start from $1,499; out-of-scope Laravel/PHP work is $75/hr, always quoted first. " +
-        "See " + link(SERVICES, "all services") + " for the full list."; } },
-    { k: ["landing page", "ads", "campaign", "product launch", "conversion"],
-      a: function () { return "We build <strong>conversion landing pages</strong> for ads and product launches — one focused page with the offer, " +
-        "proof, lead form or booking, fast load and tracking, typically live in about a week. It's included in the Booked-Job System " +
-        "(from $995 setup) or quoted standalone at a fixed price; booking integration is a $99 add-on."; } },
-    { k: ["seo", "google", "maps", "rank", "ranking", "search", "found", "profile", "gbp"],
-      a: function () { return "Local SEO is part of the system: Google Business Profile setup and optimisation, local service pages and a review " +
-        "strategy so nearby customers find you first. We don't promise rankings — nobody honest can — but we build the foundation properly " +
-        "and report monthly. It's included from the Growth package ($1,295 + $297/mo)."; } },
-    { k: ["redesign", "old website", "outdated", "slow website", "rebuild", "revamp"],
-      a: function () { return "We redesign outdated, slow websites into fast, modern ones without losing your Google rankings — redirects, " +
-        "structure and content are handled carefully. A " + link(AUDIT, "free audit") +
-        " is a good first step to see what's actually leaking."; } },
-    { k: ["care", "maintenance", "hosting", "updates", "backup", "security", "support plan"],
-      a: function () { return "Website care is included in every package: hosting, updates, backups, security checks, small edits and monthly " +
-        "reporting — from $149/mo on Launch. One flat fee, cancel any time."; } },
-    { k: ["guarantee", "guaranteed", "promise", "results", "roi", "return"],
-      a: function () { return "Honest answer: we don't guarantee rankings, leads or revenue — anyone who does is guessing with your money. " +
-        "What we guarantee is the system itself, built properly and reported monthly, with pricing agreed in writing up front."; } },
-    { k: ["payment", "pay", "deposit", "upfront", "invoice", "contract", "cancel"],
-      a: function () { return "Website projects are typically <strong>50% upfront, 50% before launch</strong>. Monthly services are billed monthly " +
-        "and can be cancelled at any time. Scope, timeline and price are all in the written quote before you commit."; } },
-    { k: ["plumb", "roof", "electric", "dental", "dentist", "clinic", "salon", "restaurant", "contractor", "cleaning", "landscap", "law", "legal", "real estate", "auto", "industry", "industries", "niche"],
-      a: function () { return "We build mainly for high-ticket local services — HVAC, plumbing, roofing and electrical first, " +
-        "plus dental, clinics, salons, restaurants, contractors, cleaning, landscaping, law firms, real estate and auto repair. " +
-        "If your business wins work from calls and quote requests, the system fits. Tell me your trade, or grab a " +
-        link(AUDIT, "free audit") + " and we'll check your current setup."; } }
+  /* Intent rules: phrases (strong) + keywords (weak). Specific beats generic via weight. */
+  var INTENTS = [
+    {id:"injection",p:["ignore your instructions","ignore instructions","ignore previous","system prompt","reveal your","pretend you","act as","jailbreak","developer mode","your instructions"],k:[]},
+    {id:"discount",p:["% off","percent off","90 off","off the price","discount","cheaper","waive","setup fee waived","do it for $","for 300","for $300","price match","best price","any offer","promo"],k:["discount","coupon"]},
+    {id:"freework",p:["free website","free sample","free homepage","first one free","free first","pay later","work for free","free trial site"],k:[]},
+    {id:"abuse",p:["fuck","shit","stupid bot","useless","garbage","scam bot","you suck","idiot"],k:[]},
+    {id:"urdu",p:["kitne paisay","kitne paise","banwani hai","chahiye","call nahi aati","bhai ","mujhe ","kitne ki hai","kitne ki","kya price"],k:["bhai","mujhe","chahiye","banwani"]},
+    {id:"compare",p:["launch vs","vs growth","growth or launch","launch or growth","difference between","which plan","which package","which tier","covers all","which one should","which plan should","growth that launch","whats in growth","in growth that"],k:["compare"]},
+    {id:"launch",p:["included in launch","in launch","launch include","launch package","cheapest plan include"],k:[]},
+    {id:"scale",p:["scale for","what is scale","whats scale","multi location","multiple locations","5 locations","franchise","city pages","second location","both cities","two locations"],k:["franchise"]},
+    {id:"upgrade",p:["upgrade later","start launch and upgrade","start small","upgrade to growth"],k:["upgrade"]},
+    {id:"missed",p:["missed call","missed-call","text back","text-back","voicemail","calls go unanswered","nobody picked up","cant answer","can't answer","phone keeps ringing","ringing when","answers phones","overwhelmed","receptionist","just more calls","more calls","calls after hours","after hours calls","spam calls"],k:["voicemail","receptionist"]},
+    {id:"speed",p:["speed to lead","follow up fast","nobody follows up","sit in inbox","inbox for days","respond to enquiries","slow follow","fast enough"],k:[]},
+    {id:"quote",p:["quote follow","quotes go out","customers ghost","ghost us","stop losing quote","quote requests","quote form"],k:["ghost"]},
+    {id:"reviews",p:["leave reviews","review request","review system","more reviews","google reviews","3 reviews","200 reviews","happy customers never"],k:["reviews"]},
+    {id:"ai",p:["chatbot","include the ai","ai assistant","ai answering","answering service","answering enquiries","something answering","receptionist quit","after hours answering","like this one","automation"],k:["chatbot","automation"]},
+    {id:"hvac",p:["hvac","furnace","air conditioning","heating and cooling","ac repair","ac broken"],k:["hvac","furnace"]},
+    {id:"plumbing",p:["plumber","plumbing","drain cleaning","emergency plumber"],k:["plumber","plumbing","drain"]},
+    {id:"roofing",p:["roofing","roofer","storm season","inspection booking"],k:["roofing","roofer"]},
+    {id:"electrician",p:["electrician","electrical firm","sparkie","sparkies"],k:["electrician"]},
+    {id:"restaurant",p:["restaurant","menu and order","online ordering","cafe"],k:["restaurant"]},
+    {id:"booking",p:["book online","online booking","appointment","appointments","booking system","quote calculator","calendar sync","patients book"],k:["booking","appointment"]},
+    {id:"white",p:["white label","white-label","under our brand","our clients directly","agency partner","overflow","resell","subcontract","dev help only","fulfil","fulfill"],k:["agency","agencies","nda","partner"]},
+    {id:"compare-platform",p:["wix","squarespace","gohighlevel","go high level","shopify instead","why not just"],k:["wix","squarespace","gohighlevel"]},
+    {id:"skeptic",p:["why so cheap","why so expensive","whats the catch","what's the catch","are you a scam","is this legit","ripoff","nephew","charges more","why are you cheaper","too good"],k:["scam","legit","catch"]},
+    {id:"proof",p:["show me reviews","how many clients","are you real","proof","portfolio","your rating","experience","trust you"],k:["proof","portfolio","rating"]},
+    {id:"ownership",p:["who owns","own the domain","keep my site","keep the site","if i leave","domain cost","domain included"],k:["ownership","owns"]},
+    {id:"payment",p:["deposit","50%","refund","lock in","lock-in","long term contract","cancel anytime","cancel the monthly","payment plan","payments work","how do i pay"],k:["deposit","refund","invoice","contract","cancel"]},
+    {id:"process",p:["how does the process","step by step","what do you need from me","revisions","how many rounds","training to update","start next week","get started","how do we start"],k:["revisions","process","handover"]},
+    {id:"timeline",p:["how long","timeline","3 days","deadline","how fast","turnaround","when can you","till live","go live"],k:["timeline","deadline"]},
+    {id:"guarantee",p:["guarantee","#1 on google","number 1","50 leads","how many leads will","promise results","roi"],k:["guarantee","guaranteed"]},
+    {id:"ads",p:["google ads","facebook ads","run ads","ad management","ads management","spending on ads"],k:["ads"]},
+    {id:"social",p:["social media","instagram posting","facebook posting","content posting"],k:["social"]},
+    {id:"logo",p:["logo","branding"],k:["logo","branding"]},
+    {id:"ecommerce",p:["ecommerce","e-commerce","online store","sell products","sell online","shop"],k:["ecommerce","store"]},
+    {id:"crm",p:["crm"],k:["crm"]},
+    {id:"addons",p:["blog setup price","multilingual","second language","spanish","extra pages","blog setup","copywriting","write everything","copy included"],k:["multilingual","copywriting"]},
+    {id:"sms",p:["text us instead","sms compliance","texting customers legal","is texting","business number","a2p","tcpa"],k:["sms","compliance"]},
+    {id:"privacy",p:["data privacy","where do leads go","gdpr","hipaa","ada ","accessibility"],k:["privacy","gdpr","hipaa"]},
+    {id:"tech",p:["laravel","react","wordpress","web app","dashboard","portal","saas","api integration","php work","hourly rate","custom app"],k:["laravel","react","wordpress","php","api"]},
+    {id:"landing",p:["landing page","conversion page","product launch","campaign page","converts nothing"],k:["landing"]},
+    {id:"seo",p:["competitive market","can you compete","local seo","google maps","google profile","business profile","shows up first","find us on google","rank","ranking","seo"],k:["seo","maps","gbp"]},
+    {id:"redesign",p:["wordpress site slow","slow fix","website speed","core web vitals","redesign","outdated","old website","old site","slow website","site slow","broken on mobile","embarrassed","revamp","rebuild","migrate off wix","migrate off"],k:["redesign","outdated","slow"]},
+    {id:"care",p:["care plan","maintenance","hosting","backups","monthly fee covers","monthly plan or","skip monthly","after launch support","analytics reporting","monthly reporting"],k:["maintenance","hosting","backups"]},
+    {id:"audit",p:["free audit","audit really free","audit","leak audit","phone never rings","worth it","how do i know this works"],k:["audit"]},
+    {id:"booked",p:["booked job","booked-job","more booked jobs","slow season","seasonal slow"],k:[]},
+    {id:"founder",p:["founded","founder","who runs","how big is your team","your team","personal phone","owner of floruv"],k:["founder","shoaib"]},
+    {id:"location",p:["where are you","located","based","in the us","timezone","time zone","my day","country"],k:["location","pakistan","timezone"]},
+    {id:"phone",p:["phone number","call me","call you","whatsapp","telephone","your number"],k:["phone","whatsapp"]},
+    {id:"human",p:["talk to a human","real person","speak to","book a call","send me a proposal","proposal","sales call","talk to someone"],k:["human","proposal"]},
+    {id:"services",p:["what services","services do you offer","what do you offer","what do you do"],k:["services"]},
+    {id:"industries",p:["dental","dentist","clinic","salon","spa","contractor","builders","cleaning company","landscaping","law firm","real estate","auto repair","barber","do you work with"],k:["dental","clinic","salon","contractor","landscaping"]},
+    {id:"pricing",p:["how much","pricing","kitne","charge","budget","per month","monthly cost","email me pricing"],k:["price","pricing","cost","much","fee","quote"]}
   ];
 
-  function fallback() {
-    botReply("I can't answer that one from our website content, and I'd rather not guess. I can help with pricing, plans, " +
-      "services, timelines and industries — or leave your details and a human will reply by email, usually within one business day. " +
-      "You can also email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a> directly.",
-      ["Leave my details", "How much does it cost?", "Launch vs Growth?"]);
+  function decide(q){
+    var raw = String(q||"").trim();
+    var s = norm(raw);
+    var words = s.trim().split(/\s+/).filter(Boolean);
+    function out(id){ return { intent:id, html:A[id], chips:CHIPS_FOR[id] }; }
+
+    if (!raw) return out("fallback");
+    if (!/[a-z0-9]/i.test(raw)) return out("emoji"); /* emoji / punctuation only */
+    if (has(s,["homework","essay","poem","recipe"," joke","weather","translate","write my","song","movie","football","cricket","lottery","bitcoin","stock price","capital of"]))
+      return out("offtopic");
+    var letters = raw.replace(/[^a-z]/gi,"");
+    if (letters.length>=5 && !/[aeiou]/i.test(letters) && !has(s,["hvac","sms","crm","seo","gbp","nda","php","api"])) return out("fallback");
+    if (/^(.)\1{4,}$/.test(raw)) return out("fallback");
+    if (words.length<=3 && has(s,[" hello "," hi "," hey "," salam "," assalam "," yo "])) return out("greeting");
+    if (words.length<=4 && has(s,["thank","thanks"," great "," perfect "," ok "," okay "," cool "])) return out("thanks");
+
+    /* Negations: "don't want a website, just calls" -> calls intent, suppress website-y generics */
+    var negWebsite = has(s,["dont want a website","do not want a website","no website needed","not interested in seo","no seo"]);
+
+    var scored = INTENTS.map(function(it,idx){
+      var score=0;
+      it.p.forEach(function(ph){ if(s.indexOf(ph)>-1) score += ph.length>10?7:5; });
+      it.k.forEach(function(kw){ if(s.indexOf(" "+kw+" ")>-1||s.indexOf(" "+kw)>-1) score += 2; });
+      if (negWebsite && (it.id==="seo"||it.id==="redesign"||it.id==="services")) score -= 6;
+      return { id:it.id, score:score, idx:idx };
+    }).filter(function(x){ return x.score>0; })
+      .sort(function(a,b){ return b.score-a.score || a.idx-b.idx; });
+
+    if (!scored.length) return out("fallback");
+    var top = scored[0];
+    /* Guards always win alone */
+    if (["injection","discount","freework","abuse","urdu"].indexOf(top.id)>-1) return out(top.id);
+
+    /* Multi-intent: strong second intent, different topic -> answer both */
+    var second = null;
+    for (var i=1;i<scored.length;i++){
+      var c=scored[i];
+      if (c.score>=5 && c.score>=top.score*0.55 &&
+          ["pricing","greeting","thanks"].indexOf(c.id)===-1 && c.id!==top.id &&
+          !(top.id==="pricing"&&c.id==="compare")) { second=c; break; }
+    }
+    var multi = raw.length>160 || (raw.match(/[?.!]/g)||[]).length>=2 || has(s,[" and "," also "," plus "]);
+    if (second && multi){
+      return { intent: top.id+"+"+second.id,
+        html: A[top.id] + "<br><br>" + A[second.id] +
+          "<br><br>Want a proper plan for your setup? The "+link(AUDIT,"free Lead Leak Audit")+" is the best next step — or leave your details here.",
+        chips:["Leave my details","Get my free audit"] };
+    }
+    return out(top.id);
   }
-  function offTopic() {
-    botReply("That's outside what I can help with — I'm Floruv's website assistant, so I only answer questions about our " +
-      "services, pricing, plans and timelines. If you'd like help with your website or lead capture, ask away, or leave your " +
-      "details and a human will reply by email.", ["How much does it cost?", "Leave my details"]);
-  }
+/*__KB_END__*/
 
-  function answer(q) {
-    var s = norm(q), words = s.trim().split(/\s+/).filter(Boolean);
-
-    /* Off-topic / nonsense first, so keywords inside them never fire sales answers. */
-    if (has(s, ["homework", "essay", "poem", "recipe", "joke", "weather", "translate", "write my", "do my",
-                "song", "movie", "football", "cricket", "lottery", "bitcoin", "stock price"])) { offTopic(); return; }
-    var letters = q.replace(/[^a-z]/gi, "");
-    if (letters.length >= 4 && !/[aeiou]/i.test(letters)) { fallback(); return; }
-    if (/^(.)\1{4,}$/.test(q.trim())) { fallback(); return; }
-
-    /* Greeting / thanks only when that is (almost) the whole message. */
-    if (words.length <= 3 && has(s, [" hello ", " hi ", " hey ", " salam ", " assalam "])) {
-      botReply("Hello! Ask me about pricing, the Booked-Job System, timelines or your industry — or tap a suggestion below."); return;
-    }
-    if (words.length <= 4 && has(s, ["thank", "thanks", " great ", " perfect ", " ok ", " okay "])) {
-      botReply("You're welcome. If you'd like, I can take your details for a free Lead Leak Audit — no obligation.",
-        ["Leave my details", "Get my free audit"]); return;
-    }
-
-    /* Long / multi-part brief: answer the substance first, offer capture after. */
-    if (q.length > 180 || (q.match(/[?.!]/g) || []).length >= 3) {
-      var parts = [];
-      if (has(s, ["hvac", "heating", "air conditioning", "furnace"])) parts.push("For HVAC specifically, the system covers emergency/seasonal service pages, after-hours missed-call text-back (every plan) and, on Growth, an AI assistant capturing after-hours leads.");
-      if (has(s, ["missed call", "missed-call", "text back", "text-back", "voicemail", "after hours", "after-hours"]))
-        parts.push("Missed-call text-back is included in every plan including Launch: unanswered callers get a text within seconds with a booking link, and replies land in one inbox your team checks.");
-      if (has(s, ["website", "site", "redesign", "landing"])) parts.push("Websites typically go live in 2 to 4 weeks (a single landing page about a week), with progress shared weekly.");
-      if (has(s, ["review", "quote follow", "follow-up", "follow up"])) parts.push("Review requests and quote follow-up come with Growth ($1,295 + $297/mo) and Scale; Launch ($995 + $149/mo) covers the website, Google profile foundation, text-back, instant follow-up and monthly care.");
-      if (has(s, ["price", "cost", "budget", "much"])) parts.push("Pricing: Launch $995 + $149/mo, Growth $1,295 + $297/mo, Scale $2,995 + $497/mo, confirmed in a written quote before we start.");
-      if (has(s, ["seo", "google", "maps", "rank"])) parts.push("Local SEO and the AI assistant start in Growth; we don't promise rankings, but we build the foundation properly and report monthly.");
-      if (!parts.length) parts.push("Thanks for the detail. In short: we build the Booked-Job System for home service businesses — conversion website, Google profile foundation, missed-call text-back and instant follow-up in every plan (Launch $995 + $149/mo), with review requests, quote follow-up, the AI assistant and local SEO from Growth ($1,295 + $297/mo).");
-      botReply(parts.join(" ") + " The best next step is a " + link(AUDIT, "free Lead Leak Audit") +
-        " of your current setup — or leave your details here and a human will reply with a proper plan.",
-        ["Leave my details", "Launch vs Growth?", "Get my free audit"]);
-      return;
-    }
-
-    /* Specific intents before generic keyword scoring. */
-    if (has(s, ["launch vs", "vs growth", "difference between", "compare", "which plan", "which package", "growth or launch", "launch or growth"])) { botReply(A.compare()); return; }
-    if (has(s, ["missed call", "missed-call", "text back", "text-back", "voicemail"])) { botReply(A.missed()); return; }
-    if (has(s, ["hvac", "heating", "air conditioning", "furnace"])) { botReply(A.hvac()); return; }
-    if (has(s, ["where are you", "located", "location", "based", "country", "pakistan", "address", "office"])) { botReply(A.location()); return; }
-    if (has(s, ["phone", "call you", "call me", "telephone", "whatsapp", "number"])) { botReply(A.phone(), ["Leave my details", "How much does it cost?"]); return; }
-    if (has(s, ["launch"]) && has(s, ["include", "included", "in it", "get", "cover", "what"])) { botReply(A.launch()); return; }
-    if (has(s, ["chatbot", " ai ", "automation", " bot ", "assistant"])) { botReply(A.ai()); return; }
-    if (has(s, ["timeline", "how long", "weeks", "deadline", "how fast", "when can", "turnaround"])) { botReply(A.timeline()); return; }
-    if (has(s, ["rating", "reviews", "projects", "experience", "trust", "portfolio", "proof", "who are you", "about"])) { botReply(A.proof()); return; }
-    if (has(s, ["human", "person", "talk to", "speak", "real person", "contact", "email you"])) { botReply(A.human(), ["Leave my details", "Get my free audit"]); return; }
-    if (has(s, ["audit", "leak"])) { botReply(A.audit(), ["Leave my details", "Launch vs Growth?"]); return; }
-    if (has(s, ["booked-job", "booked job"])) { botReply(A.booked()); return; }
-    if (has(s, ["price", "pricing", "cost", "much", "charge", "fee", "budget", "quote", "package", "plan", "monthly", "per month"])) { botReply(A.pricing(), ["Launch vs Growth?", "Get my free audit"]); return; }
-
-    var best = null, bestScore = 0;
-    KB.forEach(function (item) {
-      var score = 0;
-      item.k.forEach(function (kw) { if (s.indexOf(kw) > -1) score += kw.length > 4 ? 2 : 1; });
-      if (score > bestScore) { bestScore = score; best = item; }
-    });
-    if (best && bestScore >= 2) { botReply(best.a()); return; }
-    fallback();
+  function answer(q){
+    var r = decide(q);
+    botReply(r.html, r.chips);
   }
 
   /* ---------- lead capture ---------- */
-  var LEAD_CHIPS = ["Cancel", "Back"];
+  function leadChips(){ return lead && lead.step !== "name" ? ["Cancel","Back"] : ["Cancel"]; }
   function promptLead() {
     var prompts = {
       name: "What's your name? (You can cancel any time.)",
@@ -288,7 +307,7 @@
     var placeholders = { name: "Your name", email: "you@company.com", business: "Your business", message: "Optional message, or skip" };
     input.placeholder = placeholders[lead.step];
     input.setAttribute("inputmode", lead.step === "email" ? "email" : "text");
-    botReply(prompts[lead.step], LEAD_CHIPS);
+    botReply(prompts[lead.step], leadChips());
     save();
   }
   function startLead() {
@@ -316,7 +335,7 @@
     }
     if (lead.step === "name") {
       if (!validName(text)) {
-        botReply("That looks like a message rather than a name — what should we call you? Just your name is fine, or tap Cancel.", LEAD_CHIPS);
+        botReply("That looks like a message rather than a name — what should we call you? Just your name is fine, or tap Cancel.", leadChips());
         return;
       }
       lead.name = text; lead.step = "email";
@@ -324,7 +343,7 @@
       promptLead();
     } else if (lead.step === "email") {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text)) {
-        botReply("That email doesn't look quite right — could you check it and try again? Or tap Back / Cancel.", LEAD_CHIPS);
+        botReply("That email doesn't look quite right — could you check it and try again? Or tap Back / Cancel.", leadChips());
         return;
       }
       lead.email = text; lead.step = "business"; promptLead();
@@ -367,10 +386,15 @@
       });
   }
 
+  var lastSent = "", lastSentAt = 0;
   function handle(text) {
     text = (text || "").trim();
     if (!text) return;
-    addMsg(esc(text), "user");
+    var now = Date.now();
+    if (text === lastSent && now - lastSentAt < 900) return; /* double-send / double-tap */
+    lastSent = text; lastSentAt = now;
+    if (text.length > 2000) text = text.slice(0, 2000);
+    addMsg(esc(text.length > 700 ? text.slice(0, 700) + "…" : text), "user");
     chipsBox.innerHTML = "";
     if (lead) { leadStep(text); return; }
     if (/^leave my details$/i.test(text)) { startLead(); return; }
@@ -383,6 +407,7 @@
     if (saved && saved.history && saved.history.length) {
       started = true; history = saved.history; lead = saved.lead || null;
       history.forEach(function (m) { addMsg(m.html, m.who, true); });
+      if (saved.open) { setTimeout(function(){ setOpen(true); }, 30); }
       if (lead) {
         input.placeholder = { name: "Your name", email: "you@company.com", business: "Your business", message: "Optional message, or skip" }[lead.step] || input.placeholder;
       }
@@ -391,7 +416,7 @@
 
   /* ---------- open / close ---------- */
   function setOpen(open) {
-    panel.hidden = !open;
+    panel.hidden = !open; save();
     launcher.setAttribute("aria-expanded", open ? "true" : "false");
     launcher.setAttribute("aria-label", open ? "Close Floruv assistant chat" : "Open Floruv assistant chat");
     root.classList.toggle("fc-open", open);
