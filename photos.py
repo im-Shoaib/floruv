@@ -35,6 +35,9 @@ PHOTOS = {
     "website-not-getting-leads": dict(ratio=LAND, alt="Shop owner standing in his store", credit="Centre for Ageing Better", unsplash="1764173039192-2bbd508d5211"),
     "booked-job-system": dict(ratio=LAND, alt="Booked-Job System dashboard with leads, bookings and missed-call text-back"),
     "missed-call-text-back": dict(ratio=LAND, alt="Missed-call text-back workflow: missed call detected, then an SMS follow-up is sent"),
+    "hvac-website-design": dict(ratio=LAND, alt="HVAC technician servicing an outdoor air-conditioning unit beside a house"),
+    "services-hub": dict(ratio=LAND, alt="Home-service technician checking his phone beside his van outside a customer's house"),
+    "guides-hub": dict(ratio=LAND, alt="Small business owner reading a guide at his desk with a laptop"),
     "electrician-website-design": dict(ratio=LAND, alt="Tradesperson in a hard hat and safety gear on a job site", credit="Jeriden Villegas", unsplash="1589939705384-5185137a7f0f"),
     "white-label-development": dict(ratio=LAND, alt="White-label website projects delivered for agency partners"),
     "about": dict(ratio=LAND, alt="Web development workspace with computer screens", credit="Lee Campbell", unsplash="1467232004584-a241de8bcf5d"),
@@ -46,4 +49,5 @@ PHOTOS = {
     "guide-speed-to-lead-missed-call-text-back-contractors": dict(ratio=LAND, alt="Contractor in his work van quickly reaching for his ringing phone"),
     "guide-missed-lead-problem-home-service-companies": dict(ratio=LAND, alt="Unanswered phone lighting up on an empty home-service office desk in the evening"),
     "guide-ai-chatbot-vs-live-chat-vs-receptionist": dict(ratio=LAND, alt="Receptionist with a headset working at a laptop at a front desk"),
+    "guide-hvac-website-design": dict(ratio=LAND, alt="Example HVAC website layout with call and booking buttons and a missed-call text-back conversation"),
 }

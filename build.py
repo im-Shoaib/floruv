@@ -83,7 +83,7 @@ def icon(name, cls=""):
 # ---------------------------------------------------------------- SITE MAP
 SERVICES = [
     ("services/booked-job-system/", "Booked-Job System", "phone",
-     "For HVAC, plumbing, roofing and electrical firms: website, Google profile, reviews, missed-call text-back and instant lead follow-up in one system."),
+     "For HVAC, plumbing, roofing and electrical firms: website, Google profile, missed-call text-back and instant lead follow-up in one system, with review requests and an AI assistant from Growth."),
     ("services/missed-call-text-back/", "Missed-Call Text-Back", "phone",
      "Every missed call gets an instant text with a booking link, so the conversation continues instead of moving to the next company."),
     ("services/white-label-development/", "White-Label Development", "layers",
@@ -290,7 +290,7 @@ def related(ctx, links, title="Related services"):
 
 LLMS_TXT = """# Floruv
 
-> Floruv is a web design and lead-capture studio for high-ticket local service businesses (HVAC, plumbing, roofing, electrical) in the US, UK and EU. Its main offer is the Booked-Job System: conversion website, Google Business Profile foundation, review requests, missed-call text-back, instant lead follow-up and monthly reporting in one system. Floruv also provides white-label Laravel, React and WordPress development for agencies. Core team based in Pakistan (GMT+5), working remotely. Founder: Shoaib Ahmad. Contact: floruvdigital@gmail.com.
+> Floruv is a web design and lead-capture studio for high-ticket local service businesses (HVAC, plumbing, roofing, electrical) in the US, UK and EU. Its main offer is the Booked-Job System: conversion website, Google Business Profile foundation, missed-call text-back, instant lead follow-up and monthly reporting in every plan, with review requests, quote follow-up and an AI assistant from Growth. Floruv also provides white-label Laravel, React and WordPress development for agencies. Core team based in Pakistan (GMT+5), working remotely. Founder: Shoaib Ahmad. Contact: floruvdigital@gmail.com.
 
 ## Key facts
 - Pricing: Launch $645 setup + $99/month; Growth $1,295 setup + $297/month; Scale $2,995 setup + $497/month. Written quotes, no lock-in contract. AI assistant, review requests, quote follow-up and local SEO are included in Growth and Scale, not Launch. Missed-call text-back and instant lead follow-up are included in every plan.
@@ -319,8 +319,17 @@ LLMS_TXT = """# Floruv
 
 ## Guides
 - [Blog](https://floruv.com/blog/)
+- [HVAC Website Design Guide](https://floruv.com/blog/hvac-website-design-guide/)
 - [AI Chatbot vs Live Chat vs Receptionist](https://floruv.com/blog/ai-chatbot-vs-live-chat-vs-receptionist/)
 - [AI Chatbot for HVAC Companies](https://floruv.com/blog/ai-chatbot-for-hvac-companies/)
+- [Missed-Call Text-Back Cost](https://floruv.com/blog/missed-call-text-back-cost-home-service/)
+- [The Missed-Lead Problem](https://floruv.com/blog/missed-lead-problem-home-service-companies/)
+- [Speed to Lead for Contractors](https://floruv.com/blog/speed-to-lead-missed-call-text-back-contractors/)
+- [Small Business Website Cost](https://floruv.com/blog/small-business-website-cost/)
+- [Website vs Google Business Profile](https://floruv.com/blog/website-vs-google-business-profile/)
+- [Why Your Website Is Not Getting Leads](https://floruv.com/blog/website-not-getting-leads/)
+- [White-Label Web Development for Agencies](https://floruv.com/blog/white-label-web-development-for-agencies/)
+- [White-Label Web Development Cost](https://floruv.com/blog/white-label-web-development-cost-agencies/)
 """
 
 # ---------------------------------------------------------------- LAYOUT
@@ -686,11 +695,11 @@ def pricing_cards(ctx, compact=False):
 
 # ---------- SERVICES HUB
 @page("services/", "Booked-Job System & White-Label Development | Floruv",
-      "The Booked-Job System for home service businesses, its website, AI and local SEO components, and white-label Laravel, React and WordPress development for agencies.", priority="0.9")
+      "The Booked-Job System for home service businesses, plus white-label Laravel, React and WordPress development for agencies.", priority="0.9")
 def services_hub(ctx):
     hero, bc = page_hero(ctx, [("services/", "Services")], "Services",
         "One system to book more jobs",
-        "Start with the Booked-Job System: website, Google profile, reviews, missed-call text-back and instant follow-up in one plan. Agencies can use our white-label development lane under their own brand.", photo="booked-job-system")
+        "Start with the Booked-Job System: website, Google profile, missed-call text-back and instant follow-up in one plan, with review requests, quote follow-up and an AI assistant from Growth. Agencies can use our white-label development lane under their own brand.", photo="services-hub")
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{service_cards(ctx)}</div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>Built first for home services</h2>
 <p>HVAC, plumbing, roofing and electrical firms win or lose on speed of answer. The same system adapts to other high-ticket local services.</p></div>
@@ -972,7 +981,7 @@ def industry_page(ctx, d):
 <div class="grid g-3 m-scroll">{mistakes}</div></div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>Our services for {d["label"].lower()}</h2></div>{service_cards(ctx)}
 {related(ctx, [("industries/" + o["slug"] + "/", o["label"]) for o in others] + [("industries/", "All industries")], "Other industries we build for")}
-{guide_links(ctx, ["ai-chatbot-for-hvac-companies", "missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors"] if d["slug"]=="hvac-website-design" else ["missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors", "website-not-getting-leads"])}</div></section>
+{guide_links(ctx, ["hvac-website-design-guide", "ai-chatbot-for-hvac-companies", "missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors"] if d["slug"]=="hvac-website-design" else ["missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors", "website-not-getting-leads"])}</div></section>
 <section class="section"><div class="container"><div class="section-head center"><h2>{d["h1"]}: frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
 {cta_band(ctx)}'''
     svc = {"@type": "Service", "name": d["h1"], "serviceType": "Web design", "provider": {"@id": CONFIG["site_url"] + "/#organization"},
@@ -985,14 +994,14 @@ for _d in INDUSTRY_DATA:
     page("industries/" + _d["slug"] + "/", _d["title"], _d["desc"], priority="0.8")(lambda ctx, _d=_d: industry_page(ctx, _d))
 
 # ---------- WORK
-@page("work/", "Our Work | Websites for Local Businesses & Platforms | Floruv",
+@page("work/", "Our Work | Websites & Platforms We Built | Floruv",
       "Real websites and platforms we built for clients in Australia, Europe, Japan and South America: roofing, cleaning, tutoring, restaurants and travel.", priority="0.8")
 def work(ctx):
     hero, bc = page_hero(ctx, [("work/", "Work")], "Our work", "Real projects for real businesses",
         "Websites and web platforms built for clients in Australia, Europe, Japan, South America and North Africa. We keep client names private, so each project is shown by industry.", ctas=False)
     tabs = '<button type="button" class="chip is-on" data-filter="all">All projects</button>' + "".join(
         f'<button type="button" class="chip" data-filter="{k}">{v}</button>' for k, v in WORK_CATS)
-    stats = [(str(len([w for w in WORK if w["cat"] != "product"])), "client projects shown"), ("7+", "countries"), ("500+", "projects delivered"), ("100%", "hand-coded")]
+    stats = [(str(len([w for w in WORK if w["cat"] != "product"])), "client projects shown"), (str(len([w for w in WORK if w["cat"] == "product"])), "our own products"), ("500+", "projects delivered"), ("100%", "hand-coded")]
     st = "".join(f"<li><strong>{a}</strong><span>{b}</span></li>" for a, b in stats)
     body = hero + f'''<section class="section" style="padding-top:.5rem"><div class="container">
 <ul class="work-stats">{st}</ul>
@@ -1026,7 +1035,7 @@ PRICING_FAQ = [
       f"Booked-Job System pricing for home service businesses: Launch ${CONFIG['prices']['starter']} setup + ${CONFIG['prices']['care']}/month, Growth ${CONFIG['prices']['growth']} + ${CONFIG['prices']['seo']}/month, Scale ${CONFIG['prices']['scale']} + ${CONFIG['prices']['scale_monthly']}/month.", priority="0.9")
 def pricing(ctx):
     hero, bc = page_hero(ctx, [("pricing/", "Pricing")], "Pricing", "Booked-Job System pricing",
-        "One setup, one monthly plan, everything included: website, Google profile, reviews, missed-call text-back, instant follow-up and monthly reporting.", ctas=False)
+        "One setup, one monthly plan: website, Google profile foundation, missed-call text-back, instant follow-up and monthly reporting in every plan, with review requests, quote follow-up and an AI assistant from Growth.", ctas=False)
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{pricing_cards(ctx)}
 <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="{ctx.u('services/booked-job-system/')}">See what the system includes {icon('arrow')}</a></p></div></section>
 {addons_html(ctx)}
@@ -1139,7 +1148,7 @@ def svc_automation(ctx):
         "AI automation for small businesses",
         "Get hours back every week. We connect your forms, inbox, CRM, calendar and spreadsheets so follow-ups, reminders and reports happen on their own.",
         intro, included, who, faqs,
-        ("Part of the Booked-Job System", "Missed-call, lead, quote and review follow-up included in every plan. Tool fees billed to you directly at cost."),
+        ("Part of the Booked-Job System", "Missed-call text-back and instant lead follow-up in every plan; quote and review follow-up from Growth. Tool fees billed to you directly at cost."),
         [("services/ai-chatbots/", "AI Chatbots"), ("services/web-app-development/", "Web App Development"), ("services/laravel-php-development/", "Laravel & PHP Development"), ("pricing/", "Pricing")],
         "Business process automation")
 
@@ -1188,7 +1197,7 @@ def svc_laravel(ctx):
     p = "services/laravel-php-development/"
     intro = f"""<h2>Experienced PHP developers, without the agency overhead</h2>
 <p>PHP still powers a huge share of the web, from WordPress and WooCommerce to custom business systems. When yours needs a new feature, an integration or an urgent fix, you need someone who reads existing code quickly and leaves it cleaner than they found it.</p>
-<p>Our founder has completed <strong>500+ projects with a 4.9-star average from client reviews</strong> across freelance and direct engagements, many of them PHP, Laravel and bug-fix work for clients in the US, UK and Europe.</p>
+<p>Our founder holds a <strong>4.9-star average rating from client reviews</strong> and has completed <strong>500+ projects</strong> across freelance and direct engagements, many of them PHP, Laravel and bug-fix work for clients in the US, UK and Europe.</p>
 <h2>What we do in Laravel and PHP</h2>
 <ul><li><strong>New Laravel applications</strong> with Livewire, Filament admin panels, queues and APIs.</li>
 <li><strong>Custom features</strong> for existing PHP sites, including marketplaces, portals and dashboards.</li>
@@ -1224,7 +1233,7 @@ def svc_laravel(ctx):
 
 
 # ---------- PRIMARY OFFER + WHITE-LABEL LANE
-@page("services/booked-job-system/", "Booked-Job System for HVAC, Plumbing & Roofing Firms | Floruv",
+@page("services/booked-job-system/", "Booked-Job System for Home Service Firms | Floruv",
       "Stop losing jobs to missed calls and slow follow-up. Website, Google profile, reviews, text-back and AI assistant in one system, from $645 setup.", priority="1.0")
 def svc_booked_job(ctx):
     p = "services/booked-job-system/"
@@ -1345,7 +1354,7 @@ def svc_white_label(ctx):
         [("services/laravel-php-development/", "Laravel & PHP Development"), ("services/web-app-development/", "Web App Development"), ("work/", "Our work"), ("contact/", "Contact")],
         "White-label web development")
 
-ABOUT_FAQ = [("What is Floruv?", "Floruv is a web design and lead-capture studio. We build the Booked-Job System for HVAC, plumbing, roofing and electrical businesses: conversion website, Google Business Profile, reviews, missed-call text-back and instant lead follow-up in one system. We also provide white-label Laravel, React and WordPress development for agencies."), ("Where is Floruv based?", "Our core team is based in Pakistan (GMT+5) and works remotely with clients in the United States, United Kingdom and Europe. You get one point of contact and weekly updates by email."), ("Who is Floruv for?", "High-ticket local service businesses that lose jobs to missed calls and slow follow-up, and agencies that need white-label development fulfilment under their own brand."), ("How much does Floruv cost?", "The Booked-Job System is Launch $645 setup plus $99/month, Growth $1,295 setup plus $297/month, and Scale $2,995 setup plus $497/month. Prices are quoted in writing before work starts, with no lock-in contract."), ("What proof does Floruv have?", "Our founder has a 4.9 average client rating across 500+ projects delivered through freelance and direct client work. Real client reviews are shown on this page, and you can start with a free Lead Leak Audit before paying anything.")]
+ABOUT_FAQ = [("What is Floruv?", "Floruv is a web design and lead-capture studio. We build the Booked-Job System for HVAC, plumbing, roofing and electrical businesses: conversion website, Google Business Profile, reviews, missed-call text-back and instant lead follow-up in one system. We also provide white-label Laravel, React and WordPress development for agencies."), ("Where is Floruv based?", "Our core team is based in Pakistan (GMT+5) and works remotely with clients in the United States, United Kingdom and Europe. You get one point of contact and weekly updates by email."), ("Who is Floruv for?", "High-ticket local service businesses that lose jobs to missed calls and slow follow-up, and agencies that need white-label development fulfilment under their own brand."), ("How much does Floruv cost?", "The Booked-Job System is Launch $645 setup plus $99/month, Growth $1,295 setup plus $297/month, and Scale $2,995 setup plus $497/month. Prices are quoted in writing before work starts, with no lock-in contract."), ("What proof does Floruv have?", "Our founder holds a 4.9 average client rating, and our team has delivered 500+ projects through freelance and direct client work. Real client reviews are shown on this page, and you can start with a free Lead Leak Audit before paying anything.")]
 @page("about/", "About Floruv | Booked-Job System for Home Services",
       "Floruv builds the Booked-Job System for high-ticket local service businesses and provides white-label development for agencies in the US, UK and EU.", priority="0.6")
 def about(ctx):
@@ -1647,7 +1656,7 @@ def addons_html(ctx):
     rows = [("Extra page (above 10)", f"${A('extra_page')} / page"), ("We write your copy", f"${A('copy_page')} / page"),
             ("Simple logo design", f"${A('logo')}"), ("Booking or appointment integration", f"${A('booking')}"),
             ("Menu + online ordering links", f"${A('ordering')}"), ("Blog setup + first article", f"${A('blog')}"),
-            ("Second language", f"${A('multilingual')}"), ("Google Business Profile setup", f"${A('gbp_setup')} (free with Growth)")]
+            ("Second language", f"${A('multilingual')}"), ("Full Google Business Profile setup", f"${A('gbp_setup')} (foundation included in Launch; free with Growth & Scale)")]
     trs = "".join(f"<tr><td>{n}</td><td>{p}</td></tr>" for n, p in rows)
     return f'''<section class="section section-soft"><div class="container two-col"><div class="main">
 <h2 class="h2">Add-ons, priced up front</h2><p class="lead" style="margin:.75rem 0 1.5rem">Most quotes hide these until the invoice. Here they are.</p>
@@ -1685,8 +1694,8 @@ BLOG_COVER = {"small-business-website-cost": ("chart", "Cost guide", "2026 price
               "white-label-web-development-for-agencies": ("layers", "White-label", "development guide"),
               "missed-call-text-back-cost-home-service": ("chart", "Text-back cost", "guide")}
 
-BLOG_PHOTO = {"speed-to-lead-missed-call-text-back-contractors": "guide-speed-to-lead-missed-call-text-back-contractors", "missed-lead-problem-home-service-companies": "guide-missed-lead-problem-home-service-companies", "white-label-web-development-for-agencies": "guide-white-label-web-development-for-agencies", "white-label-web-development-cost-agencies": "guide-white-label-web-development-cost-agencies", "ai-chatbot-for-hvac-companies": "guide-ai-chatbot-for-hvac-companies", "ai-chatbot-vs-live-chat-vs-receptionist": "guide-ai-chatbot-vs-live-chat-vs-receptionist", "missed-call-text-back-cost-home-service": "guide-missed-call-text-back-cost-home-service"}
-INDUSTRY_PHOTO = {"hvac-website-design": "booked-job-system", "plumbing-website-design": "plumber-hvac-website-design"}
+BLOG_PHOTO = {"speed-to-lead-missed-call-text-back-contractors": "guide-speed-to-lead-missed-call-text-back-contractors", "missed-lead-problem-home-service-companies": "guide-missed-lead-problem-home-service-companies", "white-label-web-development-for-agencies": "guide-white-label-web-development-for-agencies", "white-label-web-development-cost-agencies": "guide-white-label-web-development-cost-agencies", "ai-chatbot-for-hvac-companies": "guide-ai-chatbot-for-hvac-companies", "ai-chatbot-vs-live-chat-vs-receptionist": "guide-ai-chatbot-vs-live-chat-vs-receptionist", "missed-call-text-back-cost-home-service": "guide-missed-call-text-back-cost-home-service", "hvac-website-design-guide": "guide-hvac-website-design"}
+INDUSTRY_PHOTO = {"plumbing-website-design": "plumber-hvac-website-design"}
 
 def blog_cover(ctx, slug):
     cover_map = BLOG_PHOTO
@@ -1782,7 +1791,7 @@ SERVICE_EXTRA = {
 def blog_hub(ctx):
     hero, bc = page_hero(ctx, [("blog/", "Guides")], "Guides",
         "Guides for small business owners",
-        "Straight answers about websites, local SEO and getting more customers online, written for owners, not marketers.", ctas=False, photo="custom-website-design")
+        "Straight answers about websites, local SEO and getting more customers online, written for owners, not marketers.", ctas=False, photo="guides-hub")
     body = hero + f'''<section class="section" style="padding-top:1rem"><div class="container">{blog_cards(ctx, scroll=False)}</div></section>{cta_band(ctx)}'''
     return body, [bc, {"@type": "Blog", "name": "Floruv Guides", "url": abs_url("blog/"), "publisher": {"@id": CONFIG["site_url"] + "/#organization"}}]
 
@@ -1801,7 +1810,7 @@ def blog_post(ctx, b):
     rel_names = {"pricing/": "Pricing", "website-cost-calculator/": "Website cost calculator", "services/custom-website-design/": "Custom website design",
                  "services/local-seo/": "Local SEO", "free-website-audit/": "Free Lead Leak Audit", "services/website-redesign/": "Website redesign",
                  "services/booked-job-system/": "Booked-Job System", "services/missed-call-text-back/": "Missed-Call Text-Back", "services/white-label-development/": "White-Label Development",
-                 "services/ai-chatbots/": "AI Chatbots", "services/laravel-php-development/": "Laravel & PHP Development", "services/web-app-development/": "Web App Development", "contact/": "Contact"}
+                 "services/ai-chatbots/": "AI Chatbots", "industries/hvac-website-design/": "HVAC Website Design", "services/laravel-php-development/": "Laravel & PHP Development", "services/web-app-development/": "Web App Development", "contact/": "Contact"}
     rel = related(ctx, [(p, rel_names[p]) for p in b["related"]], "Related")
     _y, _m, _d = b["date"].split("-")
     date_h = f"{int(_d)} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(_m)-1]} {_y}"
@@ -1873,7 +1882,7 @@ CALC_JS = r"""
     add(f.ordering.checked, 'Menu + online ordering links', C.ordering);
     add(f.blog.checked, 'Blog setup + first article', C.blog);
     add(f.multi.checked, 'Second language', C.multilingual);
-    if(f.gbp.checked){ if(pages > 5){ lines.push(['Google Business Profile setup', 0]); } else { add(true, 'Google Business Profile setup', C.gbp_setup); } }
+    if(f.gbp.checked){ if(pages > 5){ lines.push(['Full Google Business Profile setup (included in Growth)', 0]); } else { add(true, 'Full Google Business Profile setup', C.gbp_setup); } }
     var monthly = 0, mlines = [];
     if(f.care.checked){ var mrate = pages <= 5 ? C.care : C.seo; monthly += mrate; mlines.push('Monthly system plan ' + money(mrate) + '/mo'); }
     if(f.seo && f.seo.checked){ monthly += C.seo; mlines.push('Local SEO ' + money(C.seo) + '/mo'); }
@@ -1916,7 +1925,7 @@ def calculator(ctx):
 {chk("ordering", "Menu & online ordering links", f"For restaurants and cafés: ${A('ordering')}")}
 {chk("blog", "Blog setup", f"With your first article: ${A('blog')}")}
 {chk("multi", "Second language", f"Full site in two languages: ${A('multilingual')}")}
-{chk("gbp", "Google Business Profile setup", f"Free with 6+ pages, otherwise ${A('gbp_setup')}", True)}</fieldset>
+{chk("gbp", "Full Google Business Profile setup", f"GBP foundation is included in Launch; full setup ${A('gbp_setup')}, free with Growth & Scale", True)}</fieldset>
 <fieldset><legend>4. After launch (monthly, optional)</legend>
 {chk("care", "Monthly system plan", f"Care, monitoring, follow-up and reporting: Launch ${P('care')}/month, Growth ${P('seo')}/month", True)}</fieldset>
 </form>

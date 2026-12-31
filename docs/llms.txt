@@ -1,6 +1,6 @@
 # Floruv
 
-> Floruv is a web design and lead-capture studio for high-ticket local service businesses (HVAC, plumbing, roofing, electrical) in the US, UK and EU. Its main offer is the Booked-Job System: conversion website, Google Business Profile foundation, review requests, missed-call text-back, instant lead follow-up and monthly reporting in one system. Floruv also provides white-label Laravel, React and WordPress development for agencies. Core team based in Pakistan (GMT+5), working remotely. Founder: Shoaib Ahmad. Contact: floruvdigital@gmail.com.
+> Floruv is a web design and lead-capture studio for high-ticket local service businesses (HVAC, plumbing, roofing, electrical) in the US, UK and EU. Its main offer is the Booked-Job System: conversion website, Google Business Profile foundation, missed-call text-back, instant lead follow-up and monthly reporting in every plan, with review requests, quote follow-up and an AI assistant from Growth. Floruv also provides white-label Laravel, React and WordPress development for agencies. Core team based in Pakistan (GMT+5), working remotely. Founder: Shoaib Ahmad. Contact: floruvdigital@gmail.com.
 
 ## Key facts
 - Pricing: Launch $645 setup + $99/month; Growth $1,295 setup + $297/month; Scale $2,995 setup + $497/month. Written quotes, no lock-in contract. AI assistant, review requests, quote follow-up and local SEO are included in Growth and Scale, not Launch. Missed-call text-back and instant lead follow-up are included in every plan.
@@ -29,5 +29,14 @@
 
 ## Guides
 - [Blog](https://floruv.com/blog/)
+- [HVAC Website Design Guide](https://floruv.com/blog/hvac-website-design-guide/)
 - [AI Chatbot vs Live Chat vs Receptionist](https://floruv.com/blog/ai-chatbot-vs-live-chat-vs-receptionist/)
 - [AI Chatbot for HVAC Companies](https://floruv.com/blog/ai-chatbot-for-hvac-companies/)
+- [Missed-Call Text-Back Cost](https://floruv.com/blog/missed-call-text-back-cost-home-service/)
+- [The Missed-Lead Problem](https://floruv.com/blog/missed-lead-problem-home-service-companies/)
+- [Speed to Lead for Contractors](https://floruv.com/blog/speed-to-lead-missed-call-text-back-contractors/)
+- [Small Business Website Cost](https://floruv.com/blog/small-business-website-cost/)
+- [Website vs Google Business Profile](https://floruv.com/blog/website-vs-google-business-profile/)
+- [Why Your Website Is Not Getting Leads](https://floruv.com/blog/website-not-getting-leads/)
+- [White-Label Web Development for Agencies](https://floruv.com/blog/white-label-web-development-for-agencies/)
+- [White-Label Web Development Cost](https://floruv.com/blog/white-label-web-development-cost-agencies/)

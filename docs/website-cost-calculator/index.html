@@ -55,7 +55,7 @@
 <label class="c-opt"><input type="checkbox" name="ordering"><span><strong>Menu & online ordering links</strong><small>For restaurants and cafés: $99</small></span></label>
 <label class="c-opt"><input type="checkbox" name="blog"><span><strong>Blog setup</strong><small>With your first article: $149</small></span></label>
 <label class="c-opt"><input type="checkbox" name="multi"><span><strong>Second language</strong><small>Full site in two languages: $349</small></span></label>
-<label class="c-opt"><input type="checkbox" name="gbp" checked><span><strong>Google Business Profile setup</strong><small>Free with 6+ pages, otherwise $99</small></span></label></fieldset>
+<label class="c-opt"><input type="checkbox" name="gbp" checked><span><strong>Full Google Business Profile setup</strong><small>GBP foundation is included in Launch; full setup $99, free with Growth & Scale</small></span></label></fieldset>
 <fieldset><legend>4. After launch (monthly, optional)</legend>
 <label class="c-opt"><input type="checkbox" name="care" checked><span><strong>Monthly system plan</strong><small>Care, monitoring, follow-up and reporting: Launch $99/month, Growth $297/month</small></span></label></fieldset>
 </form>
@@ -106,7 +106,7 @@
     add(f.ordering.checked, 'Menu + online ordering links', C.ordering);
     add(f.blog.checked, 'Blog setup + first article', C.blog);
     add(f.multi.checked, 'Second language', C.multilingual);
-    if(f.gbp.checked){ if(pages > 5){ lines.push(['Google Business Profile setup', 0]); } else { add(true, 'Google Business Profile setup', C.gbp_setup); } }
+    if(f.gbp.checked){ if(pages > 5){ lines.push(['Full Google Business Profile setup (included in Growth)', 0]); } else { add(true, 'Full Google Business Profile setup', C.gbp_setup); } }
     var monthly = 0, mlines = [];
     if(f.care.checked){ var mrate = pages <= 5 ? C.care : C.seo; monthly += mrate; mlines.push('Monthly system plan ' + money(mrate) + '/mo'); }
     if(f.seo && f.seo.checked){ monthly += C.seo; mlines.push('Local SEO ' + money(C.seo) + '/mo'); }
@@ -178,6 +178,6 @@ var bar=d.querySelector('.read-progress'),post=d.querySelector('.post-layout');i
 })();
 </script>
 <div id="floruv-chat" data-audit="../free-website-audit/" data-pricing="../pricing/" data-contact="../contact/" data-booked="../services/booked-job-system/" data-services="../services/" data-white="../services/white-label-development/" data-email="floruvdigital@gmail.com" data-key="80e470c5-b5af-496e-8036-78ef6fef77fe" data-endpoint="https://api.web3forms.com/submit"></div>
-<script src="../assets/js/chatbot.js?v=7962fdad" defer></script>
+<script src="../assets/js/chatbot.js?v=9fea750e" defer></script>
 </body>
 </html>

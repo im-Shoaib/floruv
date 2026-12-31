@@ -9,9 +9,105 @@ Every statistic links to its source in the post's `sources` list.
 
 BLOG_POSTS = [
     dict(
+        slug="hvac-website-design-guide",
+        title="HVAC Website Design: What Your Site Needs to Book More Jobs",
+        seo_title="HVAC Website Design Guide: Book More Jobs | Floruv",
+        desc="HVAC website design that books jobs: service and area pages, tap-to-call, reviews, fast mobile pages and after-hours lead capture, explained plainly.",
+        date="2026-12-31", read_min=7, category="Home Services Growth",
+        excerpt="Most HVAC websites look fine and still leak jobs. The pages, proof and lead-capture pieces that turn an emergency search into a booked visit.",
+        toc=[("short-answer", "The short answer"), ("first-screen", "The first screen"), ("pages", "Pages that win searches"), ("trust", "Trust before the call"), ("capture", "Capture after hours"), ("speed", "Speed and mobile"), ("mistakes", "Mistakes that leak jobs"), ("cost", "What it costs"), ("checklist", "One-week checklist")],
+        body="""
+<p>Good HVAC website design is not mainly about how the site looks. It is about what happens in the worst ten minutes of a homeowner's week: the AC stops on a hot evening, they search on their phone, and they choose one company to call. Your site has to answer four questions fast — <strong>do you fix this, do you cover my area, can I trust you, and how do I book?</strong> — and then catch the enquiry even when nobody is in the office.</p>
+<p>This guide walks through the pieces that do that work, in the order a visitor meets them. If you want the service version rather than the explanation, start with our <a href="{IND:hvac-website-design}">HVAC website design service</a>.</p>
+
+<h2 id="short-answer">What does an HVAC website need, in short?</h2>
+<ul>
+<li><strong>A first screen built for emergencies:</strong> what you do, where, a tap-to-call number, and a booking or quote button — visible without scrolling on a phone.</li>
+<li><strong>Separate service pages</strong> for AC repair, furnace repair, installation, maintenance and emergency callouts, plus honest service-area pages for the towns you actually cover.</li>
+<li><strong>Proof where the decision happens:</strong> real reviews, licences or certifications you genuinely hold, and clear pricing signals such as your diagnostic fee.</li>
+<li><strong>Lead capture that works after hours:</strong> missed-call text-back, instant follow-up on form submissions, and — where volume justifies it — an AI assistant for website visitors.</li>
+<li><strong>Fast, simple mobile pages</strong> with forms that ask only for what dispatch needs.</li>
+</ul>
+
+<h2 id="first-screen">What should the first screen say?</h2>
+<p>A visitor with no cooling does not read your company history. The top of the homepage should state the trade, the area and the next step in one glance: "AC and furnace repair in [your metro area]" beats a slogan every time. Put the phone number in the header as a tap-to-call button, keep a second action for people who prefer not to phone ("Book a visit" or "Request a quote"), and say plainly whether you offer same-day or emergency visits — only if you truly do.</p>
+<p>Under that, one line of proof does more than a paragraph of claims: your review rating, years serving the area if accurate, or the diagnostic fee. Homeowners comparing three companies in three tabs are looking for a reason to stop comparing. Make yours easy to find.</p>
+
+<h2 id="pages">Which pages actually win HVAC searches?</h2>
+<p>People rarely search for "HVAC company". They search for the problem and the place: AC repair, furnace not igniting, heat pump installation, each with a town attached. A single services page cannot answer all of those well. The structure that works is:</p>
+<div class="table-wrap"><table class="compare-table">
+<thead><tr><th scope="col">Page type</th><th scope="col">What it should cover</th><th scope="col">Why it matters</th></tr></thead>
+<tbody>
+<tr><td><strong>Core service pages</strong></td><td>AC repair, heating repair, system installation, maintenance plans, indoor air quality</td><td>Each matches a distinct search and lets you explain process, pricing signals and booking for that job</td></tr>
+<tr><td><strong>Emergency page</strong></td><td>What counts as an emergency, hours, what to do while waiting, safety guidance</td><td>Highest-intent searches; also the page a worried homeowner lands on at midnight</td></tr>
+<tr><td><strong>Service-area pages</strong></td><td>Towns you genuinely serve, with local detail — not the same paragraph with the town name swapped</td><td>Supports "near me" and town-level searches alongside your Google Business Profile</td></tr>
+<tr><td><strong>Replacement / quote pages</strong></td><td>How sizing and quotes work, financing if you offer it, what affects price</td><td>Installation is your highest-value job; this page sells the survey visit</td></tr>
+<tr><td><strong>Maintenance plan page</strong></td><td>What is included, price, how to join</td><td>Turns one-off repairs into recurring revenue and steadier winter/summer workload</td></tr>
+</tbody></table></div>
+<p>Quality beats quantity. Five honest pages with real detail outperform thirty thin town pages with swapped names, which search engines increasingly ignore and visitors distrust. This page structure is also the foundation of <a href="{LOCAL_SEO}">local SEO for HVAC companies</a>: your website and Google Business Profile telling the same story about services and areas.</p>
+
+<h2 id="trust">What makes a homeowner trust you enough to call?</h2>
+<ul>
+<li><strong>Reviews, recent and specific.</strong> Show real reviews with names and job types where you have permission, and keep asking every satisfied customer. A steady flow of new reviews beats a large stale total.</li>
+<li><strong>Credentials you actually hold.</strong> Licence numbers, manufacturer certifications, insurance — stated plainly. Never borrow badges you have not earned; homeowners and competitors check.</li>
+<li><strong>Pricing honesty.</strong> You cannot quote a repair sight-unseen, and you should not pretend to. Publishing your diagnostic or callout fee, and explaining that it is credited or not, removes the biggest fear: an unknown bill.</li>
+<li><strong>Real photos.</strong> Your vans, your technicians, your work. Stock photos of smiling models in hard hats tell a visitor nothing and quietly reduce trust.</li>
+<li><strong>Clear guarantees, if you offer them.</strong> Workmanship warranty terms in plain words, with the limits included.</li>
+</ul>
+
+<h2 id="capture">How do you capture leads when the office is closed?</h2>
+<p>This is where most HVAC websites quietly lose the job. The site persuades the visitor, the visitor phones at 7:40pm, nobody answers, and they call the next company. Three pieces close that gap:</p>
+<ul>
+<li><strong><a href="{MISSED}">Missed-call text-back</a>:</strong> an automatic text to the caller within seconds — "Sorry we missed you, what do you need help with?" — turning a missed call into a conversation your team can pick up. Set it up properly, with documented consent, US A2P 10DLC registration and opt-out.</li>
+<li><strong>Instant form follow-up:</strong> an immediate acknowledgement to the visitor and an alert to your team, so a quote request never sits silent until morning. Speed matters here; our <a href="{POST:speed-to-lead-missed-call-text-back-contractors}">speed-to-lead guide</a> explains why the first reply usually wins the conversation.</li>
+<li><strong>An AI assistant for website visitors</strong> on busier sites: it answers approved questions, triages urgency and books or arranges callbacks after hours, disclosing that it is automated and escalating emergencies to a human. Our <a href="{POST:ai-chatbot-for-hvac-companies}">AI chatbot for HVAC companies guide</a> shows the flow and its honest limits.</li>
+</ul>
+<p>None of this replaces an on-call human for genuine emergencies — gas smells, carbon monoxide alarms, a vulnerable person without heat. Automation captures and triages; people handle danger and judgement.</p>
+
+<h2 id="speed">Why do speed and mobile design matter so much?</h2>
+<p>Emergency searches happen on phones, often on mediocre connections, by people who will not wait. If your homepage takes several seconds to show a phone number, or the call button is buried under a pop-up, the visitor is gone before your design gets a chance. Keep pages light, compress images, avoid heavy sliders and chat widgets that cover the call button, and test the site on a mid-range phone — not just the office desktop. Forms should ask for name, phone, area and problem; everything else can wait for the callback.</p>
+
+<h2 id="mistakes">Which HVAC website mistakes leak the most jobs?</h2>
+<ul>
+<li><strong>No tap-to-call number above the fold</strong> on mobile, or a number shown only as an image.</li>
+<li><strong>One generic services page</strong> trying to rank for every job and town at once.</li>
+<li><strong>Thin town pages</strong> with swapped names and no local substance.</li>
+<li><strong>Reviews hidden</strong> on a separate page nobody visits, instead of beside the booking buttons.</li>
+<li><strong>A contact form with no acknowledgement</strong>, so visitors submit and then phone a competitor anyway.</li>
+<li><strong>After-hours silence:</strong> voicemail as the only answer to an evening emergency search.</li>
+<li><strong>Claims you cannot back:</strong> response times, ratings or certifications that fall apart on the first phone call.</li>
+</ul>
+<p>Several of these are the same leaks we describe in <a href="{POST:missed-lead-problem-home-service-companies}">the missed-lead problem for home service companies</a> — the website is only half the system; answering and follow-up are the other half.</p>
+
+<h2 id="cost">What does HVAC website design cost with Floruv?</h2>
+<p>We do not sell a bare website and leave the answering to chance. The website is part of our <a href="{BOOKED}">Booked-Job System</a>: <strong>Launch is $645 setup + $99/mo</strong> (conversion website or landing page, Google Business Profile foundation, missed-call text-back, instant lead follow-up, monthly care and reporting), <strong>Growth is $1,295 setup + $297/mo</strong> (adds full service and area pages, review requests, quote follow-up, an AI assistant and local SEO), and <strong>Scale is $2,995 setup + $497/mo</strong> for larger or multi-location firms. Missed-call text-back is in every plan; the AI assistant and review requests start in Growth. Tool and SMS usage fees are billed to you directly at cost and agreed before launch. Full detail on our <a href="{PRICING}">pricing page</a>.</p>
+<p>For context: Floruv holds a 4.9 rating on Fiverr, and our team has delivered 500+ projects across freelance and direct work. We will not promise rankings or a number of leads — nobody honest can — but we report calls, leads and bookings monthly so you can judge the system on evidence.</p>
+
+<h2 id="checklist">What can you check on your own site this week?</h2>
+<ol>
+<li>Open your site on a phone. Can you tap to call within five seconds, without scrolling or closing anything?</li>
+<li>Search your main services plus your town. Do dedicated pages exist, and do they mention the area honestly?</li>
+<li>Phone your own number after hours. What does a caller actually get — text-back, voicemail, or nothing?</li>
+<li>Submit your own contact form. How fast does the acknowledgement arrive, and who on your team is alerted?</li>
+<li>Check your reviews: are recent ones visible beside your booking buttons, and are you asking every customer?</li>
+<li>Read your claims as a sceptic. Could you prove every rating, time and credential on the page?</li>
+</ol>
+<p>Want us to run that check for you? Start with a <a href="{AUDIT}">free Lead Leak Audit</a>. We review your website, Google profile, call handling and follow-up, and send a prioritised fix list within two business days — whether or not you hire us.</p>
+""",
+        faqs=[('How many pages does an HVAC website need?', 'Enough to cover each core service and the areas you genuinely serve, with real detail on each. For many firms that is a homepage, four to six service pages, an emergency page, a maintenance plan page and a handful of honest area pages. Thin duplicated town pages help nobody.'),
+              ('Should an HVAC website show prices?', 'Show what you honestly can: the diagnostic or callout fee, maintenance plan pricing, and what affects an installation quote. Firm repair prices need an inspection, and pretending otherwise destroys trust when the real number arrives.'),
+              ('Do I need online booking on my HVAC website?', 'Not necessarily. A tap-to-call number, a short quote form with instant acknowledgement, and missed-call text-back cover most firms. Online booking helps when office staff spend hours scheduling routine visits, or when customers clearly prefer it.'),
+              ('What matters more: website design or answering speed?', 'Answering speed, once the site is clear and credible. A beautiful site that sends evening callers to voicemail loses to a plain site that texts back in seconds. The two work as one system: the site earns the enquiry, the follow-up keeps it.'),
+              ('Can my existing HVAC website be improved instead of rebuilt?', 'Often, yes. If the site is reasonably modern, adding service pages, tap-to-call, reviews beside the buttons and after-hours capture can fix the leaks without a rebuild. A free audit will tell you which route fits before you spend anything.'),
+              ('How much does an HVAC website cost with Floruv?', 'It is part of the Booked-Job System: Launch $645 setup + $99/mo, Growth $1,295 setup + $297/mo, Scale $2,995 setup + $497/mo. Missed-call text-back is included in every plan; service and area pages, review requests, quote follow-up, the AI assistant and local SEO are in Growth and Scale.')],
+        sources=[],
+        related=["industries/hvac-website-design/", "services/booked-job-system/", "services/missed-call-text-back/", "pricing/", "free-website-audit/"],
+    ),
+
+    dict(
         slug="ai-chatbot-vs-live-chat-vs-receptionist",
         title="AI Chatbot vs Live Chat vs Hiring a Receptionist: What Actually Fits a Home-Service Company?",
-        seo_title="AI Chatbot vs Live Chat vs Receptionist for Home Services | Floruv",
+        seo_title="AI Chatbot vs Live Chat vs Receptionist | Floruv",
         desc="AI chatbot, human live chat or a receptionist? An honest comparison for HVAC, plumbing, roofing and electrical firms: coverage, cost structure and limits.",
         date="2026-12-30", read_min=7, category="Home Services Growth",
         excerpt="Three ways to answer enquiries, three very different cost structures. Which one fits your call volume, hours and budget — and where each one honestly falls short.",
@@ -151,7 +247,7 @@ BLOG_POSTS = [
 <p>At Floruv, the assistant is not sold as a standalone gadget with an invented price. It is included in the Growth ($1,295 setup + $297/mo) and Scale ($2,995 setup + $497/mo) tiers of our <a href="{BOOKED}">Booked-Job System for home service companies</a> — not in Launch ($645 setup + $99/mo), which covers missed-call text-back and instant follow-up. AI platform and usage fees are separate and agreed before launch. Compare tiers on our <a href="{PRICING}">pricing page</a>. For context, Floruv holds a 4.9 rating on Fiverr, and our team has delivered 500+ projects across freelance and direct work.</p>
 <p>Start with a <a href="{AUDIT}">free lead leak audit of your website and follow-up</a>. We will show how your site handles after-hours visitors, missed calls, and callbacks, where leads are being lost, and what to fix first — whether or not you hire us.</p>
 """,
-        faqs=[('Can an AI chatbot book real HVAC appointments?', 'Yes, if connected to your calendar rules. It offers the windows you have made available and confirms the booking, or captures a callback request if your office prefers to confirm personally.'), ('Will the chatbot diagnose faults or quote repair prices?', 'No. It captures symptoms and urgency, not a diagnosis. It may share an approved diagnostic fee, but firm pricing belongs to your technician after inspection.'), ('What happens if a visitor reports an emergency?', 'The normal flow stops, your approved emergency guidance is shown, and your on-call human is alerted immediately. Emergencies always go to a person, never a queue.'), ('Does the assistant tell visitors it is automated?', 'Yes. It introduces itself as an automated assistant and offers a human route at any point.'), ('Do I still need missed-call text-back if I have chat?', 'Usually. Chat helps visitors who type; text-back catches callers who could not get through. Texting requires documented consent, A2P 10DLC registration, and opt-out.'), ('How much does an HVAC AI chatbot cost with Floruv?', 'The AI assistant is included in the Growth ($1,295 setup + $297/mo) and Scale ($2,995 setup + $497/mo) Booked-Job System plans. It is not part of Launch. AI platform and usage fees are separate and agreed before launch.')],
+        faqs=[('Can an AI chatbot book real HVAC appointments?', 'Yes, if connected to your calendar rules. It offers the windows you have made available and confirms the booking, or captures a callback request if your office prefers to confirm personally.'), ('Will the chatbot diagnose faults or quote repair prices?', 'No. It captures symptoms and urgency, not a diagnosis. It may share an approved diagnostic fee, but firm pricing belongs to your technician after inspection.'), ('What happens if a visitor reports an emergency?', 'The normal flow stops, your approved emergency guidance is shown, and your on-call human is alerted immediately. Emergencies always go to a person, never a queue.'), ('Does the assistant tell visitors it is automated?', 'Yes. It introduces itself as an automated assistant and offers a human route at any point.'), ('My HVAC chat is live — can I skip missed-call text-back?', 'For most HVAC firms, no. The chat only sees people who visit the website and type, while your highest-intent customers — no heat, no cooling, water near the furnace — usually phone first. If that call is missed during a job or after hours, text-back is what keeps the conversation (and the booking) with you instead of the next company. Texting is set up with documented consent, A2P 10DLC registration, and opt-out.'), ('How much does an HVAC AI chatbot cost with Floruv?', 'The AI assistant is included in the Growth ($1,295 setup + $297/mo) and Scale ($2,995 setup + $497/mo) Booked-Job System plans. It is not part of Launch. AI platform and usage fees are separate and agreed before launch.')],
         sources=[],
         related=["services/booked-job-system/", "services/ai-chatbots/", "services/missed-call-text-back/", "free-website-audit/"],
     ),
@@ -232,7 +328,7 @@ BLOG_POSTS = [
     dict(
         slug="missed-call-text-back-cost-home-service",
         title="How Much Does a Missed-Call Text-Back and Follow-Up System Cost?",
-        seo_title="Missed-Call Text-Back Cost for Home-Service Companies | Floruv",
+        seo_title="Missed-Call Text-Back Cost for Home Services | Floruv",
         desc="What missed-call text-back and lead follow-up really costs an HVAC, plumbing or roofing company — setup, monthly fees, and how to judge payback.",
         date="2026-12-27", read_min=6, category="Home Services Growth",
         excerpt="Setup, monthly, hidden fees and payback: what a missed-call text-back and lead follow-up system really costs a home-service company, with our prices in the open.",
@@ -477,7 +573,7 @@ BLOG_POSTS = [
     dict(
         slug="speed-to-lead-missed-call-text-back-contractors",
         title="Speed to Lead for Contractors: How Missed-Call Text-Back and Fast Follow-Up Win More Jobs",
-        seo_title="Speed to Lead for Contractors | Missed-Call Text-Back | Floruv",
+        seo_title="Speed to Lead & Missed-Call Text-Back | Floruv",
         desc="Missed calls and slow replies cost HVAC, plumbing, roofing and electrical companies booked jobs. Here’s the follow-up system that fixes it — templates included.",
         date="2026-12-23", read_min=7, category="Lead generation",
         excerpt="Contractors rarely lose jobs on price. They lose them in the gap between an enquiry and a response. Here’s the system that closes that gap.",
@@ -632,7 +728,7 @@ BLOG_POSTS = [
     dict(
         slug="website-vs-google-business-profile",
         title="Website vs Google Business Profile: Do You Need Both?",
-        seo_title="Website vs Google Business Profile: Do You Need Both? | Floruv",
+        seo_title="Website vs Google Business Profile | Floruv",
         desc="Can a local business rely on a Google Business Profile alone? What each one does, where a profile falls short, and why the best local businesses use both.",
         date="2026-12-10", read_min=7, category="Local SEO",
         excerpt="Your Google Business Profile gets you found. Your website gets you chosen. Here’s what each one does, and why you need both.",
