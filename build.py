@@ -981,7 +981,7 @@ def industry_page(ctx, d):
 <div class="grid g-3 m-scroll">{mistakes}</div></div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>Our services for {d["label"].lower()}</h2></div>{service_cards(ctx)}
 {related(ctx, [("industries/" + o["slug"] + "/", o["label"]) for o in others] + [("industries/", "All industries")], "Other industries we build for")}
-{guide_links(ctx, ["hvac-website-design-guide", "ai-chatbot-for-hvac-companies", "missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors"] if d["slug"]=="hvac-website-design" else ["missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors", "website-not-getting-leads"])}</div></section>
+{guide_links(ctx, ["hvac-website-design-guide", "ai-chatbot-for-hvac-companies", "missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors"] if d["slug"]=="hvac-website-design" else ["missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors", "missed-call-text-back-cost-home-service", "website-not-getting-leads"] if d["slug"]=="plumbing-website-design" else ["missed-lead-problem-home-service-companies", "speed-to-lead-missed-call-text-back-contractors", "website-not-getting-leads"])}</div></section>
 <section class="section"><div class="container"><div class="section-head center"><h2>{d["h1"]}: frequently asked questions</h2></div>{faq_html(faqs)}</div></section>
 {cta_band(ctx)}'''
     svc = {"@type": "Service", "name": d["h1"], "serviceType": "Web design", "provider": {"@id": CONFIG["site_url"] + "/#organization"},
