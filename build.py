@@ -977,7 +977,7 @@ def industry_page(ctx, d):
 <aside class="side"><div class="card"><h3>What your customers type into Google</h3><p>Real search patterns we structure pages around (we swap in your city):</p>
 <div class="search-chips">{searches}</div></div></aside></div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>What your website needs</h2><p>The features that turn local searches into real customers in your industry.</p></div>{checklist(d["features"])}</div></section>
-<section class="section"><div class="container"><div class="section-head"><h2>Common website mistakes we fix</h2><p>We see these on most {d["label"].lower()} websites we audit, and each one quietly costs enquiries.</p></div>
+<section class="section"><div class="container"><div class="section-head"><h2>Common website mistakes we fix</h2><p>We see these on most {short if short.isupper() else short.lower()} websites we audit, and each one quietly costs enquiries.</p></div>
 <div class="grid g-3 m-scroll">{mistakes}</div></div></section>
 <section class="section section-soft"><div class="container"><div class="section-head"><h2>Our services for {d["label"].lower()}</h2></div>{service_cards(ctx)}
 {related(ctx, [("industries/" + o["slug"] + "/", o["label"]) for o in others] + [("industries/", "All industries")], "Other industries we build for")}
