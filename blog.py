@@ -13,7 +13,7 @@ BLOG_POSTS = [
         title="HVAC Website Design: What Your Site Needs to Book More Jobs",
         seo_title="HVAC Website Design Guide: Book More Jobs | Floruv",
         desc="HVAC website design that books jobs: service and area pages, tap-to-call, reviews, fast mobile pages and after-hours lead capture, explained plainly.",
-        date="2026-12-31", read_min=7, category="Home Services Growth",
+        date="2026-12-31", read_min=10, category="Home Services Growth",
         excerpt="Most HVAC websites look fine and still leak jobs. The pages, proof and lead-capture pieces that turn an emergency search into a booked visit.",
         toc=[("short-answer", "The short answer"), ("first-screen", "The first screen"), ("pages", "Pages that win searches"), ("trust", "Trust before the call"), ("capture", "Capture after hours"), ("speed", "Speed and mobile"), ("mistakes", "Mistakes that leak jobs"), ("cost", "What it costs"), ("checklist", "One-week checklist")],
         body="""
@@ -109,7 +109,7 @@ BLOG_POSTS = [
         title="AI Chatbot vs Live Chat vs Hiring a Receptionist: What Actually Fits a Home-Service Company?",
         seo_title="AI Chatbot vs Live Chat vs Receptionist | Floruv",
         desc="AI chatbot, human live chat or a receptionist? An honest comparison for HVAC, plumbing, roofing and electrical firms: coverage, cost structure and limits.",
-        date="2026-12-30", read_min=7, category="Home Services Growth",
+        date="2026-12-30", read_min=10, category="Home Services Growth",
         excerpt="Three ways to answer enquiries, three very different cost structures. Which one fits your call volume, hours and budget — and where each one honestly falls short.",
         toc=[("short-answer", "The short answer"), ("compare", "Side-by-side comparison"), ("ai-chatbot", "When an AI chatbot fits"), ("live-chat", "When human live chat fits"), ("receptionist", "When a receptionist fits"), ("costs", "What each option really costs"), ("limits", "Honest limits of all three"), ("decide", "How to decide in one week")],
         body="""
@@ -192,7 +192,7 @@ BLOG_POSTS = [
         title="AI Chatbot for HVAC Companies: After-Hours Booking Without a Night-Shift Receptionist",
         seo_title="AI Chatbot for HVAC Companies: After-Hours Booking | Floruv",
         desc="An AI chatbot for HVAC companies captures after-hours requests, triages urgency and books callbacks — without a night-shift receptionist.",
-        date="2026-12-29", read_min=6, category="Home Services Growth",
+        date="2026-12-29", read_min=9, category="Home Services Growth",
         excerpt="How an after-hours AI assistant triages HVAC requests, books visits, escalates emergencies to a human, and where its honest limits are.",
         toc=[("after-hours-problem", "Why after-hours answering is hard"), ("handle", "What it should and should not handle"), ("flow", "A good after-hours flow"), ("compare", "Chat vs text-back vs voicemail"), ("setup", "Setup checklist"), ("limits", "Honest limits"), ("cost", "What it costs")],
         body="""
@@ -257,7 +257,7 @@ BLOG_POSTS = [
         title="How Much Does White-Label Web Development Cost? Agency Pricing Explained",
         seo_title="White-Label Web Development Cost for Agencies | Floruv",
         desc="White-label web development pricing for agencies: fixed-price pilots, project quotes, hourly blocks and monthly capacity, compared fairly.",
-        date="2026-12-28", read_min=6, category="Agency Partners",
+        date="2026-12-28", read_min=9, category="Agency Partners",
         excerpt="Fixed-price pilot, project quote, hourly block or monthly capacity? The four ways agencies buy white-label development, what is usually excluded, and how to compare two quotes fairly.",
         toc=[("short-answer", "The short answer"), ("four-models", "The four pricing models"), ("floruv-pricing", "How Floruv prices white-label work"), ("excluded", "What is usually excluded"), ("margin", "How agencies protect their margin"), ("compare", "How to compare two quotes fairly"), ("pilot", "Why the pilot is paid")],
         body="""
@@ -330,7 +330,7 @@ BLOG_POSTS = [
         title="How Much Does a Missed-Call Text-Back and Follow-Up System Cost?",
         seo_title="Missed-Call Text-Back Cost for Home Services | Floruv",
         desc="What missed-call text-back and lead follow-up really costs an HVAC, plumbing or roofing company — setup, monthly fees, and how to judge payback.",
-        date="2026-12-27", read_min=6, category="Home Services Growth",
+        date="2026-12-27", read_min=9, category="Home Services Growth",
         excerpt="Setup, monthly, hidden fees and payback: what a missed-call text-back and lead follow-up system really costs a home-service company, with our prices in the open.",
         toc=[("short-answer", "The short answer"), ("three-ways", "The three ways to buy it"), ("price-drivers", "What drives the price up or down?"), ("floruv-pricing", "Floruv pricing, in the open"), ("hidden-costs", "Hidden costs to budget for"), ("payback", "How to judge payback without fake maths"), ("wrong-choice", "Which plan is the wrong choice?"), ("start-audit", "Start with the audit")],
         body="""
@@ -393,7 +393,7 @@ BLOG_POSTS = [
         title="White-Label Web Development for Agencies: Laravel, React & WordPress Fulfilment Without Hiring",
         seo_title="White-Label Web Development for Agencies | Floruv",
         desc="How agencies add Laravel, React and WordPress fulfilment under their own brand without hiring: paid pilot, NDA, and what to check in a partner.",
-        date="2026-12-27", read_min=6, category="Agency Partners",
+        date="2026-12-27", read_min=9, category="Agency Partners",
         excerpt="Your agency sells and owns the client relationship; a fulfilment partner builds under your brand. How it works, the rules that protect you, and the red flags to avoid.",
         toc=[("what-it-is", "What white-label development means"), ("menu", "What a white-label partner can fulfil"), ("how-it-starts", "How engagements usually start"), ("rules", "The rules that protect your client relationship"), ("communication", "Communication, time zones and QA"), ("quoting", "What we need from you to quote accurately"), ("red-flags", "Red flags when choosing any partner")],
         body="""
@@ -470,12 +470,12 @@ BLOG_POSTS = [
         title="The Missed-Lead Problem: A Complete Guide for HVAC, Plumbing, Roofing & Electrical Companies",
         seo_title="The Missed-Lead Problem for Home-Service Companies | Floruv",
         desc="Missed calls, unanswered forms and stale quotes cost HVAC, plumbing and roofing firms jobs. See where leads leak — and the 5-part system that helps fix it.",
-        date="2026-12-23", read_min=8, category="Home Services Growth",
+        date="2026-12-23", read_min=11, category="Home Services Growth",
         excerpt="Most home-service companies don’t have a traffic problem — they have a follow-up problem. This guide maps the five places leads leak, what the research actually says about response time, and the system that helps close the gap.",
         toc=[("what-is-a-missed-lead", "What is a missed lead, exactly?"), ("where-leads-leak", "Where home-service leads actually leak"), ("speed-matters", "Why speed of first response matters"), ("five-parts", "The 5 parts of a booked-job system"), ("what-it-costs", "What it costs"), ("cannot-do", "What a system like this cannot do"), ("audit-yourself", "How to audit your own lead leaks in 30 minutes"), ("start-audit", "Start with the audit")],
         body="""
 <p>A missed lead is any enquiry — a call, a form, a chat, a quote — that doesn’t get a timely, useful response. For HVAC, plumbing, roofing and electrical companies, missed leads are rarely caused by bad work or wrong pricing. They happen in the gap between a customer reaching out and somebody responding, and the fix is a follow-up system, not more ads: instant alerts, missed-call text-back, fast acknowledgement, quote follow-up and a review flow, working together.</p>
-<p>Floruv is a Pakistan-based agency that builds booked-job systems for US home-service companies and provides white-label development for agencies. This guide is the complete picture we walk owners through before they buy anything — including what a system like this cannot do. If you run a plumbing company, the trade-specific version is our <a href="{IND:plumbing-website-design}">plumbing website design</a> page.</p>
+<p>Floruv is a Pakistan-based agency that builds booked-job systems for US home-service companies and provides white-label development for agencies. This guide is the complete picture we walk owners through before they buy anything — including what a system like this cannot do. If you run a plumbing company, the trade-specific version is our <a href="{IND:plumbing-website-design}">plumbing website design</a> page; general contractors and remodelers can see the same system behind quote requests and estimates on our <a href="{IND:contractor-website-design}">website design for contractors</a> page.</p>
 
 <h2 id="what-is-a-missed-lead">What is a missed lead, exactly?</h2>
 <p>A missed lead is not just a missed call. It is any moment where a potential customer tried to move toward hiring you and the conversation stalled because nobody responded in time, or nobody responded at all. In practice, that covers four situations:</p>
@@ -575,12 +575,12 @@ BLOG_POSTS = [
         title="Speed to Lead for Contractors: How Missed-Call Text-Back and Fast Follow-Up Win More Jobs",
         seo_title="Speed to Lead & Missed-Call Text-Back | Floruv",
         desc="Missed calls and slow replies cost HVAC, plumbing, roofing and electrical companies booked jobs. Here’s the follow-up system that fixes it — templates included.",
-        date="2026-12-23", read_min=7, category="Lead generation",
+        date="2026-12-23", read_min=10, category="Lead generation",
         excerpt="Contractors rarely lose jobs on price. They lose them in the gap between an enquiry and a response. Here’s the system that closes that gap.",
         toc=[("missed-lead", "What counts as a “missed lead”?"), ("instant-alert", "Step 1: Instant owner alert"), ("acknowledgement", "Step 2: Immediate acknowledgement"), ("text-back", "Step 3: Missed-call text-back"), ("qualification", "Step 4: Qualification questions"), ("booking", "Step 5: Booking or callback offer"), ("quote-follow-up", "Step 6: Quote follow-up sequence"), ("review-request", "Step 7: Review request after the job"), ("cant-do", "What this system can’t do"), ("diy", "DIY or done-for-you?"), ("audit", "Start with the audit")],
         body="""
 <p>Most HVAC, plumbing, roofing and electrical companies don’t lose jobs because their prices are wrong or their work is poor. They lose jobs in the gap between a customer reaching out and somebody responding. A call goes to voicemail during a job. A website form lands in an inbox nobody checks until evening. A quote is sent, then never mentioned again. In each case, the customer does the rational thing: they contact the next company on the list, and whoever responds first usually gets the conversation — and often the job.</p>
-<p>“Speed to lead” means closing that gap: how fast a new enquiry gets a meaningful first response, and whether follow-up continues until the customer books or declines. Here’s the system, step by step, with templates you can adapt. Plumbing firms can see how it sits behind the website itself on our <a href="{IND:plumbing-website-design}">plumbing website design</a> page.</p>
+<p>“Speed to lead” means closing that gap: how fast a new enquiry gets a meaningful first response, and whether follow-up continues until the customer books or declines. Here’s the system, step by step, with templates you can adapt. Plumbing firms can see how it sits behind the website itself on our <a href="{IND:plumbing-website-design}">plumbing website design</a> page, and general contractors and remodelers on our <a href="{IND:contractor-website-design}">website design for contractors</a> page.</p>
 
 <h2 id="missed-lead">What counts as a “missed lead”?</h2>
 <p>A missed lead is any enquiry that doesn’t get a timely, useful response. For most contractors, they leak from five places:</p>
@@ -645,7 +645,7 @@ BLOG_POSTS = [
         title="How Much Does a Small Business Website Cost in 2026?",
         seo_title="Small Business Website Cost in 2026: Real Prices | Floruv",
         desc="What a small business website really costs in 2026: DIY builders, freelancers and agencies compared, hidden costs, monthly fees and how to budget.",
-        date="2026-12-10", read_min=9, category="Pricing",
+        date="2026-12-24", read_min=12, category="Pricing",
         excerpt="DIY builders, freelancers, agencies and everything in between: what you actually pay, what’s hidden in the quote and how to budget.",
         toc=[("short-answer", "The short answer"), ("options", "Your four options compared"), ("what-moves-price", "What moves the price"), ("hidden-costs", "Costs that don’t show up in the quote"), ("monthly", "Ongoing monthly costs"), ("budget", "How much should you budget?"), ("red-flags", "Red flags in a website quote")],
         body="""
@@ -730,7 +730,7 @@ BLOG_POSTS = [
         title="Website vs Google Business Profile: Do You Need Both?",
         seo_title="Website vs Google Business Profile | Floruv",
         desc="Can a local business rely on a Google Business Profile alone? What each one does, where a profile falls short, and why the best local businesses use both.",
-        date="2026-12-10", read_min=7, category="Local SEO",
+        date="2026-12-24", read_min=10, category="Local SEO",
         excerpt="Your Google Business Profile gets you found. Your website gets you chosen. Here’s what each one does, and why you need both.",
         toc=[("short-answer", "The short answer"), ("what-gbp-does", "What a Google Business Profile does well"), ("where-it-falls-short", "Where a profile alone falls short"), ("how-they-work-together", "How they work together"), ("ai-search", "What about AI search?"), ("checklist", "A simple setup checklist")],
         body="""
@@ -798,7 +798,7 @@ BLOG_POSTS = [
         title="Why Your Small Business Website Isn’t Getting Leads (12 Fixes)",
         seo_title="Website Not Getting Leads? 12 Proven Fixes | Floruv",
         desc="Getting visits but no calls? The 12 most common reasons small business websites don’t generate leads, and exactly how to fix each one.",
-        date="2026-12-10", read_min=10, category="Conversion",
+        date="2026-12-24", read_min=13, category="Conversion",
         excerpt="Traffic but no calls? These are the 12 problems we find most often when we audit local business websites, and how to fix each one.",
         toc=[("diagnose", "First: is it traffic or conversion?"), ("found", "Problems that stop people finding you"), ("trust", "Problems that stop people trusting you"), ("action", "Problems that stop people contacting you"), ("follow-up", "The problem after the form"), ("plan", "A 30-day fix plan")],
         body="""

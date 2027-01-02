@@ -28,3 +28,13 @@ All photos are from [Unsplash](https://unsplash.com) and used under the free [Un
 | website-vs-google-business-profile | Tem Rysh | https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d |
 | website-not-getting-leads | Centre for Ageing Better | https://images.unsplash.com/photo-1764173039192-2bbd508d5211 |
 | about | Lee Campbell | https://images.unsplash.com/photo-1467232004584-a241de8bcf5d |
+
+## Replacements 2027-01-01 (Unsplash License, free commercial use)
+| electrician-website-design | https://images.unsplash.com/photo-1660330590022-9f4ff56b63f6 |
+| medical-clinic-website-design | https://images.unsplash.com/photo-1631217868264-e5b90bb7e133 |
+| salon-spa-website-design | https://images.unsplash.com/photo-1562322140-8baeececf3df |
+| contractor-website-design | https://images.unsplash.com/photo-1567361809206-74b0d6338bac |
+| hvac-website-design | https://images.unsplash.com/photo-1724488751821-1415f5cf4960 |
+| services-hub | https://images.unsplash.com/photo-1673870861507-d72aa6855d89 |
+| guides-hub | https://images.unsplash.com/photo-1501504905252-473c47e087f8 |
+| about | https://images.unsplash.com/photo-1522202176988-66273c2fd55f |

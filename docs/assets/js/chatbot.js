@@ -161,6 +161,7 @@
     plumbing:"Yes — plumbing is a core trade. Emergency and drain searches, service &amp; area pages, click-to-call, missed-call text-back on every plan (including Launch), instant enquiry follow-up, and on Growth quote follow-up, review requests, the AI assistant and local SEO. Launch $645 + $99/mo, Growth $1,295 + $297/mo. See our "+link(SERVICES.replace(/services\/$/,"")+"industries/plumbing-website-design/","plumbing website design page")+", or start with a "+link(AUDIT,"free audit")+" of your current setup.",
     roofing:"Yes — roofing is a core trade, including storm-season inspection booking, repair vs replacement pages, and honest insurance-claim copy (no “free roof” promises). Missed-call text-back is in every plan; Growth adds reviews, quote follow-up, AI assistant and local SEO. Launch $645 + $99/mo, Growth $1,295 + $297/mo.",
     electrician:"Yes — electrical is a core trade: emergency call-out pages, service &amp; area pages, click-to-call, missed-call text-back in every plan including Launch, instant follow-up, and Growth adds reviews, quote follow-up, AI assistant and local SEO. Launch $645 + $99/mo, Growth $1,295 + $297/mo.",
+    contractor:"Yes — general contractors, remodelers, painters and handymen are a core fit. Service &amp; area pages for each trade, quote forms that ask project type, budget range, timeline and photos before you drive out, missed-call text-back in every plan (including Launch), and on Growth quote follow-up so sent estimates don't go quiet, plus review requests, the AI assistant and local SEO. Launch $645 + $99/mo, Growth $1,295 + $297/mo. See our "+link(SERVICES.replace(/services\/$/,"")+"industries/contractor-website-design/","website design for contractors page")+", or start with a "+link(AUDIT,"free audit")+".",
     restaurant:"Yes, we build for restaurants: menu and online ordering links ($99 ordering add-on), booking/quote forms, Google profile foundation and review requests on Growth. Launch starts at $645 + $99/mo. Tell us about your place or grab a "+link(AUDIT,"free audit")+".",
     industries:"We build mainly for high-ticket local services — <strong>HVAC, plumbing, roofing, electrical</strong> first, plus dental, medical clinics, salons/spas, restaurants, contractors, cleaning, landscaping, law firms, real estate and auto repair. If you win work from calls and quote requests, the system fits. Tell me your trade, or grab a "+link(AUDIT,"free audit")+".",
     booking:"Online booking/appointment integration is a <strong>$99 add-on</strong> to any plan, with forms and booking links wired into your follow-up so requests don't sit unread. A conversion landing page with booking is included in the Booked-Job System from $645 setup. See "+link(PRICING,"pricing")+".",
@@ -233,6 +234,7 @@
     {id:"plumbing",p:["plumber","plumbing","drain cleaning","emergency plumber"],k:["plumber","plumbing","drain"]},
     {id:"roofing",p:["roofing","roofer","storm season","inspection booking"],k:["roofing","roofer"]},
     {id:"electrician",p:["electrician","electrical firm","sparkie","sparkies"],k:["electrician"]},
+    {id:"contractor",p:["general contractor","contractor","remodeler","remodelling","remodeling","handyman","kitchen remodel","bathroom remodel","deck builder","painting company"],k:["contractor","remodeler","handyman"]},
     {id:"restaurant",p:["restaurant","menu and order","online ordering","cafe"],k:["restaurant"]},
     {id:"booking",p:["book online","online booking","appointment","appointments","booking system","quote calculator","calendar sync","patients book"],k:["booking","appointment"]},
     {id:"white",p:["white label","white-label","under our brand","our clients directly","agency partner","overflow","resell","subcontract","dev help only","fulfil","fulfill"],k:["agency","agencies","nda","partner"]},
@@ -264,7 +266,7 @@
     {id:"phone",p:["phone number","call me","call you","whatsapp","telephone","your number"],k:["phone","whatsapp"]},
     {id:"human",p:["talk to a human","real person","speak to","book a call","send me a proposal","proposal","sales call","talk to someone"],k:["human","proposal"]},
     {id:"services",p:["what services","services do you offer","what do you offer","what do you do"],k:["services"]},
-    {id:"industries",p:["dental","dentist","clinic","salon","spa","contractor","builders","cleaning company","landscaping","law firm","real estate","auto repair","barber","do you work with"],k:["dental","clinic","salon","contractor","landscaping"]},
+    {id:"industries",p:["dental","dentist","clinic","salon","spa","builders","cleaning company","landscaping","law firm","real estate","auto repair","barber","do you work with"],k:["dental","clinic","salon","landscaping"]},
     {id:"pricing",p:["how much","pricing","kitne","charge","budget","per month","monthly cost","email me pricing"],k:["price","pricing","cost","much","fee","quote"]}
   ];
 
