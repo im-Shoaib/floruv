@@ -964,6 +964,8 @@ def industry_page(ctx, d):
     _idx = [o["slug"] for o in INDUSTRY_DATA].index(d["slug"])
     others = [INDUSTRY_DATA[(_idx + k) % len(INDUSTRY_DATA)] for k in range(1, 7)]
     short = d["h1"].split(" that ")[0].replace(" website design", "").replace(" design", "")
+    if d["slug"] == "contractor-website-design":
+        short = "Contractor"
     asks = "".join(f'<li><span class="num">{i + 1:02d}</span><p>{a}</p></li>' for i, a in enumerate(x["asks"]))
     pages_list = "".join(f'<li>{icon("check")}<span>{p}</span></li>' for p in x["pages"])
     mistakes = "".join(f'<article class="card"><span class="tag">Mistake {i + 1}</span><h3>{t}</h3><p>{why}</p></article>' for i, (t, why) in enumerate(x["mistakes"]))
